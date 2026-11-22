@@ -126,7 +126,7 @@ export default function SmartphoneHulpAanHuisPage() {
         imageAlt="Student wijst iets aan op de tablet van een oudere vrouw"
         ariaLabel="Smartphone- en tablethulp aan huis hero"
         eyebrow={<>Telefoon en tablet · {BUSINESS.REGION}</>}
-        title={<>Hulp nodig met uw <span className="hero-highlight">smartphone</span> of tablet?</>}
+        title={<><span className="hero-highlight">Smartphonehulp</span> en tablethulp aan huis</>}
         descriptions={[
           <>Heeft u hulp nodig bij uw telefoon of tablet? Een nieuw toestel instellen, contacten en foto’s overzetten, videobellen met de kleinkinderen of een app die niet werkt? We regelen het bij u thuis, <strong>voor elk merk telefoon of tablet</strong>.</>,
         ]}

@@ -56,10 +56,13 @@ export default function WebsiteLatenMakenPage() {
                   animation: 'slide-in 0.8s ease-out'
                 }}
               >
+                {/* De span staat op een eigen regel (block), maar de tekst erbinnen
+                    plakte aan de regel erboven: Google en schermlezers lazen
+                    'Website Laten Makenin Zuid-Holland'. Vandaar de expliciete ruimte. */}
                 <h1 className="section-title-lg mb-4 sm:mb-6">
-                  Website Laten Maken
+                  Website laten maken{' '}
                   <span className="block bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-800 bg-clip-text text-transparent">
-                    in Zuid-Holland
+                    in {BUSINESS.REGION}
                   </span>
                 </h1>
 

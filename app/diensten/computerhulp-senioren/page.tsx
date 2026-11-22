@@ -159,7 +159,7 @@ export default function ComputerhulpSeniorenPage() {
         imageAlt="Oudere vrouw werkt zelf op de laptop, de student kijkt naast haar mee"
         ariaLabel="Computerhulp voor Senioren hero"
         eyebrow={<>Voor senioren · {BUSINESS.REGION}</>}
-        title={<>Hulp nodig met uw <span className="hero-highlight">computer</span>?</>}
+        title={<><span className="hero-highlight">Computerhulp</span> voor senioren aan huis</>}
         descriptions={[
           <>Heeft u hulp nodig bij uw computer, tablet of telefoon? Een trage computer, vreemde meldingen of iets dat niet werkt? Een HBO-student komt bij u thuis en legt alles <strong>rustig uit, op uw tempo</strong>.</>,
         ]}
@@ -216,7 +216,7 @@ export default function ComputerhulpSeniorenPage() {
               </h2>
               <div className="prose prose-lg max-w-none">
                 <p className="body-copy text-gray-700 mb-6">
-                  U hoeft zich bij ons nooit te haasten. We nemen de tijd, leggen alles uit in gewone woorden en herhalen het gerust nog een keer als iets niet meteen duidelijk is. U werkt op uw eigen apparaat, aan uw eigen tafel, zo onthoudt u het veel beter dan uit een boekje of een telefonische helpdesk.
+                  U hoeft zich bij ons nooit te haasten. We nemen de tijd, leggen alles uit in gewone woorden en herhalen het gerust nog een keer als iets niet meteen duidelijk is. U werkt op uw eigen apparaat, aan uw eigen tafel, zo onthoudt u het veel beter dan uit een boekje of een telefonische helpdesk. Noemt u het computerhulp voor ouderen of hulp voor senioren: het komt op hetzelfde neer, en wij zitten gewoon naast u tot het werkt.
                 </p>
 
                 <h3 className="text-2xl font-bold text-gray-900 mb-4 mt-8">Zo helpen we senioren</h3>

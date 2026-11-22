@@ -96,7 +96,7 @@ export default function WifiInternetHulpPage() {
         imageAlt="Student sluit de wifi-router aan terwijl de bewoonster meekijkt"
         ariaLabel="Wifi & Internet aan huis hero"
         eyebrow={<>Wifi & Internet · {BUSINESS.REGION}</>}
-        title={<>Problemen met uw <span className="hero-highlight">wifi</span> of internet?</>}
+        title={<><span className="hero-highlight">Wifi</span>- en internethulp aan huis</>}
         descriptions={[
           <>Heeft u hulp nodig bij uw wifi of internet? Slecht bereik of traag internet? <strong>In 7 van de 10 gevallen</strong> ligt het aan de router, en dan is het meestal binnen een uur opgelost.</>,
         ]}
@@ -170,6 +170,7 @@ export default function WifiInternetHulpPage() {
           <div className="prose prose-lg text-gray-600 max-w-none">
             <p>Slecht wifi-bereik, traag internet of apparaten die steeds de verbinding verliezen, het zijn problemen die in bijna elk huishouden voorkomen. De oorzaak kan vari&euml;ren van een verkeerd geplaatste router tot een verouderd netwerk of storing van buitenaf.</p>
             <p>Onze HBO-studenten analyseren uw situatie ter plekke en bieden een passende oplossing: router herplaatsen, een wifi-versterker of meshsysteem installeren, of uw netwerk helemaal opnieuw configureren. We zorgen dat al uw apparaten, van laptop en telefoon tot smart-tv en printer, stabiel verbonden zijn.</p>
+            <p>Wilt u wifi laten installeren of een heel thuisnetwerk laten aanleggen, dan doen we dat ook: we kiezen de plek van de router, leggen zo nodig een kabel weg en stellen het netwerk in met een naam en wachtwoord die u kunt onthouden. U krijgt ze op papier mee, zodat u later niet hoeft te zoeken.</p>
           </div>
         </div>
       </section>

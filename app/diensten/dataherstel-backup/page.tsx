@@ -95,7 +95,7 @@ export default function DataherstelBackupPage() {
         imageAlt="Student sluit een harde schijf aan naast het fotoalbum van een oudere vrouw"
         ariaLabel="Dataherstel aan huis hero"
         eyebrow={<>Dataherstel · {BUSINESS.REGION}</>}
-        title={<><span className="hero-highlight">Bestanden</span> of foto&apos;s kwijt?</>}
+        title={<><span className="hero-highlight">Dataherstel</span> en back-up aan huis</>}
         descriptions={[
           <>Heeft u hulp nodig bij het terughalen van uw bestanden of foto's? Een defecte harde schijf, of een pc die niet meer opstart? We maken eerst een <strong>eerlijke diagnose</strong>: pas als herstel realistisch is, gaan we aan de slag.</>,
         ]}

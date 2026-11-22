@@ -95,7 +95,7 @@ export default function SmartHomeDomoticaPage() {
         imageAlt="Student stelt de slimme thermostaat in terwijl de bewoner meekijkt"
         ariaLabel="Smart home aan huis hero"
         eyebrow={<>Smart home · {BUSINESS.REGION}</>}
-        title={<><span className="hero-highlight">Slimme apparaten</span> laten installeren?</>}
+        title={<><span className="hero-highlight">Smart home</span> en domotica laten installeren</>}
         descriptions={[
           <>Heeft u hulp nodig bij uw slimme apparaten? Verlichting, thermostaat, speaker of deurbel, we koppelen en configureren al uw slimme apparaten bij u thuis, <strong>alles in één app</strong>.</>,
         ]}

@@ -127,7 +127,7 @@ export default function ComputercursusOuderenPage() {
         imageAlt="Oudere man schrijft een stap op terwijl de student de laptop uitlegt"
         ariaLabel="Computercursus voor Ouderen hero"
         eyebrow={<>Computerles · {BUSINESS.REGION}</>}
-        title={<>Beter <span className="hero-highlight">leren</span> werken met de computer?</>}
+        title={<><span className="hero-highlight">Computercursus</span> voor ouderen aan huis</>}
         descriptions={[
           <>Heeft u hulp nodig bij het leren werken met uw computer, tablet of smartphone? We leggen alles stap voor stap uit, <strong>in gewone taal, op uw tempo</strong>.</>,
         ]}
@@ -184,7 +184,7 @@ export default function ComputercursusOuderenPage() {
               </h2>
               <div className="prose prose-lg max-w-none">
                 <p className="body-copy text-gray-700 mb-6">
-                  Geen klaslokaal en geen tempo van een groep: bij onze cursus bepaalt ú wat u wilt leren en hoe snel het gaat. Denk aan e-mailen, videobellen en appen met de kleinkinderen, veilig internetbankieren, of orde in uw foto’s. De les is bij u thuis, op uw eigen apparaat.
+                  Geen klaslokaal en geen tempo van een groep: bij onze cursus bepaalt ú wat u wilt leren en hoe snel het gaat. Denk aan e-mailen, videobellen en appen met de kleinkinderen, veilig internetbankieren, of orde in uw foto’s. De les is bij u thuis, op uw eigen apparaat. Of u nu zoekt naar een computercursus voor ouderen of naar computerles voor senioren: het is dezelfde les, bij u aan tafel, en u bepaalt zelf hoeveel lessen u wilt.
                 </p>
 
                 <h3 className="text-2xl font-bold text-gray-900 mb-4 mt-8">Hoe de cursus werkt</h3>

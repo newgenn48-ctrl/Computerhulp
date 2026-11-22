@@ -95,7 +95,7 @@ export default function EmailHulpPage() {
         imageAlt="Student legt aan tafel de e-mail uit terwijl de oudere man zelf typt"
         ariaLabel="E-mail hulp aan huis hero"
         eyebrow={<>E-mail hulp · {BUSINESS.REGION}</>}
-        title={<>Hulp nodig met uw <span className="hero-highlight">e-mail</span>?</>}
+        title={<><span className="hero-highlight">E-mailhulp</span> aan huis</>}
         descriptions={[
           <>Heeft u hulp nodig bij uw e-mail? Niet meer kunnen inloggen, volle mailbox of spam die maar blijft komen? We stellen alles opnieuw in, <strong>meestal in één bezoek geregeld</strong>.</>,
         ]}

@@ -95,7 +95,7 @@ export default function PrinterScannerHulpPage() {
         imageAlt="Student laat een vers afgedrukte foto zien aan een oudere vrouw bij de printer"
         ariaLabel="Printer & Scanner aan huis hero"
         eyebrow={<>Printer & Scanner · {BUSINESS.REGION}</>}
-        title={<>Hulp met uw <span className="hero-highlight">printer</span> of scanner?</>}
+        title={<><span className="hero-highlight">Printerhulp</span> en scannerhulp aan huis</>}
         descriptions={[
           <>Heeft u hulp nodig bij uw printer of scanner? Draadloos printen, scannen of installatie, we regelen het bij u thuis. De meeste printerproblemen zijn <strong>in één bezoek opgelost, vaak binnen drie kwartier</strong>.</>,
         ]}

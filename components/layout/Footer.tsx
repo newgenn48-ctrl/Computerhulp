@@ -155,18 +155,6 @@ export default function Footer() {
               </Link>
             ))}
           </div>
-          {/* Studentpagina's per stad: die kregen te weinig interne links om goed te ranken */}
-          <div className="flex flex-wrap gap-2 mt-3">
-            {TOP_CITIES.slice(0, 8).map(city => (
-              <Link
-                key={`student-${city.slug}`}
-                href={`/student-aan-huis-${city.slug}`}
-                className="footer-city-tag"
-              >
-                Student aan huis {city.name}
-              </Link>
-            ))}
-          </div>
         </div>
       </div>
 
