@@ -108,15 +108,18 @@ export default function RootLayout({
               'personalization_storage': 'denied',
               'security_storage': 'granted'
             });
-            // Zonder deze twee regels is een bezoeker die de cookiebalk negeert
-            // onzichtbaar voor Google Ads: de gclid verdwijnt bij de eerste
-            // navigatie, dus een aanvraag of belklik is daarna niet meer aan de
-            // advertentieklik te koppelen. Dit is de door Google voorgeschreven
-            // 'advanced' consent mode: bij geweigerde toestemming gaan er alleen
-            // cookieloze pings uit, die Google voor modellering gebruikt. Er
-            // worden geen cookies geplaatst, dus dit verandert niets aan de
-            // toestemming zelf.
-            gtag('set', 'ads_data_redaction', true);
+            // 'advanced' consent mode: de tags vuren ALTIJD, ook bij een
+            // bezoeker die de balk negeert of weigert. Zonder toestemming gaan
+            // er alleen cookieloze pings uit: geen cookie, geen apparaat-id, en
+            // daarvoor is geen toestemming nodig.
+            //
+            // ads_data_redaction staat met opzet op false en blijft dat. Met
+            // true strooit Google de gclid uit die cookieloze pings, en dan is
+            // een aanvraag of belklik van zo iemand aan geen enkele
+            // advertentieklik te koppelen -- dat kostte op 12 nov 2026 de hele
+            // belmeting. url_passthrough houdt de gclid in de URL, zodat de
+            // koppeling ook zonder cookie overeind blijft.
+            gtag('set', 'ads_data_redaction', false);
             gtag('set', 'url_passthrough', true);
             // Eerdere keuze herstellen vóór GTM evalueert, en vóór de eerste
             // paint markeren op <html> zodat de banner niet flitst bij
@@ -134,9 +137,6 @@ export default function RootLayout({
                   'analytics_storage': 'granted',
                   'personalization_storage': 'granted'
                 });
-                // Toestemming gegeven: er mogen weer volledige, cookie-gedragen
-                // pings uit, dus de redactie gaat eraf.
-                gtag('set', 'ads_data_redaction', false);
               }
             } catch(e) {}
           `}

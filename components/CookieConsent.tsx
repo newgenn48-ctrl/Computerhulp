@@ -15,11 +15,11 @@ function updateConsent(granted: boolean) {
     analytics_storage: value,
     personalization_storage: value,
   })
-  /* Spiegelt het head-script in app/layout.tsx. Bij weigeren blijft de
-     advertentiedata geredigeerd en gaan er alleen cookieloze pings uit; bij
-     accepteren mag het volledige verkeer weer. Zonder dit blijft `true` staan
-     na een accept binnen dezelfde paginaweergave. */
-  window.gtag('set', 'ads_data_redaction', !granted)
+  /* ads_data_redaction wordt hier NIET meer gezet. Het head-script in
+     app/layout.tsx zet het eenmalig op false en daar blijft het staan, ook bij
+     weigeren: de pings zijn dan cookieloos maar houden de gclid, zodat een
+     aanvraag of belklik aan de advertentieklik te koppelen blijft. Zet dit niet
+     terug op `!granted` -- dat maakte iedereen die de balk negeert onmeetbaar. */
 }
 
 export default function CookieConsent() {

@@ -8,7 +8,7 @@ interface ConversionTrackerProps {
 }
 
 /* Derde argument is een object bij 'event'/'consent', maar een losse boolean bij
-   gtag('set', 'ads_data_redaction', true) in app/layout.tsx en CookieConsent. */
+   gtag('set', 'ads_data_redaction', false) in het head-script van app/layout.tsx. */
 type GtagFn = (
   command: string,
   eventName: string,
