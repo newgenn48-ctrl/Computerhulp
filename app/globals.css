@@ -544,11 +544,13 @@
     stroke-width: 2;
   }
 
-  /* Dienstentegel: vierkante foto met de naam en een korte beschrijving
-     eronder. Eén plat wit vlak zonder dubbele rand. De foto vertelt waar
-     het over gaat, de regel eronder waarom u zou bellen. */
+  /* Dienstentegel. De richting staat in het component, niet hier: op mobiel
+     ligt de kaart op zijn kant (foto links, tekst rechts) en vanaf sm staat
+     de foto boven de tekst. Eén plat wit vlak met een haarlijn eromheen, die
+     bij aanwijzen blauw kleurt. De foto vertelt waar het over gaat, de regel
+     eronder waarom u zou bellen. */
   .service-tile {
-    @apply flex flex-col overflow-hidden rounded-2xl bg-white shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-soft-lg;
+    @apply overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-gray-100 transition duration-300 hover:-translate-y-0.5 hover:shadow-soft-lg hover:ring-blue-200;
   }
 
   /* ============================================

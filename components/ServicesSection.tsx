@@ -9,6 +9,7 @@ export const services = [
     description: 'Trage computer of laptop weer snel: opschonen, updates, opstartproblemen en rustige uitleg.',
     icon: 'laptop',
     image: '/dienst-computer-laptop.webp',
+    imageWide: '/dienst-computer-laptop-16x9.webp',
     imageAlt: 'Student wijst iets aan op de laptop van een oudere man aan de eettafel',
     slug: '/diensten/computer-laptop-hulp',
     features: [
@@ -25,6 +26,7 @@ export const services = [
     description: 'Traag internet, wegvallende wifi of slechte dekking in huis: wij lossen het op en verbeteren het bereik.',
     icon: 'wifi',
     image: '/dienst-wifi.webp',
+    imageWide: '/dienst-wifi-16x9.webp',
     imageAlt: 'Student sluit de wifi-router aan terwijl de bewoonster meekijkt',
     slug: '/diensten/wifi-internet-hulp',
     features: [
@@ -40,6 +42,7 @@ export const services = [
     description: 'Nieuwe printer aansluiten, draadloos printen, scanner instellen en printerstoringen oplossen.',
     icon: 'printer',
     image: '/dienst-printer-scanner.webp',
+    imageWide: '/dienst-printer-scanner-16x9.webp',
     imageAlt: 'Student laat een vers afgedrukte foto zien aan een oudere vrouw bij de printer',
     slug: '/diensten/printer-scanner-hulp',
     features: [
@@ -55,6 +58,7 @@ export const services = [
     description: 'E-mail instellen op computer of telefoon, weer toegang krijgen en ongewenste mail stoppen.',
     icon: 'email',
     image: '/dienst-email.webp',
+    imageWide: '/dienst-email-16x9.webp',
     imageAlt: 'Student legt aan tafel de e-mail uit terwijl de oudere man zelf typt',
     slug: '/diensten/email-hulp',
     features: [
@@ -70,6 +74,7 @@ export const services = [
     description: 'Nieuwe tablet of telefoon instellen, apps, foto’s overzetten en videobellen, rustig uitgelegd.',
     icon: 'mobile',
     image: '/dienst-tablet-smartphone.webp',
+    imageWide: '/dienst-tablet-smartphone-16x9.webp',
     imageAlt: 'Student wijst iets aan op de tablet van een oudere vrouw',
     slug: '/diensten/smartphone-hulp-aan-huis',
     features: [
@@ -85,6 +90,7 @@ export const services = [
     description: 'Smart-tv instellen, zenders op volgorde, decoder en Netflix werkend, soundbar aangesloten.',
     icon: 'tv',
     image: '/dienst-tv.webp',
+    imageWide: '/dienst-tv-16x9.webp',
     imageAlt: 'Student legt de smart-tv uit aan een man in zijn stoel',
     slug: '/diensten/tv-installatie',
     features: [
@@ -101,6 +107,7 @@ export const services = [
     description: 'Rustige hulp in uw tempo, op uw eigen apparaat. Geen vraag is te klein en u hoeft niets te kopen.',
     icon: 'users',
     image: '/dienst-senioren.webp',
+    imageWide: '/dienst-senioren-16x9.webp',
     imageAlt: 'Oudere vrouw werkt zelf op de laptop, de student kijkt naast haar mee',
     slug: '/diensten/computerhulp-senioren',
     features: [
@@ -116,6 +123,7 @@ export const services = [
     description: 'Slimme lampen, deurbel of speakers, wij koppelen alles en lossen storingen op.',
     icon: 'lightbulb',
     image: '/dienst-smart-home.webp',
+    imageWide: '/dienst-smart-home-16x9.webp',
     imageAlt: 'Student stelt de slimme thermostaat in terwijl de bewoner meekijkt',
     slug: '/diensten/smart-home-domotica',
     features: [
@@ -131,6 +139,7 @@ export const services = [
     description: 'Bestanden kwijt na een storing? Wij halen terug wat kan en zetten een automatische back-up op.',
     icon: 'database',
     image: '/dienst-dataherstel.webp',
+    imageWide: '/dienst-dataherstel-16x9.webp',
     imageAlt: 'Student sluit een harde schijf aan naast het fotoalbum van een oudere vrouw',
     slug: '/diensten/dataherstel-backup',
     features: [
@@ -146,6 +155,7 @@ export const services = [
     description: 'Computerles aan huis: stap voor stap leren werken met uw apparaten, in uw tempo en in gewone taal.',
     icon: 'academic-cap',
     image: '/dienst-training.webp',
+    imageWide: '/dienst-training-16x9.webp',
     imageAlt: 'Oudere man schrijft een stap op terwijl de student de laptop uitlegt',
     slug: '/diensten/computercursus-ouderen',
     features: [
@@ -163,9 +173,9 @@ interface ServicesSectionProps {
   eyebrow?: string
   /** Toon korte beschrijving onder de titel, gebruikt voor zelf-kwalificatie op landingspagina's. */
   showDescription?: boolean
-  /** Grote fotokaarten met dubbele rand. Op elke foto staat een student
-      samen met een klant bij het apparaat: wie er komt is voor deze
-      doelgroep overtuigender dan het apparaat alleen. */
+  /** Fotokaarten. Op elke foto staat een student samen met een klant bij het
+      apparaat: wie er komt is voor deze doelgroep overtuigender dan het
+      apparaat alleen. */
   photoCards?: boolean
   limitServices?: number
   showAllButton?: boolean
@@ -185,42 +195,76 @@ export default function ServicesSection({
   return (
     <section className="panel-section">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8">
-          {eyebrow && <p className="section-eyebrow">{eyebrow}</p>}
-          <h2 className="section-title">{title}</h2>
-          {subtitle && <p className="section-subtitle max-w-2xl mx-auto mt-3">{subtitle}</p>}
+        {/* Kop links, de doorverwijzing naar alle diensten rechts op dezelfde
+            regel. Zo staat de uitweg boven het raster in plaats van eronder:
+            wie in de eerste zes niets herkent hoeft niet eerst langs alles. */}
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end mb-8">
+          <div className="max-w-2xl">
+            {eyebrow && <p className="section-eyebrow">{eyebrow}</p>}
+            <h2 className="section-title">{title}</h2>
+            {subtitle && <p className="section-subtitle mt-3">{subtitle}</p>}
+          </div>
+          {showAllButton && (
+            <Link
+              href="/diensten"
+              className="shrink-0 inline-flex items-center gap-1.5 self-start md:self-auto md:mb-1 text-lg font-semibold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 hover:text-blue-800 hover:decoration-blue-600"
+            >
+              Alle diensten
+              <Icon name="arrow-right-short" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+            </Link>
+          )}
         </div>
 
         {photoCards ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 lg:gap-6 max-w-4xl mx-auto">
-            {displayServices.map((service, idx) => (
-              <Link key={idx} href={service.slug} className="group service-tile">
-                <div className="relative aspect-square overflow-hidden bg-surface">
-                  {/* De foto is hier decoratief: de naam eronder zegt al
-                      waar de tegel over gaat, dus een alt-tekst zou de
-                      linknaam alleen verdubbelen. */}
-                  <Image
-                    src={service.image}
-                    alt=""
-                    fill
-                    sizes="(max-width: 640px) 50vw, 300px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                {/* Tekst links uitgelijnd, niet gecentreerd: een beschrijving van
-                    vier regels midden op de kaart leest slecht, zeker voor wie
-                    wat ouder is. De naam blijft de blikvanger. */}
-                <div className="flex flex-1 flex-col px-4 py-4">
-                  <h3 className="text-lg sm:text-xl font-bold text-gray-900 group-hover:text-blue-700 transition-colors text-balance">
-                    {service.shortTitle}
-                  </h3>
-                  <p className="mt-1.5 text-gray-600 text-pretty">
-                    {service.description}
-                  </p>
-                </div>
-              </Link>
+          /* Eén kaart per regel op mobiel: een smalle foto links, de naam en
+             de reden om te bellen rechts. Twee vierkante tegels naast elkaar
+             persten de beschrijving in vier regels van drie woorden; zo leest
+             die als een zin. Vanaf sm klapt dezelfde kaart om naar foto boven
+             tekst, twee naast elkaar, en drie op een breed scherm. */
+          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+            {displayServices.map((service) => (
+              <li key={service.slug}>
+                <Link href={service.slug} className="group service-tile flex h-full sm:flex-col">
+                  <div className="relative w-28 shrink-0 overflow-hidden bg-surface sm:aspect-[3/2] sm:w-auto">
+                    {/* De foto is hier decoratief: de naam ernaast zegt al
+                        waar de kaart over gaat, dus een alt-tekst zou de
+                        linknaam alleen verdubbelen. */}
+                    <Image
+                      src={service.imageWide}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 112px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    {/* Pictogram op de foto, alleen waar de foto breed genoeg
+                        is om er een hoek voor vrij te maken. */}
+                    <span className="absolute left-4 top-4 hidden h-11 w-11 place-items-center rounded-xl bg-white/95 text-blue-700 shadow-soft sm:grid">
+                      <Icon name={service.icon ?? 'check'} className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
+                    </span>
+                  </div>
+                  <div className="flex min-w-0 flex-1 items-center gap-3 p-4 sm:flex-col sm:items-stretch sm:p-5">
+                    <div className="min-w-0 flex-1 sm:flex-none">
+                      <h3 className="text-lg sm:text-xl font-bold text-gray-900 group-hover:text-blue-700 transition-colors text-balance">
+                        {service.title}
+                      </h3>
+                      <p className="mt-1.5 body-copy text-gray-600 text-pretty">
+                        {service.description}
+                      </p>
+                    </div>
+                    {/* Zichtbare klik-aanwijzing: de hele kaart is een link,
+                        maar onze doelgroep ontdekt dat niet via hover. Op
+                        mobiel een pijl naast de tekst, daarboven een regel
+                        onderaan de kaart. */}
+                    <Icon name="arrow-right-short" className="w-6 h-6 shrink-0 text-blue-700 sm:hidden" strokeWidth={2} aria-hidden="true" />
+                    <span className="mt-auto hidden items-center gap-1.5 pt-4 font-semibold text-blue-700 group-hover:text-blue-800 sm:inline-flex">
+                      Meer informatie
+                      <Icon name="arrow-right-short" className="w-4 h-4 transition-transform group-hover:translate-x-0.5" strokeWidth={2} aria-hidden="true" />
+                    </span>
+                  </div>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         ) : showDescription ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 max-w-6xl mx-auto">
             {displayServices.map((service, idx) => (
@@ -255,15 +299,6 @@ export default function ServicesSection({
             ))}
           </div>
         ) : null}
-
-        {showAllButton && (
-          <div className="text-center mt-10">
-            <Link href="/diensten" className="btn-secondary">
-              Alle diensten bekijken
-              <Icon name="arrow-right-short" className="w-5 h-5" strokeWidth={2} />
-            </Link>
-          </div>
-        )}
       </div>
     </section>
   )
