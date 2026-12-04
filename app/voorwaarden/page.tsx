@@ -21,7 +21,7 @@ export default function VoorwaardenPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <h1 className="section-title-lg mb-8">Algemene Voorwaarden</h1>
 
-        <div className="prose prose-lg max-w-none text-gray-700 space-y-6">
+        <div className="text-gray-700 space-y-6">
           <p className="text-sm text-gray-500">Laatst bijgewerkt: 14 februari 2026</p>
 
           <section>
@@ -136,7 +136,7 @@ export default function VoorwaardenPage() {
             <h2 className="content-title mt-8 mb-4">8. Privacy en geheimhouding</h2>
             <p>
               Wij gaan vertrouwelijk om met alle informatie die wij tijdens onze werkzaamheden tegenkomen.
-              Zie ook onze <a href="/privacy" className="text-blue-600 hover:underline">Privacyverklaring</a>.
+              Zie ook onze <a href="/privacy" className="text-link">Privacyverklaring</a>.
             </p>
           </section>
 
@@ -146,8 +146,8 @@ export default function VoorwaardenPage() {
               Klachten moeten binnen 14 dagen na afronding van werkzaamheden worden gemeld via:
             </p>
             <ul className="list-none space-y-2 mt-4">
-              <li><strong>E-mail:</strong> <a href={BUSINESS.EMAIL_HREF} className="text-blue-600 hover:underline">{BUSINESS.EMAIL}</a></li>
-              <li><strong>Telefoon:</strong> <a href={BUSINESS.PHONE_HREF} className="text-blue-600 hover:underline">{BUSINESS.PHONE}</a></li>
+              <li><strong>E-mail:</strong> <a href={BUSINESS.EMAIL_HREF} translate="no" className="text-link break-all">{BUSINESS.EMAIL}</a></li>
+              <li><strong>Telefoon:</strong> <a href={BUSINESS.PHONE_HREF} translate="no" className="text-link whitespace-nowrap">{BUSINESS.PHONE}</a></li>
             </ul>
             <p className="mt-4">
               Wij streven ernaar klachten binnen 7 dagen te behandelen.
@@ -188,8 +188,8 @@ export default function VoorwaardenPage() {
             <ul className="list-none space-y-2 mt-4">
               <li>KvK: 91310318</li>
               <li>BTW: NL865613461B01</li>
-              <li>E-mail: <a href={BUSINESS.EMAIL_HREF} className="text-blue-600 hover:underline">{BUSINESS.EMAIL}</a></li>
-              <li>Telefoon: <a href={BUSINESS.PHONE_HREF} className="text-blue-600 hover:underline">{BUSINESS.PHONE}</a></li>
+              <li>E-mail: <a href={BUSINESS.EMAIL_HREF} translate="no" className="text-link break-all">{BUSINESS.EMAIL}</a></li>
+              <li>Telefoon: <a href={BUSINESS.PHONE_HREF} translate="no" className="text-link whitespace-nowrap">{BUSINESS.PHONE}</a></li>
             </ul>
           </section>
         </div>

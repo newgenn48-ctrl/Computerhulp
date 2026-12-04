@@ -110,7 +110,7 @@ export default function TVInstallatiePage() {
         trustLine=""
         pills={[
           { icon: 'money', label: 'Betaalbare tarieven' },
-          { icon: 'book', label: 'HBO-opgeleide studenten' },
+          { icon: 'book', label: 'IT-studenten uit de regio' },
           { icon: 'check', label: '7 dagen per week' },
         ]}
       />
@@ -144,7 +144,7 @@ export default function TVInstallatiePage() {
       {/* Testimonials - Swipeable Carousel */}
       <TestimonialsSection
         testimonials={SHORT_TESTIMONIALS}
-        subtitle="Wij helpen dagelijks mensen in heel Zuid-Holland"
+        subtitle="Ervaringen van klanten uit heel Zuid-Holland"
       />
       <PricingSection />
 
@@ -174,7 +174,10 @@ export default function TVInstallatiePage() {
       <section className="panel-section" aria-labelledby="seo-content-heading">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 panel panel-pad">
           <h2 id="seo-content-heading" className="section-title mb-6">Tv installeren, ophangen en instellen bij u thuis</h2>
-          <div className="prose prose-lg text-gray-700 max-w-none">
+          {/* Hier stond `prose prose-lg`, maar de typography-plugin is niet
+              geïnstalleerd: die klassen deden niets. De leesmaat komt nu van
+              .body-copy, en twee alinea's onder elkaar krijgen weer lucht. */}
+          <div className="body-copy text-gray-700 [&>p+p]:mt-4">
             <p>Een nieuwe tv kopen is het leuke deel. Het ophangen, aansluiten en instellen vaak minder: de juiste kabels, de smart-tv aan de wifi, zenders op volgorde, de soundbar aan de praat en Netflix of NPO Start werkend. Onze HBO-student komt bij u thuis in heel {BUSINESS.REGION} en regelt de complete installatie, zodat u direct kunt kijken.</p>
             <h3 className="content-title mt-8 mb-2">Zenders weg, decoder of afstandsbediening</h3>
             <p>Ook als er niets nieuws is gekocht helpen we graag. Zenders die ineens verdwenen zijn zoeken we opnieuw en zetten we op volgorde, bij kabel, Digitenne en satelliet. Een decoder of mediabox van uw provider koppelen we goed aan, en een afstandsbediening die niet meer luistert programmeren we opnieuw. Wilt u nog maar één afstandsbediening voor tv, decoder en soundbar, dan stellen we een universele in.</p>
@@ -194,11 +197,11 @@ export default function TVInstallatiePage() {
       <section className="cta-section-blue">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="cta-title mb-6">Tv-installatie of een tv-probleem?</h2>
-          <p className="text-xl text-blue-100 mb-10">Neem contact op en we komen vandaag of morgen al bij u langs</p>
+          <p className="text-xl text-blue-50 mb-10">Neem contact op en we komen vandaag of morgen al bij u langs</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={BUSINESS.PHONE_HREF} className="btn-cta-white" aria-label={`Bel ${BUSINESS.PHONE}`}>
               <Icon name="phone" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link href="/afspraak-maken" className="btn-cta-dark">
               Afspraak maken

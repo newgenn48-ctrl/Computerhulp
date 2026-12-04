@@ -102,7 +102,7 @@ export default function DataherstelBackupPage() {
         trustLine=""
         pills={[
           { icon: 'money', label: 'Betaalbare tarieven' },
-          { icon: 'book', label: 'HBO-opgeleide studenten' },
+          { icon: 'book', label: 'IT-studenten uit de regio' },
           { icon: 'check', label: '7 dagen per week' },
         ]}
       />
@@ -136,7 +136,7 @@ export default function DataherstelBackupPage() {
       {/* Testimonials - Swipeable Carousel */}
       <TestimonialsSection
         testimonials={SHORT_TESTIMONIALS}
-        subtitle="Wij helpen dagelijks mensen in heel Zuid-Holland"
+        subtitle="Ervaringen van klanten uit heel Zuid-Holland"
       />
       <PricingSection />
 
@@ -166,7 +166,10 @@ export default function DataherstelBackupPage() {
       <section className="py-12 lg:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <h2 className="content-title mb-4">Uw data is kostbaar, wij beschermen het</h2>
-          <div className="prose prose-lg text-gray-600 max-w-none">
+          {/* Hier stond `prose prose-lg`, maar de typography-plugin is niet
+              geïnstalleerd: die klassen deden niets. De leesmaat komt nu van
+              .body-copy, en twee alinea's onder elkaar krijgen weer lucht. */}
+          <div className="body-copy text-gray-600 [&>p+p]:mt-4">
             <p>Niets is zo vervelend als het verliezen van belangrijke bestanden, dierbare foto&apos;s of zakelijke documenten. Of uw harde schijf nu defect is geraakt, u per ongeluk bestanden heeft verwijderd, of uw computer niet meer opstart, er is vaak meer te redden dan u denkt.</p>
             <p>Onze HBO-studenten komen bij u thuis en maken een grondige diagnose. We zijn altijd eerlijk over de mogelijkheden voordat we beginnen. Daarnaast helpen we u met het opzetten van een betrouwbaar backupsysteem, zodat u in de toekomst nooit meer data kwijtraakt. We werken met zowel lokale backups als cloud-oplossingen.</p>
           </div>
@@ -181,11 +184,11 @@ export default function DataherstelBackupPage() {
       <section className="cta-section-blue">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="cta-title mb-6">Data kwijt of backup nodig?</h2>
-          <p className="text-xl text-blue-100 mb-10">We helpen u direct. Bel nu en we komen vandaag of morgen al langs!</p>
+          <p className="text-xl text-blue-50 mb-10">We helpen u direct. Bel nu en we komen vandaag of morgen al langs!</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={BUSINESS.PHONE_HREF} className="btn-cta-white" aria-label={`Bel ${BUSINESS.PHONE}`}>
               <Icon name="phone" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link href="/afspraak-maken" className="btn-cta-dark">
               Afspraak maken

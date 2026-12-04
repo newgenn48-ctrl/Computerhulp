@@ -36,7 +36,7 @@ export default function NearbyCities({ currentCity, cityName, pageType }: Nearby
   return (
     <section className="py-12 bg-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">
+        <h2 className="section-title mb-6">
           {titleText}
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mb-6">
@@ -47,7 +47,7 @@ export default function NearbyCities({ currentCity, cityName, pageType }: Nearby
               className="group nearby-city-link"
             >
               <Icon name="location-pin" className="w-5 h-5 text-blue-600 flex-shrink-0" strokeWidth={2} />
-              <span className="text-sm font-medium text-gray-900 group-hover:text-blue-600">
+              <span className="min-w-0 truncate text-sm font-medium text-gray-900 group-hover:text-blue-600">
                 {city.name}
               </span>
             </Link>

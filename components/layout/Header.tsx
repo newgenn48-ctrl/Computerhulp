@@ -128,8 +128,8 @@ export default function Header() {
               className="nav-link flex items-center gap-1.5 font-medium text-sm lg:text-base whitespace-nowrap"
               aria-label={`Bel ${BUSINESS.PHONE}`}
             >
-              <Icon name="phone" className="w-4 h-4" strokeWidth={2} />
-              {BUSINESS.PHONE}
+              <Icon name="phone" className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+              Bel {BUSINESS.PHONE}
             </a>
             <Link href="/afspraak-maken" className="btn-header-cta flex items-center gap-2 text-sm lg:text-base">
               Afspraak maken
@@ -138,30 +138,51 @@ export default function Header() {
           </nav>
 
           {/* Mobile: Phone + Menu */}
-          <div className="flex items-center gap-2 md:hidden">
+          {/* Vaste pixelmaten (44px aanraakvlak), geen rem: met tekst op 200%
+              groeiden padding en iconen mee en werd deze rij 494px breed op
+              een scherm van 360 (WCAG 1.4.4/1.4.10, audit 3 dec 2026 I-01). */}
+          <div className="flex items-center gap-[8px] md:hidden">
             <a
               href={BUSINESS.PHONE_HREF}
-              className="p-3 text-blue-600 hover:text-blue-700"
+              className="inline-flex items-center justify-center w-[44px] h-[44px] text-blue-600 hover:text-blue-700"
               aria-label={`Bel ${BUSINESS.PHONE}`}
             >
-              <Icon name="phone" className="w-6 h-6" strokeWidth={2} />
+              <Icon name="phone" className="w-[24px] h-[24px]" strokeWidth={2} />
             </a>
             <button
               type="button"
-              className="p-3 -mr-2 text-gray-700 hover:text-blue-600"
+              className="inline-flex items-center justify-center w-[44px] h-[44px] -mr-[8px] text-gray-700 hover:text-blue-600"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? "Sluit menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
+              aria-controls="mobiel-menu"
             >
-              <Icon name={mobileMenuOpen ? 'close' : 'menu'} className="w-6 h-6" strokeWidth={2} />
+              <Icon name={mobileMenuOpen ? 'close' : 'menu'} className="w-[24px] h-[24px]" strokeWidth={2} />
             </button>
           </div>
         </div>
 
         {/* Mobile Menu */}
+        {/* Het menu scrolt zelf. De pagina erachter staat vast zolang het open
+            is (zie de scroll lock hierboven), dus zonder eigen scroll viel op
+            een korte telefoon of in liggende stand alles onder de rand buiten
+            beeld, en dat waren juist het telefoonnummer en de afspraakknop.
+            5.5rem = 12px bovenmarge van de header + 48px balk + 16px mt-4
+            + 12px ondermarge. Bellen en afspraak maken staan om dezelfde reden
+            bovenaan: die twee moeten altijd in beeld zijn. */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 border-t border-gray-100 relative z-10 bg-white">
-            <nav className="flex flex-col gap-1 pt-4" aria-label="Mobiele navigatie">
+          <div
+            id="mobiel-menu"
+            className="md:hidden mt-4 pb-4 border-t border-gray-100 relative z-10 bg-white max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain"
+          >
+            <nav className="flex flex-col gap-1 pt-4 px-1" aria-label="Mobiele navigatie">
+              <a href={BUSINESS.PHONE_HREF} onClick={() => setMobileMenuOpen(false)} className="nav-mobile-link font-medium text-blue-700 flex items-center gap-2">
+                <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+                <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
+              </a>
+              <Link href="/afspraak-maken" onClick={() => setMobileMenuOpen(false)} className="btn-header-cta-mobile mb-3">
+                Afspraak maken
+              </Link>
               {NAV_ITEMS.map(item => (
                 <Link
                   key={item.href}
@@ -175,13 +196,6 @@ export default function Header() {
                   {item.label}
                 </Link>
               ))}
-              <a href={BUSINESS.PHONE_HREF} onClick={() => setMobileMenuOpen(false)} className="nav-mobile-link font-medium text-blue-600 flex items-center gap-2">
-                <Icon name="phone" className="w-5 h-5" strokeWidth={2} />
-                {BUSINESS.PHONE}
-              </a>
-              <Link href="/afspraak-maken" onClick={() => setMobileMenuOpen(false)} className="btn-header-cta-mobile mt-2">
-                Hulp vragen
-              </Link>
             </nav>
           </div>
         )}

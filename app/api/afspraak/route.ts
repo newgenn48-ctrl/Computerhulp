@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest, NextResponse, after } from 'next/server'
 import nodemailer from 'nodemailer'
-import { sanitizeHtml, sanitizeText, validateEmail, validatePhone, validateLength } from '@/lib/sanitize'
+import { sanitizeHtml, sanitizeText, validateEmail, validatePhone, validateLength, normalizePhone } from '@/lib/sanitize'
 import { checkRateLimit, getClientIP, RATE_LIMITS } from '@/lib/rate-limit'
 import { leesToken } from '@/lib/lead-token'
 import { BUSINESS, HOURS } from '@/lib/constants'
@@ -8,7 +8,23 @@ import { BUSINESS, HOURS } from '@/lib/constants'
 // Twee SMTP-verzendingen vanaf een koude start passen niet in de standaard 10 s
 export const maxDuration = 30
 
+/* Elke fase van het SMTP-gesprek krijgt hooguit acht seconden. Zonder deze
+   grenzen wacht nodemailer minutenlang op een mailserver die niet antwoordt,
+   en hing de bezoeker al die tijd aan een draaiend knopje. */
+const SMTP_TIJDSLIMIET_MS = 8000
+
+/* Klik-id's van Google Ads (gclid, gbraid, wbraid): alleen letters, cijfers,
+   _ en -, hooguit 200 tekens. Alles wat daar niet aan voldoet wordt genegeerd. */
+const KLIK_ID_SLEUTELS = ['gclid', 'gbraid', 'wbraid'] as const
+const KLIK_ID_VORM = /^[A-Za-z0-9_-]{1,200}$/
+
 export async function POST(request: NextRequest) {
+  /* Alleen gevuld tussen het opstellen en het slagen van de mail aan de
+     eigenaar. Faalt die mail, dan staan naam en nummer in de foutregel en is
+     de aanvrager uit de Vercel-logs terug te bellen. Bewust geen andere
+     velden: een log is geen plek voor een adres of een e-mailadres. */
+  let nietBezorgd: { naam: string; telefoon: string } | null = null
+
   try {
     if (!process.env.SMTP_HOST || !process.env.SMTP_TO) {
       console.error('[API Error - Afspraak] SMTP-omgevingsvariabelen ontbreken (SMTP_HOST/SMTP_TO)')
@@ -37,7 +53,7 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json()
-    const { adres, postcode, plaats, website, onvoltooidGemeld } = body
+    const { adres, postcode, plaats, onvoltooidGemeld } = body
 
     /* Stap 1 is al door de server gevalideerd en ondertekend. Zit er een
        geldig token bij, dan zijn díe waarden de waarheid: ze kunnen onderweg
@@ -50,18 +66,18 @@ export async function POST(request: NextRequest) {
     const email = lead ? lead.email : body?.email
     const probleem = lead ? lead.probleem : body?.probleem
 
-    // Honeypot — bots fill hidden fields, humans don't
-    if (website) {
-      // Een bot krijgt 200, zodat hij niet leert dat het veld een val is. Maar
-      // counted:false erbij: zonder die vlag vuurde de client een Ads-conversie
-      // af voor een aanvraag die nooit bestond. Een echte bezoeker kan hier ook
-      // belanden als zijn wachtwoordmanager het veld invult, en dan hoort er
-      // ook niets geteld te worden.
-      console.warn('[Honeypot] inzending geweigerd, veld "website" was gevuld')
-      return NextResponse.json(
-        { message: 'Hulpvraag succesvol verzonden!', counted: false },
-        { status: 200 }
-      )
+    /* Het lokveld voor bots. Een gevuld veld gooide de aanvraag hier weg, met
+       een 200 zodat de bot niets leerde. Maar het veld heette "website" en
+       werd ook door autofill en wachtwoordmanagers gevuld: een echte bezoeker
+       kreeg dan de bedankpagina terwijl er geen mail uitging. Een verloren
+       klant is duurder dan een spambericht in de mailbox, dus de aanvraag
+       wordt nu altijd gemaild, met "[mogelijk spam]" vooraan in het onderwerp.
+       counted:false blijft: zo'n aanvraag telt niet als Ads-conversie. De rem
+       op echte bots is de rate limit hierboven. `website` wordt nog gelezen
+       voor tabbladen die de oude versie van het formulier open hebben. */
+    const mogelijkSpam = Boolean(body?.controle || body?.website || lead?.verdacht)
+    if (mogelijkSpam) {
+      console.warn('[Lokveld] het verborgen veld was gevuld, aanvraag wordt gemaild als mogelijk spam')
     }
 
     // Alleen naam en telefoonnummer zijn verplicht. Hiervoor stonden alle
@@ -103,10 +119,13 @@ export async function POST(request: NextRequest) {
     // zeven velden verplicht waren viel dat niet op; sinds alleen naam en
     // telefoon verplicht zijn, liet een leeg adresveld de hele aanvraag
     // stuklopen op "een of meerdere velden zijn te lang". De helper zelf blijft
-    // ongemoeid: landing-afspraak en offerte gebruiken hem met verplichte velden.
+    // ongemoeid: offerte gebruikt hem met verplichte velden.
+    // Het telefoonnummer wordt op het genormaliseerde nummer getoetst: spaties,
+    // streepjes en haakjes tellen niet mee, anders kreeg "+31 (0)6 - 12 34 56 78"
+    // de melding "te lang". De ruwe invoer houdt een ruime bovengrens.
     const binnenLengte = (v: string, max: number) => v === '' || validateLength(v, max)
     if (!validateLength(naam.trim(), 100) ||
-        !validateLength(telefoon.trim(), 20) ||
+        !validateLength(normalizePhone(telefoon.trim()), 20) || telefoon.trim().length > 40 ||
         !binnenLengte(optEmail, 254) ||
         !binnenLengte(optAdres, 120) ||
         !binnenLengte(optPostcode, 10) ||
@@ -163,6 +182,17 @@ export async function POST(request: NextRequest) {
       ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(adresRegel)
       : ''
 
+    /* Het klik-id van de advertentie, als de bezoeker via Google Ads kwam.
+       Hiermee is een aanvraag in de mailbox terug te voeren op de klik in het
+       account. De vorm is hierboven vastgelegd; na die toets bevat de waarde
+       niets wat in HTML of platte tekst nog kwaad kan. */
+    const ruweKlikIds: Record<string, unknown> =
+      body?.klikId && typeof body.klikId === 'object' ? body.klikId : {}
+    const klikIds = KLIK_ID_SLEUTELS.flatMap((sleutel) => {
+      const waarde = ruweKlikIds[sleutel]
+      return typeof waarde === 'string' && KLIK_ID_VORM.test(waarde) ? [`${sleutel}: ${waarde}`] : []
+    })
+
     // Create transporter
     const port = parseInt(process.env.SMTP_PORT || '587')
     const transporter = nodemailer.createTransport({
@@ -173,6 +203,9 @@ export async function POST(request: NextRequest) {
         user: process.env.SMTP_USER,
         pass: process.env.SMTP_PASS,
       },
+      connectionTimeout: SMTP_TIJDSLIMIET_MS,
+      greetingTimeout: SMTP_TIJDSLIMIET_MS,
+      socketTimeout: SMTP_TIJDSLIMIET_MS,
     })
 
     // Email naar jou (admin)
@@ -192,9 +225,9 @@ export async function POST(request: NextRequest) {
         : {}),
       // Nummer in de onderwerpregel: dan is terugbellen mogelijk zonder de
       // mail te openen.
-      subject: onvoltooidGemeld === true
+      subject: (mogelijkSpam ? '[mogelijk spam] ' : '') + (onvoltooidGemeld === true
         ? `AFGEROND (was gemeld als niet afgemaakt): ${textNaam} — ${textTelefoon}`
-        : `Nieuwe hulpvraag: ${textNaam} — ${textTelefoon}`,
+        : `Nieuwe hulpvraag: ${textNaam} — ${textTelefoon}`),
       html: `
         <!DOCTYPE html>
         <html>
@@ -241,6 +274,10 @@ export async function POST(request: NextRequest) {
                       ${safeAdresRegel}${mapsUrl ? `<br><a href="${mapsUrl}" style="color: #2563eb; font-size: 14px;">Open in Google Maps</a>` : ''}
                     </div>
                   </div>
+                  ${klikIds.length > 0 ? `<div class="field">
+                    <div class="label">Advertentieklik-id</div>
+                    <div class="value" style="font-size: 13px; word-break: break-all;">${klikIds.join('<br>')}</div>
+                  </div>` : ''}
                 </div>
 
                 <div class="info-box">
@@ -268,7 +305,7 @@ Naam: ${textNaam}
 Telefoon: ${textTelefoon}
 Email: ${textEmail}
 Adres: ${adresRegel}
-
+${klikIds.length > 0 ? `Advertentieklik-id: ${klikIds.join(', ')}\n` : ''}
 Probleem:
 ${textProbleem}
 
@@ -362,28 +399,47 @@ KvK: ${BUSINESS.KVK}
       `,
     }
 
-    // Verstuur admin-mail; de klantbevestiging is best-effort: als die faalt (typfout in het
-    // e-mailadres, greylisting) is de aanvraag tóch binnen en mag de klant geen foutmelding zien.
+    /* Alleen de mail aan de eigenaar bepaalt of de aanvraag binnen is. Zodra
+       die weg is, krijgt de browser antwoord. De bevestiging aan de klant
+       gaat daarna pas uit, via after(): die loopt door nadat het antwoord is
+       verstuurd. Eerst wachtte de bezoeker op beide mails, en bij een trage
+       mailserver gaf de browser het op terwijl de aanvraag al in de mailbox
+       stond. De bevestiging mag stil mislukken (typfout in het e-mailadres,
+       greylisting): de aanvraag is tóch binnen. */
+    nietBezorgd = { naam: textNaam, telefoon: textTelefoon }
     await transporter.sendMail(adminMailOptions)
-    if (safeEmail) {
-      try {
-        await transporter.sendMail(customerMailOptions)
-      } catch (mailError) {
-        console.error('[API Warning - Afspraak] Klantbevestiging niet verzonden', {
-          error: mailError instanceof Error ? mailError.message : 'Unknown error',
-        })
-      }
+    nietBezorgd = null
+
+    /* De bevestiging gaat alleen uit bij een geldig token uit stap 1 en als
+       het lokveld leeg is. Zonder die voorwaarde kon iedereen deze route
+       gebruiken om een mail met onze naam naar een willekeurig adres te sturen
+       (audit 3 dec 2026, J-03). De aanvraag zelf komt altijd binnen; alleen de
+       klantbevestiging blijft dan achterwege. */
+    if (safeEmail && lead && !mogelijkSpam) {
+      after(async () => {
+        try {
+          await transporter.sendMail(customerMailOptions)
+        } catch (mailError) {
+          console.error('[API Warning - Afspraak] Klantbevestiging niet verzonden', {
+            error: mailError instanceof Error ? mailError.message : 'Unknown error',
+          })
+        }
+      })
     }
 
     return NextResponse.json(
-      { message: 'Hulpvraag succesvol verzonden!' },
+      mogelijkSpam
+        ? { message: 'Hulpvraag succesvol verzonden!', counted: false }
+        : { message: 'Hulpvraag succesvol verzonden!' },
       { status: 200 }
     )
   } catch (error) {
     console.error('[API Error - Afspraak]', {
       endpoint: '/api/afspraak',
       error: error instanceof Error ? error.message : 'Unknown error',
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
+      // Alleen aanwezig als de mail aan de eigenaar niet is aangekomen: bel deze aanvrager terug.
+      ...(nietBezorgd ? { aanvragerTerugbellen: nietBezorgd } : {}),
     })
 
     // Alle mailserverfouten (verbinding, login, time-out) als 503 met belnummer, niet als vage 500

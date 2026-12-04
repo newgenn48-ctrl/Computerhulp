@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const faqs = [
   { q: 'Wat kost computerhulp aan huis?', a: `Wij rekenen ${PRICING.PER_QUARTER} per kwartier met een minimum van 3 kwartier (${PRICING.MINIMUM_TOTAL} totaal). Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. Alle bedragen zijn inclusief btw; u krijgt geen naheffing.` },
   { q: 'Wat kost een student aan huis?', a: `Hetzelfde tarief: ${PRICING.PER_QUARTER} per kwartier, met een minimum van 3 kwartier (${PRICING.MINIMUM_TOTAL}) en ${PRICING.TRAVEL} voorrijkosten. Er komt niets bovenop omdat er een student langskomt; het is gewoon ons normale tarief.` },
-  { q: 'Heb ik een abonnement nodig?', a: 'Nee. Bij ons betaalt u per bezoek. Geen maandelijkse kosten, geen jaarlijks lidmaatschap, geen verplichtingen.' },
+  { q: 'Heb ik een abonnement nodig?', a: 'Nee. Bij ons betaalt u per bezoek. Geen maandelijkse kosten, geen jaarlijks lidmaatschap.' },
   { q: 'Zit ik bij jullie vast aan een abonnement dat ik moet opzeggen?', a: 'Nee. Er is bij ons niets om op te zeggen, omdat er niets doorloopt. U belt wanneer u ons nodig heeft en betaalt alleen dat bezoek. Blijft het een jaar stil, dan kost het u ook niets.' },
   { q: 'Wat kost voorrijden?', a: `Voorrijden kost ${PRICING.TRAVEL}, in heel ${BUSINESS.REGION}, hoe ver we ook moeten rijden. Dat bedrag staat vast en komt één keer per bezoek op de rekening.` },
   { q: 'Wat kost computerhulp voor senioren?', a: `Ook ${PRICING.PER_QUARTER} per kwartier. Wij rekenen geen apart seniorentarief, maar nemen wel de tijd om het rustig uit te leggen en het u zelf te laten proberen.` },
@@ -49,26 +49,18 @@ export default function TarievenPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }} />
 
       {/* Hero */}
-      <section className="bg-surface pt-6 pb-16">
+      <section className="bg-surface pt-6 pb-8">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <p className="section-eyebrow">Tarieven</p>
           <h1 className="section-title-lg mb-4">
             Wat kost <span className="text-blue-600">computerhulp aan huis</span>?
           </h1>
-          <p className="section-subtitle max-w-2xl mx-auto mb-8">
+          <p className="section-subtitle max-w-2xl mx-auto">
             U betaalt per kwartier en alleen voor de tijd die we nodig hebben, achteraf, via pin, contant of Tikkie.
           </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={BUSINESS.PHONE_HREF} className="btn-primary" aria-label={`Bel ${BUSINESS.PHONE}`}>
-              <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
-            </a>
-            <Link href="/afspraak-maken" className="btn-secondary">
-              Afspraak maken
-              <Icon name="arrow-right-short" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-            </Link>
-          </div>
+          {/* Hier stonden een belknop en een afspraakknop, vóór het bedrag en
+              nog een keer direct eronder in de tariefkaart. Wie op deze pagina
+              komt wil eerst het bedrag zien; de knoppen staan in de kaart. */}
         </div>
       </section>
 
@@ -78,15 +70,15 @@ export default function TarievenPage() {
           <div className="card-bezel">
             <div className="card-bezel-inner">
             <div className="bg-gradient-to-r from-blue-600 to-indigo-700 px-8 py-8 text-white text-center">
-              <div className="text-sm font-semibold uppercase tracking-[0.1em] mb-2 text-blue-100">Ons tarief</div>
+              <div className="text-sm font-semibold uppercase tracking-[0.1em] mb-2 text-blue-50">Ons tarief</div>
               <div className="text-6xl font-extrabold tracking-display-tight tabular-nums mb-1">{PRICING.PER_QUARTER}</div>
-              <div className="text-xl text-blue-100">per kwartier</div>
-              <div className="text-sm text-blue-100/90 mt-1">{PRICING.VAT_NOTE}</div>
+              <div className="text-xl text-blue-50">per kwartier</div>
+              <div className="text-sm text-blue-50 mt-1">{PRICING.VAT_NOTE}</div>
             </div>
 
             <div className="px-6 sm:px-8 py-8 sm:py-10">
               <div className="text-center mb-8">
-                <div className="text-lg text-gray-700 font-medium">Minimaal 3 kwartier + voorrijkosten, all-in vanaf {PRICING.MINIMUM_ALL_IN} {PRICING.VAT_NOTE}</div>
+                <div className="text-lg text-gray-700 font-medium">Minimaal 3 kwartier + voorrijkosten, alles bij elkaar vanaf {PRICING.MINIMUM_ALL_IN} {PRICING.VAT_NOTE}</div>
               </div>
 
               <div className="space-y-4 mb-8">
@@ -104,9 +96,9 @@ export default function TarievenPage() {
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3">
-                <a href={BUSINESS.PHONE_HREF} translate="no" className="btn-primary text-base px-6 whitespace-nowrap" aria-label={`Bel ${BUSINESS.PHONE}`}>
+                <a href={BUSINESS.PHONE_HREF} className="btn-primary text-base px-4 sm:px-6" aria-label={`Bel ${BUSINESS.PHONE}`}>
                   <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-                  {BUSINESS.PHONE}
+                  <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
                 </a>
                 <Link href="/afspraak-maken" className="btn-secondary text-base px-6">
                   Afspraak maken
@@ -134,7 +126,7 @@ export default function TarievenPage() {
                 Wij rekenen {PRICING.PER_QUARTER} per kwartier, {PRICING.VAT_NOTE}, met een
                 minimum van {PRICING.MINIMUM_QUARTERS} kwartier. Daar komt {PRICING.TRAVEL} aan
                 voorrijkosten bij, één keer per bezoek en voor heel {BUSINESS.REGION}. Een bezoek
-                begint dus bij {PRICING.MINIMUM_ALL_IN} all-in: {PRICING.MINIMUM_TOTAL} voor het
+                begint dus bij {PRICING.MINIMUM_ALL_IN} alles bij elkaar: {PRICING.MINIMUM_TOTAL} voor het
                 werk en {PRICING.TRAVEL} om bij u te komen. Duurt het langer, dan rekenen we per
                 kwartier verder, zodat u nooit voor een heel uur betaalt als er een kwartier
                 overblijft.
@@ -178,7 +170,6 @@ export default function TarievenPage() {
       <section className="panel-section">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 panel panel-pad">
           <div className="text-center mb-10">
-            <p className="section-eyebrow">FAQ</p>
             <h2 className="section-title">Veelgestelde vragen over onze tarieven</h2>
           </div>
           <div className="space-y-4">
@@ -201,13 +192,13 @@ export default function TarievenPage() {
           <h2 className="cta-title mb-6">
             Hulp nodig? Bel ons gerust
           </h2>
-          <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
+          <p className="text-xl text-blue-50 mb-10 max-w-2xl mx-auto">
             We zijn 7 dagen per week bereikbaar van 08:00 tot 22:00 uur
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={BUSINESS.PHONE_HREF} className="btn-cta-white">
+            <a href={BUSINESS.PHONE_HREF} className="btn-cta-white" aria-label={`Bel ${BUSINESS.PHONE}`}>
               <Icon name="phone" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link href="/afspraak-maken" className="btn-cta-dark">
               Afspraak maken

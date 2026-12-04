@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Icon } from '@/components/icons'
 import Hero from '@/components/sections/Hero'
-import { BUSINESS, PRICING, HOURS, OG_IMAGE, NO_FIX_PROMISE } from '@/lib/constants'
+import { BUSINESS, BUSINESS_ENTITY_ID, PRICING, HOURS, OG_IMAGE, NO_FIX_PROMISE } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'Over ons | Uw HBO-student aan huis',
@@ -20,30 +20,16 @@ export const metadata: Metadata = {
   },
 }
 
+/* Hier stond een eigen Organization onder #organization, met een andere
+   beschrijving en logomaten dan de LocalBusiness. Eén bedrijf, één entiteit:
+   deze pagina verwijst nu alleen naar BUSINESS_ENTITY_ID (audit 3 dec 2026). */
 const organizationSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': `${BUSINESS.URL}/#organization`,
-  name: BUSINESS.NAME,
-  url: BUSINESS.URL,
-  logo: {
-    '@type': 'ImageObject',
-    url: `${BUSINESS.URL}/logo.png`,
-    width: '250',
-    height: '60',
-  },
-  description: `Computerhulp aan huis in heel ${BUSINESS.REGION}, door HBO IT-studenten uit de regio.`,
-  address: {
-    '@type': 'PostalAddress',
-    addressRegion: BUSINESS.REGION,
-    addressCountry: BUSINESS.COUNTRY,
-  },
-  telephone: BUSINESS.PHONE_INTL,
-  email: BUSINESS.EMAIL,
-  areaServed: {
-    '@type': 'State',
-    name: BUSINESS.REGION,
-  },
+  '@type': 'AboutPage',
+  url: `${BUSINESS.URL}/over-ons`,
+  name: `Over ${BUSINESS.NAME}`,
+  inLanguage: 'nl-NL',
+  about: { '@id': BUSINESS_ENTITY_ID },
 }
 
 const breadcrumbData = {
@@ -128,7 +114,7 @@ export default function OverOnsPage() {
             {[
               { icon: 'users', title: 'Persoonlijk & geduldig', desc: 'We nemen de tijd om alles rustig uit te leggen. Geen haast, geen irritatie als iets niet direct lukt.' },
               { icon: 'check-circle', title: 'Eerlijk & transparant', desc: `Vaste prijs van ${PRICING.PER_QUARTER} per kwartier. Geen verrassingen achteraf. We verkopen niets onnodigs.` },
-              { icon: 'clock', title: 'Snel & vakkundig', desc: `Onze studenten doen dit dagelijks en lossen de meeste problemen ter plekke op. Meestal binnen 24 uur bij u thuis.` },
+              { icon: 'clock', title: 'Snel & vakkundig', desc: `Onze studenten kennen de computers, printers en wifi die u thuis ook heeft. Meestal binnen 24 uur bij u thuis.` },
               { icon: 'heart', title: 'Voor alle leeftijden', desc: 'We passen ons tempo en onze uitleg aan u aan. Geen haast, geen vaktermen.' },
               { icon: 'home', title: 'Bij u thuis', desc: `Geen gedoe met uw computer ergens naartoe brengen. We komen bij u thuis, ${PRICING.TRAVEL} voorrijkosten.` },
               { icon: 'shield', title: 'Gewoon te controleren', desc: `Ingeschreven bij de KvK onder ${BUSINESS.KVK}. U betaalt pas achteraf, dus u zit nergens aan vast.` },
@@ -172,7 +158,7 @@ export default function OverOnsPage() {
           </div>
 
           <p className="text-center text-sm text-gray-500">
-            Wilt u vooraf weten wie er komt? Bel <a href={BUSINESS.PHONE_HREF} className="text-blue-600 font-medium hover:underline">{BUSINESS.PHONE}</a>, dan vertellen we wie er ingepland staat.
+            Wilt u vooraf weten wie er komt? Bel <a href={BUSINESS.PHONE_HREF} translate="no" className="text-link whitespace-nowrap">{BUSINESS.PHONE}</a>, dan vertellen we wie er ingepland staat.
           </p>
         </div>
       </section>
@@ -213,13 +199,13 @@ export default function OverOnsPage() {
       <section className="cta-section-blue">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="cta-title mb-6">Hulp nodig?</h2>
-          <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
+          <p className="text-xl text-blue-50 mb-10 max-w-2xl mx-auto">
             Neem contact op voor persoonlijke computerhulp aan huis. Meestal binnen 24 uur bij u in {BUSINESS.REGION}.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={BUSINESS.PHONE_HREF} className="btn-cta-white" aria-label={`Bel ${BUSINESS.PHONE}`}>
               <Icon name="phone" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link href="/afspraak-maken" className="btn-cta-dark">
               Afspraak maken

@@ -24,6 +24,13 @@ declare global {
 /** sessionStorage-sleutel die het formulier zet vlak vóór de doorverwijzing naar de bedankpagina. */
 export const LEAD_SENT_KEY = 'chzh-lead-sent'
 
+/** sessionStorage-sleutel die het formulier zet zodra een aanvraag als conversie is geteld.
+ *  Het belklik-script in app/layout.tsx leest dezelfde sleutel (daar als letterlijke tekst,
+ *  want een inline script kan niet importeren): wie na zijn aanvraag ook nog belt, is één
+ *  klant en hoort in Google Ads niet als twee conversies te staan. De vlag blijft staan
+ *  tot het tabblad sluit en wordt dus, anders dan LEAD_SENT_KEY, niet weggehaald. */
+export const LEAD_DONE_KEY = 'chzh-lead-afgerond'
+
 /**
  * Fires a Google Ads conversion event on mount, maar alleen als het formulier
  * daadwerkelijk zojuist is verzonden. Zonder deze vlag (direct bezoek, verversen,

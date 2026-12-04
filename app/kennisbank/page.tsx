@@ -67,7 +67,7 @@ export default function KennisbankPage() {
     url: CANONICAL,
     inLanguage: 'nl-NL',
     publisher: { '@type': 'LocalBusiness',
- '@id': BUSINESS_ENTITY_ID, name: BUSINESS.NAME, telephone: BUSINESS.PHONE, url: BUSINESS.URL },
+ '@id': BUSINESS_ENTITY_ID, name: BUSINESS.NAME, telephone: BUSINESS.PHONE_INTL, url: BUSINESS.URL },
     hasPart: articles.map(a => ({
       '@type': 'Article',
       headline: a.title,
@@ -96,9 +96,9 @@ export default function KennisbankPage() {
               waarom het verstandig is er iemand naar te laten kijken. Geen vaktaal, gewoon uitleg.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href={BUSINESS.PHONE_HREF} translate="no" className="btn-primary" aria-label={`Bel ${BUSINESS.PHONE}`}>
+              <a href={BUSINESS.PHONE_HREF} className="btn-primary" aria-label={`Bel ${BUSINESS.PHONE}`}>
                 <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-                {BUSINESS.PHONE}
+                <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
               </a>
               <Link href="/afspraak-maken" className="btn-secondary">
                 Afspraak maken
@@ -173,11 +173,11 @@ export default function KennisbankPage() {
             <p className="body-copy text-gray-700">
               Een geduldige HBO IT-student komt bij u thuis, lost het op en legt in gewone woorden uit
               wat hij doet. Bel{' '}
-              <a href={BUSINESS.PHONE_HREF} translate="no" className="text-blue-600 hover:text-blue-800 font-semibold">{BUSINESS.PHONE}</a>{' '}
+              <a href={BUSINESS.PHONE_HREF} translate="no" className="text-link whitespace-nowrap">{BUSINESS.PHONE}</a>{' '}
               of bekijk eerst{' '}
-              <Link href="/diensten" className="text-blue-600 hover:text-blue-800 font-semibold">waar wij u mee helpen</Link>{' '}
+              <Link href="/diensten" className="text-link">waar wij u mee helpen</Link>{' '}
               en{' '}
-              <Link href="/tarieven" className="text-blue-600 hover:text-blue-800 font-semibold">wat het kost</Link>.
+              <Link href="/tarieven" className="text-link">wat het kost</Link>.
             </p>
           </div>
         </section>

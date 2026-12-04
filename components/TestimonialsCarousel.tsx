@@ -55,6 +55,15 @@ export default function TestimonialsCarousel(props: TestimonialsCarouselProps) {
   )
 }
 
+/* Wie in het besturingssysteem 'minder beweging' heeft aangezet, krijgt de
+   volgende review direct in beeld in plaats van een schuivende animatie.
+   De regel in globals.css dekt alleen CSS; scrollTo en scrollBy vanuit
+   script trekken zich daar niets van aan, dus hier vragen we het zelf op. */
+function scrollBehavior(): ScrollBehavior {
+  if (typeof window === 'undefined' || !window.matchMedia) return 'auto'
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}
+
 function TestimonialsCarouselInner({ testimonials }: TestimonialsCarouselProps) {
   const scrollRef = useRef<HTMLDivElement>(null)
   const [canScrollLeft, setCanScrollLeft] = useState(false)
@@ -75,7 +84,9 @@ function TestimonialsCarouselInner({ testimonials }: TestimonialsCarouselProps) 
     checkScroll()
     const ref = scrollRef.current
     if (ref) {
-      ref.addEventListener('scroll', checkScroll)
+      /* passive: de luisteraar leest alleen de positie en houdt het
+         scrollen zelf nooit tegen, dus de browser hoeft er niet op te wachten. */
+      ref.addEventListener('scroll', checkScroll, { passive: true })
       return () => ref.removeEventListener('scroll', checkScroll)
     }
   }, [])
@@ -86,49 +97,58 @@ function TestimonialsCarouselInner({ testimonials }: TestimonialsCarouselProps) 
     if (!container) return
     const card = container.querySelector('[role="listitem"]') as HTMLElement | null
     if (!card) return
-    container.scrollTo({ left: idx * (card.offsetWidth + 24), behavior: 'smooth' })
+    container.scrollTo({ left: idx * (card.offsetWidth + 24), behavior: scrollBehavior() })
   }
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
       const cardWidth = (scrollRef.current.querySelector('[role="listitem"]') as HTMLElement)?.offsetWidth || 400
       const scrollAmount = direction === 'left' ? -cardWidth - 24 : cardWidth + 24
-      scrollRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' })
+      scrollRef.current.scrollBy({ left: scrollAmount, behavior: scrollBehavior() })
     }
   }
 
   return (
     <div className="relative">
-      {/* Left Arrow - Desktop only */}
+      {/* Pijl naar links, alleen op desktop. Aan het begin van de rij is hij
+          uitgeschakeld en niet alleen doorzichtig: een onzichtbare knop die
+          nog wel focus krijgt, is voor wie met het toetsenbord werkt een
+          plek waar de focus zoekraakt. */}
       <button
+        type="button"
         onClick={() => scroll('left')}
-        className={`carousel-arrow left-0 -translate-x-4 ${
-          canScrollLeft ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}
+        disabled={!canScrollLeft}
+        className="carousel-arrow left-0 -translate-x-4 disabled:opacity-0 disabled:pointer-events-none"
         aria-label="Vorige reviews"
       >
         <Icon name="chevron-left" className="w-6 h-6 text-gray-700" strokeWidth={2} aria-hidden="true" />
       </button>
 
-      {/* Right Arrow - Desktop only */}
+      {/* Pijl naar rechts, alleen op desktop */}
       <button
+        type="button"
         onClick={() => scroll('right')}
-        className={`carousel-arrow right-0 translate-x-4 ${
-          canScrollRight ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}
+        disabled={!canScrollRight}
+        className="carousel-arrow right-0 translate-x-4 disabled:opacity-0 disabled:pointer-events-none"
         aria-label="Volgende reviews"
       >
         <Icon name="chevron-right" className="w-6 h-6 text-gray-700" strokeWidth={2} aria-hidden="true" />
       </button>
 
-      {/* Swipeable container */}
+      {/* De schuifbak zelf. Met tabIndex is hij ook met het toetsenbord te
+          bereiken en met de pijltjestoetsen te verschuiven; zonder kon je de
+          reviews voorbij de eerste drie alleen met muis of vinger zien. De
+          lijst met reviews staat er als eigen element in, zodat de bak een
+          benoemd gebied is en de lijst een lijst blijft. */}
       <div
         ref={scrollRef}
-        className="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-4 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0"
+        className="overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-4 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-        role="list"
-        aria-label="Klantbeoordelingen carousel"
+        role="region"
+        aria-label="Klantbeoordelingen, schuif opzij voor meer"
+        tabIndex={0}
       >
+       <div className="flex gap-6" role="list">
         {testimonials.map((testimonial, idx) => (
           <div
             key={idx}
@@ -159,6 +179,7 @@ function TestimonialsCarouselInner({ testimonials }: TestimonialsCarouselProps) 
             </footer>
           </div>
         ))}
+       </div>
       </div>
 
       {/* Stipjes, mobiel. Het waren decoratieve divjes die uitzagen als
@@ -176,7 +197,7 @@ function TestimonialsCarouselInner({ testimonials }: TestimonialsCarouselProps) 
           >
             <span
               className={`h-2 rounded-full transition-colors duration-200 ${
-                idx === activeIdx ? 'w-5 bg-blue-600' : 'w-2 bg-gray-300'
+                idx === activeIdx ? 'w-5 bg-blue-600' : 'w-2 bg-gray-400'
               }`}
             />
           </button>

@@ -41,7 +41,7 @@ export default function FAQPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href={BUSINESS.PHONE_HREF} className="btn-primary" aria-label={`Bel ${BUSINESS.PHONE}`}>
                 <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-                {BUSINESS.PHONE}
+                <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
               </a>
               <Link href="/afspraak-maken" className="btn-secondary">
                 Afspraak maken
@@ -82,13 +82,13 @@ export default function FAQPage() {
         <section className="cta-section-blue" aria-label="Contact opnemen">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
             <h2 className="cta-title mb-4">Staat uw vraag er niet bij?</h2>
-            <p className="text-xl text-blue-100 mb-8">
+            <p className="text-xl text-blue-50 mb-8">
               Bel ons direct of stuur een bericht, we helpen u graag verder.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href={BUSINESS.PHONE_HREF} className="btn-cta-white" aria-label={`Bel ${BUSINESS.PHONE}`}>
                 <Icon name="phone" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-                {BUSINESS.PHONE}
+                <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
               </a>
               <Link href="/afspraak-maken" className="btn-cta-dark">
                 Afspraak maken

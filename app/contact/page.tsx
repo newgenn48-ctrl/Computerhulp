@@ -56,11 +56,11 @@ export default function ContactPage() {
                       <Icon name="phone" className="w-6 h-6 sm:w-7 sm:h-7 text-white" strokeWidth={2} aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-blue-100 text-sm mb-0.5">De snelste manier</p>
+                      <p className="text-white text-sm mb-0.5">De snelste manier</p>
                       <div translate="no" className="text-2xl sm:text-3xl font-bold whitespace-nowrap tabular-nums tracking-tight">
                         {BUSINESS.PHONE}
                       </div>
-                      <p className="text-blue-100 text-sm mt-0.5">
+                      <p className="text-white text-sm mt-0.5">
                         <span className="whitespace-nowrap">{HOURS.DAYS}</span>{' '}
                         <span className="whitespace-nowrap">· {HOURS.OPEN}–{HOURS.CLOSE}</span>
                       </p>
@@ -111,13 +111,13 @@ export default function ContactPage() {
                   <p className="text-sm text-gray-600 mb-4">
                     In heel {BUSINESS.REGION}, voorrijkosten {PRICING.TRAVEL}.
                   </p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {TOP_CITIES.slice(0, 8).map(({ name: city }) => (
-                      <span key={city} className="bg-surface px-3 py-1.5 rounded-full text-sm text-gray-700 border border-gray-200">
-                        {city}
-                      </span>
-                    ))}
-                  </div>
+                  {/* Gewone tekst, geen rondjes met een rand: die zagen eruit
+                      als de klikbare plaatsknoppen elders op de site, maar
+                      er zat geen link achter. De link naar alle plaatsen
+                      staat er direct onder. */}
+                  <p className="text-gray-700 mb-2">
+                    Onder meer {TOP_CITIES.slice(0, 8).map(({ name }) => name).join(', ')}.
+                  </p>
                   <Link href="/locaties" className="inline-flex items-center gap-2 min-h-[44px] text-blue-700 hover:text-blue-800 font-semibold text-sm">
                     Bekijk alle {cityCount} locaties
                     <Icon name="arrow-right-short" className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
@@ -149,7 +149,7 @@ export default function ContactPage() {
                     aria-label={`Bel ${BUSINESS.PHONE}`}
                   >
                     <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-                    <span translate="no">{BUSINESS.PHONE}</span>
+                    <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
                   </a>
                   <Link href="/afspraak-maken" className="btn-secondary w-full">
                     Afspraak aanvragen

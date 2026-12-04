@@ -45,7 +45,7 @@ export default function WaaromOnsPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={BUSINESS.PHONE_HREF} className="btn-primary" aria-label={`Bel ${BUSINESS.PHONE}`}>
               <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link href="/afspraak-maken" className="btn-secondary">
               Afspraak maken
@@ -141,7 +141,7 @@ export default function WaaromOnsPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-12">
             <a href={BUSINESS.PHONE_HREF} className="btn-primary" aria-label={`Bel ${BUSINESS.PHONE}`}>
               <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link href="/afspraak-maken" className="btn-secondary">
               Afspraak maken
@@ -208,13 +208,13 @@ export default function WaaromOnsPage() {
           <h2 className="cta-title mb-6">
             Overtuigd? Wij helpen u graag
           </h2>
-          <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
+          <p className="text-xl text-blue-50 mb-10 max-w-2xl mx-auto">
             Bel ons gerust of maak online een afspraak. Meestal binnen 24 uur staan we voor uw deur.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={BUSINESS.PHONE_HREF} className="btn-cta-white" aria-label={`Bel ${BUSINESS.PHONE}`}>
               <Icon name="phone" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link href="/afspraak-maken" className="btn-cta-dark">
               Afspraak maken

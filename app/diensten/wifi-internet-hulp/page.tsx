@@ -98,12 +98,12 @@ export default function WifiInternetHulpPage() {
         eyebrow={<>Wifi & Internet · {BUSINESS.REGION}</>}
         title={<><span className="hero-highlight">Wifi</span>- en internethulp aan huis</>}
         descriptions={[
-          <>Heeft u hulp nodig bij uw wifi of internet? Slecht bereik of traag internet? <strong>In 7 van de 10 gevallen</strong> ligt het aan de router, en dan is het meestal binnen een uur opgelost.</>,
+          <>Heeft u hulp nodig bij uw wifi of internet? Slecht bereik of traag internet? Vaak ligt het aan de router of aan de plek waar die staat, en dat is meestal snel op te lossen.</>,
         ]}
         trustLine=""
         pills={[
           { icon: 'money', label: 'Betaalbare tarieven' },
-          { icon: 'book', label: 'HBO-opgeleide studenten' },
+          { icon: 'book', label: 'IT-studenten uit de regio' },
           { icon: 'check', label: '7 dagen per week' },
         ]}
       />
@@ -137,7 +137,7 @@ export default function WifiInternetHulpPage() {
       {/* Testimonials - Swipeable Carousel */}
       <TestimonialsSection
         testimonials={SHORT_TESTIMONIALS}
-        subtitle="Wij helpen dagelijks mensen in heel Zuid-Holland"
+        subtitle="Ervaringen van klanten uit heel Zuid-Holland"
       />
       <PricingSection />
 
@@ -167,7 +167,10 @@ export default function WifiInternetHulpPage() {
       <section className="py-12 lg:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <h2 className="content-title mb-4">Wifi en internet problemen vakkundig opgelost</h2>
-          <div className="prose prose-lg text-gray-600 max-w-none">
+          {/* Hier stond `prose prose-lg`, maar de typography-plugin is niet
+              geïnstalleerd: die klassen deden niets. De leesmaat komt nu van
+              .body-copy, en twee alinea's onder elkaar krijgen weer lucht. */}
+          <div className="body-copy text-gray-600 [&>p+p]:mt-4">
             <p>Slecht wifi-bereik, traag internet of apparaten die steeds de verbinding verliezen, het zijn problemen die in bijna elk huishouden voorkomen. De oorzaak kan vari&euml;ren van een verkeerd geplaatste router tot een verouderd netwerk of storing van buitenaf.</p>
             <p>Onze HBO-studenten analyseren uw situatie ter plekke en bieden een passende oplossing: router herplaatsen, een wifi-versterker of meshsysteem installeren, of uw netwerk helemaal opnieuw configureren. We zorgen dat al uw apparaten, van laptop en telefoon tot smart-tv en printer, stabiel verbonden zijn.</p>
             <p>Wilt u wifi laten installeren of een heel thuisnetwerk laten aanleggen, dan doen we dat ook: we kiezen de plek van de router, leggen zo nodig een kabel weg en stellen het netwerk in met een naam en wachtwoord die u kunt onthouden. U krijgt ze op papier mee, zodat u later niet hoeft te zoeken.</p>
@@ -183,11 +186,11 @@ export default function WifiInternetHulpPage() {
       <section className="cta-section-blue">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="cta-title mb-6">Wifi-problemen?</h2>
-          <p className="text-xl text-blue-100 mb-10">Neem contact op en we komen vandaag of morgen al bij u langs</p>
+          <p className="text-xl text-blue-50 mb-10">Neem contact op en we komen vandaag of morgen al bij u langs</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={BUSINESS.PHONE_HREF} className="btn-cta-white" aria-label={`Bel ${BUSINESS.PHONE}`}>
               <Icon name="phone" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link href="/afspraak-maken" className="btn-cta-dark">
               Afspraak maken

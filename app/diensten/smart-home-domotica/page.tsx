@@ -102,7 +102,7 @@ export default function SmartHomeDomoticaPage() {
         trustLine=""
         pills={[
           { icon: 'money', label: 'Betaalbare tarieven' },
-          { icon: 'book', label: 'HBO-opgeleide studenten' },
+          { icon: 'book', label: 'IT-studenten uit de regio' },
           { icon: 'check', label: '7 dagen per week' },
         ]}
       />
@@ -136,7 +136,7 @@ export default function SmartHomeDomoticaPage() {
       {/* Testimonials - Swipeable Carousel */}
       <TestimonialsSection
         testimonials={SHORT_TESTIMONIALS}
-        subtitle="Wij helpen dagelijks mensen in heel Zuid-Holland"
+        subtitle="Ervaringen van klanten uit heel Zuid-Holland"
       />
       <PricingSection />
 
@@ -166,7 +166,10 @@ export default function SmartHomeDomoticaPage() {
       <section className="py-12 lg:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <h2 className="content-title mb-4">Smart home installatie door een HBO-student</h2>
-          <div className="prose prose-lg text-gray-600 max-w-none">
+          {/* Hier stond `prose prose-lg`, maar de typography-plugin is niet
+              geïnstalleerd: die klassen deden niets. De leesmaat komt nu van
+              .body-copy, en twee alinea's onder elkaar krijgen weer lucht. */}
+          <div className="body-copy text-gray-600 [&>p+p]:mt-4">
             <p>Een slim huis begint met de juiste installatie. Of u nu slimme verlichting, een slimme thermostaat, beveiligingscamera&apos;s of een complete domotica-oplossing wilt, het kan overweldigend zijn om alles zelf te configureren en te koppelen.</p>
             <p>Onze HBO-studenten komen bij u thuis en zorgen dat al uw slimme apparaten perfect samenwerken. We koppelen alles aan uw smartphone, stellen spraakbesturing in via Google Home of Alexa, en maken handige automatiseringen. Zodat uw huis niet alleen slim is, maar ook makkelijk te bedienen.</p>
           </div>
@@ -181,11 +184,11 @@ export default function SmartHomeDomoticaPage() {
       <section className="cta-section-blue">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="cta-title mb-6">Klaar voor een slim huis?</h2>
-          <p className="text-xl text-blue-100 mb-10">We installeren en koppelen alles voor u. Neem vandaag nog contact op!</p>
+          <p className="text-xl text-blue-50 mb-10">We installeren en koppelen alles voor u. Neem vandaag nog contact op!</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={BUSINESS.PHONE_HREF} className="btn-cta-white" aria-label={`Bel ${BUSINESS.PHONE}`}>
               <Icon name="phone" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link href="/afspraak-maken" className="btn-cta-dark">
               Afspraak maken

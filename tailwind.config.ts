@@ -22,41 +22,16 @@ const config: Config = {
           800: '#1e40af',
           900: '#1e3a8a',
         },
-        // Warm accent — gebruikt voor highlights, numbers, editorial moments
-        accent: {
-          50: '#fff7ed',
-          100: '#ffedd5',
-          200: '#fed7aa',
-          300: '#fdba74',
-          400: '#fb923c',
-          500: '#f97316',
-          600: '#ea580c',
-          700: '#c2410c',
-        },
-        // NIET MEER IN GEBRUIK. Hier stond: "Actie/conversie — groen.
-        // Uitsluitend voor bellen en afspraak maken." Dat uitgangspunt is
-        // losgelaten: de eigenaar wil één merkkleur, en groen viel overal op
-        // als vreemde eend. Alle knoppen en vinkjes zijn nu blauw.
+        // Hier stonden nog twee schalen: `accent` (oranje) en `action` (groen).
+        // Beide zijn verwijderd nadat een zoekactie over app/, components/ en
+        // lib/ liet zien dat geen enkele klasse ze nog gebruikte. De eigenaar
+        // wil één merkkleur: alle knoppen en vinkjes zijn blauw.
         //
-        // Groen heeft op deze site nog maar twee taken, en die staan los van
-        // deze schaal: de bevestiging na een verzonden offerte (daar betekent
-        // groen 'gelukt', niet 'merk'), en het nagebootste browservenster op
-        // /website-laten-maken (stoplichtjes en het SSL-slotje, die groen zijn
-        // omdat een echte browser dat ook is).
-        //
-        // Pak deze schaal dus niet voor een knop of een vinkje. Gebruik blauw.
-        action: {
-          50:  '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#4ade80',
-          500: '#22c55e',
-          600: '#16a34a',
-          700: '#15803d',
-          800: '#166534',
-          900: '#14532d',
-        },
+        // Groen heeft op deze site nog maar een paar taken, en die komen uit de
+        // standaardkleuren van Tailwind, niet uit een eigen schaal: de
+        // bevestiging na een verzonden offerte (daar betekent groen 'gelukt',
+        // niet 'merk'), het nagebootste browservenster op /website-laten-maken
+        // en het WhatsApp-logo. Voeg dus geen tweede merkschaal toe.
         // Eén zachte paginakleur. Wit = kaart, surface = achtergrond.
         // Daardoor lezen kaarten als losse objecten in plaats van als
         // vlakken die in de pagina oplossen.
@@ -92,7 +67,7 @@ const config: Config = {
       // text-sm leest is dat te klein; nu 15px en 16px.
       fontSize: {
         'xs':   ['0.75rem',   { lineHeight: '1.5' }],   // 12px
-        'sm':   ['0.9375rem', { lineHeight: '1.6' }],   // 15px
+        'sm':   ['1rem',      { lineHeight: '1.6' }],   // 16px: niets wat iemand moet lezen staat kleiner
         'base': ['1rem',      { lineHeight: '1.7' }],   // 16px
         'lg':   ['1.05rem',   { lineHeight: '1.7' }],   // 16,8px
         'xl':   ['1.22rem',   { lineHeight: '1.75' }],  // 19,5px
@@ -121,13 +96,19 @@ const config: Config = {
       // grijze achtergrond echt laat drijven.
       boxShadow: {
         'card-hover': '0 20px 40px -12px rgb(37 99 235 / 0.15)',
-        'soft': '0 6px 18px -4px rgb(15 23 42 / 0.06), 0 2px 6px -2px rgb(15 23 42 / 0.04)',
-        'soft-lg': '0 18px 46px -12px rgb(15 23 42 / 0.14), 0 6px 16px -6px rgb(15 23 42 / 0.08)',
+        // Diepte (4 dec 2026, eigenaar: "iets 3d"). Gelaagd: een lichtrand
+        // bovenin (inset) als een rand die licht vangt, dan een korte harde
+        // schaduw direct onder de kaart en een lange zachte verder weg. Getint
+        // naar het merkblauw in plaats van grijs, zodat het niet vuil oogt.
+        'soft': 'inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(30 58 138 / 0.06), 0 4px 10px -2px rgb(30 58 138 / 0.08), 0 16px 32px -14px rgb(30 58 138 / 0.18)',
+        'soft-lg': 'inset 0 1px 0 rgb(255 255 255 / 0.9), 0 2px 4px rgb(30 58 138 / 0.06), 0 14px 28px -8px rgb(30 58 138 / 0.16), 0 36px 64px -24px rgb(30 58 138 / 0.32)',
+        // Voor iconvlakken en nummerbolletjes: licht van boven, schaduw van
+        // onder, zodat ze als een knopje uit het vlak komen.
+        'depth': 'inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -3px 0 rgb(15 23 42 / 0.18), 0 8px 18px -6px rgb(37 99 235 / 0.55)',
         'panel': '0 18px 60px rgb(15 23 42 / 0.08), 0 2px 8px rgb(15 23 42 / 0.04)',
       },
       backgroundImage: {
         'gradient-primary': 'linear-gradient(135deg, #2563eb 0%, #1e40af 100%)',
-        'gradient-accent': 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)',
         'subtle-grid': 'radial-gradient(circle at 1px 1px, rgb(0 0 0 / 0.04) 1px, transparent 0)',
       },
     },

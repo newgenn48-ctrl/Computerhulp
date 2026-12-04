@@ -121,7 +121,7 @@ export default async function RegioPage({ params }: PageProps) {
     '@type': 'Service',
     serviceType: 'Computerhulp aan huis',
     provider: { '@type': 'LocalBusiness',
- '@id': BUSINESS_ENTITY_ID, name: BUSINESS.NAME, telephone: BUSINESS.PHONE, url: BUSINESS.URL },
+ '@id': BUSINESS_ENTITY_ID, name: BUSINESS.NAME, telephone: BUSINESS.PHONE_INTL, url: BUSINESS.URL },
     areaServed: region.cities.map(c => ({ '@type': 'City', name: c.name })),
   }
 
@@ -196,7 +196,7 @@ export default async function RegioPage({ params }: PageProps) {
 
       <TestimonialsSection
         testimonials={HUB_TESTIMONIALS}
-        subtitle={<>Dagelijks helpen we mensen in heel {BUSINESS.REGION}</>}
+        subtitle={<>Ervaringen van klanten uit heel {BUSINESS.REGION}</>}
       />
       <PricingSection />
 
@@ -241,12 +241,12 @@ export default async function RegioPage({ params }: PageProps) {
             Een geduldige HBO IT-student komt bij u thuis en gaat pas aan de slag als duidelijk is
             wat u dwarszit. Terwijl hij werkt legt hij in gewone woorden uit wat er gebeurt, zodat u
             het de volgende keer zelf kunt. Dat geldt voor{' '}
-            <Link href="/diensten/computer-laptop-hulp" className="text-blue-600 hover:text-blue-800 font-medium">computer en laptop</Link>,{' '}
-            <Link href="/diensten/wifi-internet-hulp" className="text-blue-600 hover:text-blue-800 font-medium">wifi en internet</Link>,{' '}
-            <Link href="/diensten/printer-scanner-hulp" className="text-blue-600 hover:text-blue-800 font-medium">printer en scanner</Link>,{' '}
-            <Link href="/diensten/email-hulp" className="text-blue-600 hover:text-blue-800 font-medium">e-mail</Link>,{' '}
-            <Link href="/diensten/smartphone-hulp-aan-huis" className="text-blue-600 hover:text-blue-800 font-medium">telefoon en tablet</Link> en{' '}
-            <Link href="/diensten/tv-installatie" className="text-blue-600 hover:text-blue-800 font-medium">de televisie</Link>.
+            <Link href="/diensten/computer-laptop-hulp" className="text-link">computer en laptop</Link>,{' '}
+            <Link href="/diensten/wifi-internet-hulp" className="text-link">wifi en internet</Link>,{' '}
+            <Link href="/diensten/printer-scanner-hulp" className="text-link">printer en scanner</Link>,{' '}
+            <Link href="/diensten/email-hulp" className="text-link">e-mail</Link>,{' '}
+            <Link href="/diensten/smartphone-hulp-aan-huis" className="text-link">telefoon en tablet</Link> en{' '}
+            <Link href="/diensten/tv-installatie" className="text-link">de televisie</Link>.
           </p>
 
           <p className="body-copy text-gray-700 mb-6">
@@ -256,10 +256,10 @@ export default async function RegioPage({ params }: PageProps) {
 
           <p className="body-copy text-gray-700">
             Kunnen wij u helpen in {inRegio}? Bel{' '}
-            <a href={BUSINESS.PHONE_HREF} translate="no" className="text-blue-600 hover:text-blue-800 font-semibold">{BUSINESS.PHONE}</a>{' '}
-            of <Link href="/afspraak-maken" className="text-blue-600 hover:text-blue-800 font-semibold">vraag online een afspraak aan</Link>.
+            <a href={BUSINESS.PHONE_HREF} translate="no" className="text-link whitespace-nowrap">{BUSINESS.PHONE}</a>{' '}
+            of <Link href="/afspraak-maken" className="text-link">vraag online een afspraak aan</Link>.
             Liever eerst alle plaatsen zien? Bekijk{' '}
-            <Link href="/locaties" className="text-blue-600 hover:text-blue-800 font-semibold">het volledige werkgebied</Link>.
+            <Link href="/locaties" className="text-link">het volledige werkgebied</Link>.
           </p>
         </div>
       </section>
@@ -269,20 +269,20 @@ export default async function RegioPage({ params }: PageProps) {
       <section className="cta-section-blue" aria-label="Contact opnemen">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="cta-title mb-6">Kunnen wij u helpen in {inRegio}?</h2>
-          <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
+          <p className="text-xl text-blue-50 mb-10 max-w-2xl mx-auto">
             Bel ons gerust, of vraag online een afspraak aan. Een student komt bij u thuis langs.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <a href={BUSINESS.PHONE_HREF} translate="no" className="btn-cta-white" aria-label={`Bel ${BUSINESS.PHONE}`}>
+            <a href={BUSINESS.PHONE_HREF} className="btn-cta-white" aria-label={`Bel ${BUSINESS.PHONE}`}>
               <Icon name="phone" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link href="/afspraak-maken" className="btn-cta-dark">
               Afspraak maken
               <Icon name="arrow-right-short" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
-          <div className="flex flex-wrap justify-center gap-6 text-sm text-blue-100">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-base text-white">
             <span className="flex items-center gap-2">
               <Icon name="check-circle" className="w-4 h-4 text-blue-200" aria-hidden="true" />{HOURS.DAYS}
             </span>

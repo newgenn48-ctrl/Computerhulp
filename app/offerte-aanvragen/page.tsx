@@ -103,14 +103,30 @@ export default function OfferteAanvragenPage() {
       setSubmitStatus('idle')
 
       try {
+        /* De API leest `deadline` en `beschrijving`, maar die velden bestonden
+           niet in dit formulier: tijdlijn, opmerkingen, bedrijf, technologie en
+           functionaliteiten kwamen nooit in de mail aan (audit 3 dec 2026, J-01).
+           Keuzelijsten gaan als leesbare tekst mee, niet als interne waarde. */
+        const tekst = (name: string) => ((formData.get(name) as string | null) ?? '').trim()
+        const keuze = (name: string) => {
+          const el = form.elements.namedItem(name) as HTMLSelectElement | null
+          return el && el.value ? (el.selectedOptions[0]?.text ?? '').trim() : ''
+        }
+        const beschrijving = [
+          tekst('bedrijf') && `Bedrijfsnaam: ${tekst('bedrijf')}`,
+          keuze('technologie') && `Technologie: ${keuze('technologie')}`,
+          tekst('functionaliteiten') && `Functionaliteiten:\n${tekst('functionaliteiten')}`,
+          tekst('opmerkingen') && `Opmerkingen:\n${tekst('opmerkingen')}`,
+        ].filter(Boolean).join('\n\n')
+
         const data = {
-          naam: formData.get('naam') as string,
-          email: formData.get('email') as string,
-          telefoon: formData.get('telefoon') as string,
+          naam: tekst('naam'),
+          email: tekst('email'),
+          telefoon: tekst('telefoon'),
           type_website: formData.get('type_website') as string,
-          budget: formData.get('budget') as string,
-          deadline: formData.get('deadline') as string,
-          beschrijving: formData.get('beschrijving') as string,
+          budget: keuze('budget'),
+          deadline: keuze('tijdlijn'),
+          beschrijving,
           website: formData.get('website') as string,
         }
 
@@ -155,7 +171,7 @@ export default function OfferteAanvragenPage() {
           >
             Vraag Uw Website Offerte Aan
           </h1>
-          <p className="text-xl text-blue-100 max-w-2xl mx-auto">
+          <p className="text-xl text-blue-50 max-w-2xl mx-auto">
             Vul het formulier in en ontvang meestal binnen 24 uur een offerte op maat
           </p>
         </div>
@@ -232,6 +248,8 @@ export default function OfferteAanvragenPage() {
                     type="text"
                     id="bedrijf"
                     name="bedrijf"
+                    maxLength={100}
+                    autoComplete="organization"
                     className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-colors outline-none"
                     placeholder="Optioneel"
                   />
@@ -368,6 +386,7 @@ export default function OfferteAanvragenPage() {
                 <textarea
                   id="functionaliteiten"
                   name="functionaliteiten"
+                  maxLength={1500}
                   rows={4}
                   className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-colors outline-none resize-none"
                   placeholder="Bijv: Contactformulier, blog, online afspraken boeken, nieuwsbrief, webshop met betalingen, etc."
@@ -401,6 +420,7 @@ export default function OfferteAanvragenPage() {
                 <textarea
                   id="opmerkingen"
                   name="opmerkingen"
+                  maxLength={1500}
                   rows={4}
                   className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-colors outline-none resize-none"
                   placeholder="Vertel ons meer over uw project, inspiratie websites, specifieke wensen, etc."

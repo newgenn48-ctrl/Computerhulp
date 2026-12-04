@@ -3,6 +3,24 @@
 @tailwind utilities;
 
 @layer base {
+  /* Lange Nederlandse woorden ("Computerhulp", "Smartphonehulp") pasten bij
+     tekst op 200% niet op een telefoonregel en duwden de pagina 130px te
+     breed, header incluis (WCAG 1.4.4/1.4.10, audit 3 dec 2026 I-01).
+     break-word breekt alleen een woord dat op geen enkele regel past, dus op
+     normale grootte verandert er niets. Geen hyphens:auto: dat breekt ook
+     woorden af die gewoon naar de volgende regel hadden gekund. */
+  h1, h2, h3, h4, h5, h6 {
+    overflow-wrap: break-word;
+  }
+
+  /* Een grid zonder kolom voor de telefoon (bijv. "grid lg:grid-cols-2")
+     kreeg een automatische kolom die meegroeit met de inhoud: bij tekst op
+     200% werd de pagina tot 464px breed. Standaard nu één kolom die mag
+     krimpen. Elke grid-cols-* klasse overschrijft dit (utilities komen later). */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   :root {
     --color-primary: 37 99 235;
     --color-primary-dark: 30 64 175;
@@ -53,7 +71,7 @@
     background-image:
       radial-gradient(60rem 40rem at 0% 0%, rgb(219 234 254 / 0.9), transparent 60%),
       radial-gradient(60rem 40rem at 100% 20%, rgb(224 231 255 / 0.8), transparent 60%),
-      radial-gradient(50rem 40rem at 50% 100%, rgb(236 253 245 / 0.7), transparent 60%);
+      radial-gradient(50rem 40rem at 50% 100%, rgb(224 231 255 / 0.6), transparent 60%);
   }
 
   /* Ruimte onder de pagina zolang de vaste balk er is (die is sm:hidden,
@@ -99,6 +117,20 @@
     display: none;
   }
 
+  @media (max-width: 639px) {
+    /* Alleen ruimte maken voor de bel-balk als die er staat. */
+    html[data-stickybar] .cookie-consent {
+      margin-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    }
+
+    /* Tijdens het typen weg: met het toetsenbord open blijft er weinig scherm
+       over, en de melding lag dan over het veld dat iemand aan het invullen
+       was. Na het typen staat hij er weer. */
+    body:has(input:focus, textarea:focus, select:focus) .cookie-consent {
+      display: none;
+    }
+  }
+
   /* Zachte tap-highlight in brand-blauw i.p.v. de grijze systeemflits */
   a,
   button,
@@ -113,22 +145,22 @@
      BUTTONS — refined with gradient + active press
      ============================================ */
   /* Alle CTA's zijn blauw: dat is de merkkleur en er komt geen tweede
-     actiekleur bij. De `action`-tinten in tailwind.config.ts zijn daarom
-     alleen voor vinkjes en statuslabels, niet voor knoppen. */
+     actiekleur bij. De groene `action`-schaal en de oranje `accent`-schaal
+     zijn uit tailwind.config.ts gehaald: geen enkele klasse gebruikte ze nog. */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-3 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-md shadow-blue-700/25 hover:shadow-xl hover:shadow-blue-700/35 hover:-translate-y-0.5 active:translate-y-0 active:shadow-md transition duration-200;
+    @apply inline-flex items-center justify-center gap-3 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white px-[32px] max-w-full py-4 rounded-xl font-semibold text-lg shadow-depth hover:-translate-y-0.5 active:translate-y-px active:shadow-md transition duration-200;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-3 bg-white hover:bg-gray-50 text-gray-900 px-8 py-4 rounded-xl font-semibold text-lg border-2 border-gray-200 hover:border-blue-600 hover:text-blue-700 hover:shadow-md active:translate-y-0 transition duration-200;
+    @apply inline-flex items-center justify-center gap-3 bg-white hover:bg-gray-50 text-gray-900 px-[32px] max-w-full py-4 rounded-xl font-semibold text-lg border-2 border-gray-200 hover:border-blue-600 hover:text-blue-700 hover:shadow-md active:translate-y-0 transition duration-200;
   }
 
   .btn-cta-white {
-    @apply inline-flex items-center justify-center gap-3 bg-white text-blue-700 hover:bg-blue-50 px-10 py-5 rounded-xl font-bold text-xl shadow-xl shadow-blue-900/20 hover:shadow-2xl hover:shadow-blue-900/30 hover:-translate-y-0.5 active:translate-y-0 transition duration-200;
+    @apply inline-flex items-center justify-center gap-3 bg-white text-blue-700 hover:bg-blue-50 px-[40px] max-w-full py-5 rounded-xl font-bold text-xl shadow-xl shadow-blue-900/20 hover:shadow-2xl hover:shadow-blue-900/30 hover:-translate-y-0.5 active:translate-y-0 transition duration-200;
   }
 
   .btn-cta-dark {
-    @apply inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 text-white px-10 py-5 rounded-xl font-bold text-xl border border-white/30 hover:border-white/50 backdrop-blur-sm transition duration-200;
+    @apply inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 text-white px-[40px] max-w-full py-5 rounded-xl font-bold text-xl border border-white/30 hover:border-white/50 backdrop-blur-sm transition duration-200;
   }
 
 
@@ -228,10 +260,14 @@
   /* Eén leesmaat voor alle lopende tekst in kaarten en secties: 17px op
      mobiel, 18px vanaf sm. Gelijk aan de reviewcitaten, zodat de hele site
      dezelfde maat heeft. De kleur blijft bij de gebruiker van de klasse. */
+  /* max-width: op de computer liepen alinea's in een brede kolom tot 98
+     tekens per regel; rond de 75 leest het rustigst. In kaarten is de kolom
+     al smaller en doet deze grens niets. */
   .body-copy {
     font-size: 1.0625rem;
     line-height: 1.65;
     text-wrap: pretty;
+    max-width: 68ch;
   }
   @media (min-width: 640px) {
     .body-copy {
@@ -241,6 +277,14 @@
 
   .section-label {
     @apply text-sm font-semibold text-gray-500 uppercase tracking-widest;
+  }
+
+  /* Link in lopende tekst. Altijd onderstreept, zodat hij ook zonder
+     aanwijzen als link te herkennen is: op een telefoon bestaat aanwijzen
+     niet, en kleur alleen is voor wie kleuren slecht ziet geen kenmerk.
+     De streep is licht en wordt bij aanwijzen even donker als de tekst. */
+  .text-link {
+    @apply text-blue-700 font-semibold underline decoration-blue-300 decoration-2 underline-offset-4 hover:decoration-blue-700;
   }
 
   /* Zachte sectie-achtergrond. Vlak, zonder patroon: de site kent nu nog
@@ -270,16 +314,32 @@
   .panel {
     @apply rounded-[2rem] bg-white/90 border border-white shadow-panel;
   }
+  /* Zijmarges in px, niet in rem: bij tekst op 200% verdubbelden ze mee en
+     bleef er op een telefoon 198px over voor de inhoud (audit I-01). */
   .panel-pad {
-    @apply p-6 sm:p-10 lg:p-12;
+    @apply py-6 px-[24px] sm:py-10 sm:px-[40px] lg:py-12 lg:px-[48px];
   }
   /* Grijze banden bestaan niet meer: de achtergrond loopt door en de kaarten
      erin zijn wit. Zo ogen alle pagina's hetzelfde zonder 60 secties te wijzigen. */
   section.bg-surface {
     background-color: transparent;
   }
-  .comfort-pill {
-    @apply inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-3.5 py-2 text-sm font-semibold text-blue-900;
+  /* DIEPTE (4 dec 2026, eigenaar: "iets 3d"). Geen echte 3D-scène: die
+     kost laadtijd en leidt onze doelgroep af. Wel licht van boven en schaduw
+     van onder, zodat vlakken uit de pagina komen.
+
+     Iconvlak: een blauw knopje met een lichtrand bovenin, een donkere rand
+     onderin en een gekleurde slagschaduw (shadow-depth). */
+  .depth-icon {
+    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white shadow-depth;
+    background: linear-gradient(160deg, rgb(59 130 246) 0%, rgb(37 99 235) 45%, rgb(67 56 202) 100%);
+  }
+  /* Voordeelkaartje in de geruststellingssectie: wit met een zweem blauw
+     onderin, zodat het leest als een kaartje dat op het paneel ligt. Het is
+     geen link, dus het beweegt niet bij aanwijzen. */
+  .benefit-card {
+    @apply flex items-start gap-4 rounded-2xl border border-blue-100/70 p-4 sm:p-5 shadow-soft;
+    background: linear-gradient(180deg, #fff 0%, rgb(248 250 255) 100%);
   }
   .city-card {
     @apply block rounded-2xl bg-white border border-gray-100 shadow-soft p-5 sm:p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-soft-lg hover:border-blue-200;
@@ -288,10 +348,85 @@
     @apply rounded-2xl bg-white border border-gray-100 shadow-soft p-6 h-full;
   }
 
+  /* DONKER PANEEL (3 dec 2026, op verzoek van de eigenaar: "meer ritme").
+     Negen witte panelen onder elkaar lazen als één lange grijze lap. De
+     reviews staan nu op donkerblauw: zelfde breedte en ronding als de andere
+     panelen, zodat de lijn van de pagina blijft (de volle-breedteband van
+     vroeger viel daar juist uit). Contrast gemeten tegen #1e3a8a:
+     wit 10,4:1, blue-100 8,9:1, blue-200 7,6:1. */
+  .panel-dark {
+    @apply relative overflow-hidden rounded-[2rem] text-white shadow-panel;
+    background: linear-gradient(135deg, rgb(30 64 175) 0%, rgb(30 58 138) 55%, rgb(23 37 84) 100%);
+  }
+  .panel-dark::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.10) 1px, transparent 0);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+  .panel-dark > * {
+    position: relative;
+  }
+  .panel-dark .section-eyebrow { @apply text-blue-200; }
+  .panel-dark .section-title { @apply text-white; }
+  .panel-dark .section-title::after { background: rgb(147 197 253); }
+  .panel-dark .section-subtitle { @apply text-blue-100; }
+  /* Stipjes van de reviewcarrousel: blauw op donkerblauw is onzichtbaar. */
+  .panel-dark [aria-current='true'] > span { background-color: #fff; }
+
+  /* TIJDLIJN voor "Zo werkt het". Op desktop vier stappen naast elkaar
+     met een lijn door de nummers, op de telefoon onder elkaar met de lijn
+     links. De lijn is decoratie (::before), de volgorde staat in de <ol>. */
+  .timeline {
+    @apply relative grid grid-cols-1 gap-7 lg:grid-cols-4 lg:gap-6;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 27px;
+    top: 28px;
+    bottom: 28px;
+    width: 2px;
+    background: linear-gradient(180deg, rgb(37 99 235), rgb(165 180 252));
+  }
+  @media (min-width: 1024px) {
+    .timeline::before {
+      left: 28px;
+      /* Eindigt in het midden van het vierde bolletje: kolom = (100% - 3x24px)/4,
+         dus vanaf rechts 25% - 18px - 28px. */
+      right: calc(25% - 46px);
+      top: 27px;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+      background: linear-gradient(90deg, rgb(37 99 235), rgb(165 180 252));
+    }
+  }
+  .timeline-step {
+    @apply relative grid grid-cols-[56px_minmax(0,1fr)] gap-x-4 lg:block;
+  }
+  .timeline-dot {
+    @apply relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 text-xl font-bold text-white shadow-depth ring-[6px] ring-white lg:mb-5;
+  }
+
+  /* PLAATSTEGEL: plaatsnaam groot, het soort hulp klein erboven. Vervangt de
+     kaarten die zes keer "Computerhulp aan huis ..." als kop herhaalden. */
+  .place-tile {
+    @apply relative flex min-h-[88px] flex-col justify-center rounded-2xl border border-gray-100 bg-white py-4 px-4 sm:pl-5 sm:pr-14 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-soft-lg;
+  }
+
   .card-bezel {
     @apply block rounded-3xl bg-white/70 p-1.5 ring-1 ring-gray-900/[0.06] transition duration-300;
   }
-  .card-bezel:hover {
+  /* Alleen een blok waar je op kunt klikken beweegt bij aanwijzen: de kaart
+     is zelf een link, of er staat een link in. Een gewoon tekstblok dat
+     omhoog schuift belooft een klik die er niet is. Een blok met een
+     formulier beweegt nooit, ook niet als er een link in staat: wie aan het
+     invullen is wil geen velden die onder de muis verschuiven. */
+  a.card-bezel:hover,
+  .card-bezel:has(a):not(:has(form)):hover {
     @apply bg-white ring-gray-900/[0.12] -translate-y-1;
   }
   .card-bezel-inner {
@@ -355,7 +490,11 @@
      het eerste te zijn wat iemand leest, maar de knop staat nu in beeld. */
   .hero-title {
     @apply font-bold text-white mb-5;
-    font-size: clamp(2.25rem, 1.6rem + 3.6vw, 3.4rem);
+    /* Middenterm 1,3rem i.p.v. 1,6rem: op een telefoon van 360 breed is de
+       kop daarmee 34px in plaats van 38,5px. Een kop van drie regels (home,
+       stadspagina's) duwde de knop "Afspraak maken" anders half achter de
+       cookiemelding. De bovengrens voor de computer blijft gelijk. */
+    font-size: clamp(2.125rem, 1.3rem + 3.6vw, 3.4rem);
     line-height: 1.06;
     letter-spacing: -0.02em;
     text-wrap: balance;
@@ -415,6 +554,22 @@
     letter-spacing: 0.08em;
   }
 
+  /* Telefoon: minder lucht tussen kopje, kop en tekst, zodat beide knoppen
+     op 360x640 boven de cookiemelding blijven, ook bij een kop van drie
+     regels. */
+  @media (max-width: 639px) {
+    .hero-eyebrow {
+      margin-bottom: 0.5rem;
+    }
+    .hero-title {
+      margin-bottom: 1rem;
+    }
+    .hero-description {
+      font-size: 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+  }
+
   /* Hero CTA's — brand-blau primary + glass secondary (eigen kleuren, niet reference) */
   .btn-hero-primary {
     @apply inline-flex items-center justify-center gap-2 px-7 py-4 text-lg font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 rounded-xl transition duration-200 hover:-translate-y-0.5 shadow-lg shadow-black/30;
@@ -423,7 +578,10 @@
   /* De belknop in elke hero. Wit wint het op een donkere hero van elke
      kleur, dus dit is daar de primaire actie - groen is dat op licht. */
   .btn-hero-phone {
-    @apply inline-flex items-center justify-center gap-2 px-7 py-4 text-lg font-bold text-blue-700 bg-white hover:bg-blue-50 rounded-xl transition duration-200 hover:-translate-y-0.5 shadow-lg shadow-black/30;
+    @apply inline-flex items-center justify-center gap-2 px-7 py-4 text-lg font-bold text-blue-700 bg-white hover:bg-blue-50 rounded-xl transition duration-200 hover:-translate-y-0.5 active:translate-y-px;
+    /* 3D: een blauwgrijze onderrand alsof de knop een dikte heeft, en een
+       zachte schaduw op de foto eronder. */
+    box-shadow: inset 0 -3px 0 rgb(30 64 175 / 0.16), 0 12px 28px -10px rgb(0 0 0 / 0.55);
   }
 
   /* Secundaire heroknop: glas op de donkere foto, zodat de witte belknop
@@ -432,17 +590,39 @@
     @apply inline-flex items-center justify-center gap-2 px-7 py-4 text-lg font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/40 hover:border-white/60 backdrop-blur-sm rounded-xl transition duration-200;
   }
 
+  /* De vier voordelen onder de heroknoppen. Op de telefoon (lichte hero)
+     twee kolommen zonder vlak. Vanaf md ligt de tekst op de foto en staan ze
+     op een glazen kaartje met een lichtrand bovenin en schaduw eronder (4 dec
+     2026, "iets 3d"). Het kaartje is bewust geen knopvorm: geen blauw, geen
+     hoeken als de knoppen, zodat de belknop de enige klikbare vorm blijft. */
+  .hero-pills {
+    @apply grid max-w-2xl grid-cols-2 gap-x-5 gap-y-2.5;
+  }
+  @media (min-width: 768px) {
+    .hero-pills {
+      @apply inline-grid gap-x-8 gap-y-3 rounded-2xl border border-white/20 bg-white/10 py-4 px-[20px] backdrop-blur-md;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 18px 40px -16px rgb(0 0 0 / 0.55);
+    }
+  }
+
   /* Voordelen in de hero: rustige regels met vinkje, zonder rand of achtergrond,
      zodat de twee knoppen erboven de enige "klikbare" vormen blijven */
   .hero-pill {
-    @apply flex items-center gap-2 text-white text-sm font-medium leading-snug;
+    @apply flex items-center gap-2 text-white font-medium leading-snug;
+    font-size: 1rem;
+    /* Bij sterk vergrote tekst mag een lang woord afbreken in plaats van
+       de pagina breder te maken dan het scherm. */
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   /* Vertrouwensregel en vinkjes staan in een eigen klasse en niet als
      losse utilities in de markup: utilities liggen in een latere layer,
      dus text-white daar zou de lichte hero hieronder altijd overrulen. */
   .hero-trust {
-    @apply flex items-center gap-2 text-sm font-medium text-white mb-5;
+    @apply flex items-center gap-2 font-medium text-white mb-5;
+    font-size: 1rem;
+    line-height: 1.5;
   }
   /* Blauw, niet groen. Het ontwerpsysteem van deze site is blauw; groen was
      hier een losse uitzondering die op de hero juist het meest opviel.
@@ -496,7 +676,7 @@
        maar geen enkele andere belknop is groen. Eén afwijkende kleur op de
        eerste knop die een mobiele bezoeker ziet. */
     .hero-light .btn-hero-phone {
-      @apply text-white bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 shadow-md shadow-blue-700/25;
+      @apply text-white bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 shadow-depth;
     }
 
     .hero-light .btn-hero-secondary {
@@ -566,8 +746,22 @@
     @apply bg-white rounded-xl overflow-hidden shadow-soft border border-gray-100;
   }
 
+  /* De vraag is zwaarder en even groot als het antwoord eronder, zodat een
+     opengeklapte lijst leest als vraag en antwoord en niet als één blok
+     tekst. De ruimte tussen vraag en pijltje staat vast, en het pijltje
+     krimpt niet als de vraag over twee regels loopt. */
   .faq-summary {
-    @apply flex items-center justify-between cursor-pointer p-5 sm:p-6 font-medium text-gray-900 hover:text-blue-700 transition-colors;
+    @apply flex items-center justify-between cursor-pointer p-5 sm:p-6 font-semibold text-gray-900 hover:text-blue-700 transition-colors;
+    gap: 1rem;
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+  .faq-summary svg {
+    flex-shrink: 0;
+  }
+  /* Safari tekent anders zijn eigen driehoekje naast ons pijltje. */
+  .faq-summary::-webkit-details-marker {
+    display: none;
   }
 
   .faq-answer {
@@ -743,13 +937,49 @@
   border-width: 0;
 }
 
+/* Focusring. Drie pixels en zonder afronding: hier stond rounded-md in
+   dezelfde regel, en dat gaf elke knop bij focus een andere vorm dan hij
+   in rust heeft. De ring volgt nu de vorm van het element zelf. */
 *:focus-visible {
-  @apply outline-2 outline-offset-2 outline-blue-600 rounded-md;
+  outline: 3px solid rgb(37 99 235);
+  outline-offset: 2px;
+}
+
+/* Op blauw en op donker is een blauwe ring niet te zien, dus daar is hij
+   wit: de afsluitband, de hero met foto, de footer en elk ander vlak met
+   het blauwe verloop of een donkere achtergrond. */
+.cta-section-blue :focus-visible,
+.panel-dark :focus-visible,
+.hero-wrapper :focus-visible,
+footer :focus-visible,
+.bg-gray-900 :focus-visible,
+.bg-ink-900 :focus-visible,
+.bg-blue-600 :focus-visible,
+.bg-blue-700 :focus-visible,
+.from-blue-600 :focus-visible,
+.from-blue-700 :focus-visible {
+  outline-color: #fff;
+}
+
+/* De hero is op de telefoon licht (zie .hero-light hierboven), dus daar
+   moet de ring weer blauw zijn. Zelfde grens als die regels: 767px. */
+@media (max-width: 767px) {
+  .hero-wrapper.hero-light :focus-visible {
+    outline-color: rgb(37 99 235);
+  }
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
+}
+
+/* Zolang de vaste belbalk onderaan staat (tot 640px) mag een element dat
+   focus krijgt er niet achter terechtkomen. */
+@media (max-width: 639px) {
+  html {
+    scroll-padding-bottom: 6rem;
+  }
 }
 
 ::selection {

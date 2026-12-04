@@ -27,8 +27,10 @@ export default function AfspraakBevestigingPage() {
             <div className="inline-flex items-center justify-center w-20 h-20 bg-white rounded-full mb-6">
               <Icon name="check" className="w-12 h-12 text-blue-600" strokeWidth={2} />
             </div>
-            <h1 className="section-title">Aanvraag ontvangen</h1>
-            <p className="text-xl text-blue-100">Bedankt voor uw vertrouwen in {BUSINESS.NAME}</p>
+            {/* cta-title en niet section-title: die laatste zet donkere letters
+                en een blauwe streep op dit blauwe vlak. */}
+            <h1 className="cta-title mb-4">Aanvraag ontvangen</h1>
+            <p className="text-xl text-blue-50">Bedankt voor uw vertrouwen in {BUSINESS.NAME}</p>
           </div>
 
           <div className="px-8 py-10">
@@ -81,9 +83,9 @@ export default function AfspraakBevestigingPage() {
                 <p className="text-gray-700 mb-4">
                   Wacht niet en bel ons direct. We zijn {HOURS.DAYS} bereikbaar van {HOURS.OPEN} tot {HOURS.CLOSE} uur.
                 </p>
-                <a href={BUSINESS.PHONE_HREF} className="btn-primary" aria-label={`Bel ${BUSINESS.PHONE}`}>
+                <a href={BUSINESS.PHONE_HREF} className="btn-primary">
                   <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-                  {BUSINESS.PHONE}
+                  <span>Bel <span translate="no" className="whitespace-nowrap">{BUSINESS.PHONE}</span></span>
                 </a>
               </div>
 
@@ -99,13 +101,17 @@ export default function AfspraakBevestigingPage() {
                 </div>
               </div>
 
-              <div className="border-t pt-6 flex flex-col sm:flex-row gap-4">
-                <Link href="/" className="flex-1 btn-primary justify-center">
-                  <Icon name="home" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-                  Terug naar home
-                </Link>
-                <Link href="/diensten" className="flex-1 btn-secondary justify-center">
+              {/* De aanvraag is binnen, dus hier hoort geen hoofdknop meer. De
+                  enige opvallende knop op deze pagina is die voor spoed. */}
+              <div className="border-t pt-6 flex flex-col sm:flex-row sm:items-center gap-4">
+                <Link href="/diensten" className="btn-secondary justify-center">
                   Bekijk onze diensten
+                </Link>
+                <Link
+                  href="/"
+                  className="inline-flex items-center justify-center min-h-11 px-2 text-lg font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900"
+                >
+                  Terug naar home
                 </Link>
               </div>
             </div>

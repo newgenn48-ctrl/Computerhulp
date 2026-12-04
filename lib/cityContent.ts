@@ -1240,8 +1240,8 @@ export function getCityContent(slug: string): CityContent | undefined {
  * Returns a human-readable population description.
  */
 export function getPopulationDescription(population: number): string {
-  if (population >= 500000) return `meer dan ${Math.round(population / 100000) * 100}.000 inwoners`
-  if (population >= 100000) return `ruim ${Math.round(population / 10000) * 10}.000 inwoners`
+  if (population >= 500000) return `meer dan ${Math.floor(population / 100000) * 100}.000 inwoners`
+  if (population >= 100000) return `ruim ${Math.floor(population / 10000) * 10}.000 inwoners`
   if (population >= 50000) return `circa ${Math.round(population / 5000) * 5}.000 inwoners`
   if (population >= 20000) return `ongeveer ${Math.round(population / 1000) * 1}.000 inwoners`
   if (population >= 10000) return `zo'n ${Math.round(population / 1000) * 1}.000 inwoners`

@@ -24,8 +24,10 @@ export default function OfferteBevestigingPage() {
             <div className="inline-flex items-center justify-center w-20 h-20 bg-white rounded-full mb-6">
               <Icon name="check-circle-outline" className="w-12 h-12 text-blue-600" strokeWidth={2} />
             </div>
-            <h1 className="section-title">Offerte Aanvraag Ontvangen!</h1>
-            <p className="text-xl text-blue-100">Bedankt voor uw interesse in onze website diensten</p>
+            {/* cta-title en niet section-title: die laatste zet donkere letters
+                en een blauwe streep op dit blauwe vlak. */}
+            <h1 className="cta-title mb-4">Offerte Aanvraag Ontvangen!</h1>
+            <p className="text-xl text-blue-50">Bedankt voor uw interesse in onze website diensten</p>
           </div>
 
           <div className="px-8 py-10">
@@ -94,8 +96,8 @@ export default function OfferteBevestigingPage() {
                   Wacht niet op de offerte! Bel ons gerust voor een vrijblijvend gesprek over uw project.
                 </p>
                 <a href={BUSINESS.PHONE_HREF} className="btn-primary">
-                  <Icon name="phone" className="w-5 h-5" strokeWidth={2} />
-                  {BUSINESS.PHONE}
+                  <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+                  <span>Bel <span translate="no" className="whitespace-nowrap">{BUSINESS.PHONE}</span></span>
                 </a>
               </div>
 
@@ -117,13 +119,16 @@ export default function OfferteBevestigingPage() {
                 </ul>
               </div>
 
-              <div className="border-t pt-6 flex flex-col sm:flex-row gap-4">
-                <Link href="/" className="flex-1 btn-primary justify-center">
-                  <Icon name="home" className="w-5 h-5" strokeWidth={2} />
-                  Terug naar Home
-                </Link>
-                <Link href="/website-laten-maken" className="flex-1 btn-secondary justify-center">
+              {/* De aanvraag is binnen, dus hier hoort geen hoofdknop meer. */}
+              <div className="border-t pt-6 flex flex-col sm:flex-row sm:items-center gap-4">
+                <Link href="/website-laten-maken" className="btn-secondary justify-center">
                   Meer Over Websites
+                </Link>
+                <Link
+                  href="/"
+                  className="inline-flex items-center justify-center min-h-11 px-2 text-lg font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900"
+                >
+                  Terug naar home
                 </Link>
               </div>
             </div>

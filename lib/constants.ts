@@ -129,4 +129,10 @@ export const TRUSTPILOT = {
   BUSINESS_UNIT_ID: '698fbdf845c20b8134509f3e',
   LOCALE: 'nl-NL',
   PROFILE_URL: BUSINESS.TRUSTPILOT_URL,
+  /* Het woord dat Trustpilot zelf bij de score zet. Geen cijfer (zie hierboven),
+   * wel het oordeel: dat verandert alleen als de TrustScore een grens passeert.
+   * Uitstekend = 4,3 of hoger, Goed = 3,8 tot 4,2. Gecontroleerd op 3 dec 2026:
+   * 4,8 over 52 beoordelingen. Zakt de score onder 4,3, pas dit woord dan aan
+   * en haal de vijfde ster weg in TrustpilotWidget en HeroTrustLinks. */
+  LABEL: 'Uitstekend',
 } as const

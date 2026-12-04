@@ -58,7 +58,7 @@ const faqData = {
     { '@type': 'Question', name: 'Helpen jullie ook met draadloos printen?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, we maken uw printer draadloos zodat u kunt printen vanaf laptop, telefoon en tablet.' } },
     { '@type': 'Question', name: 'Waarom print mijn printer niet?', acceptedAnswer: { '@type': 'Answer', text: 'Dit kan vele oorzaken hebben: driverproblemen, verbindingsproblemen, lege inkt, papierstoring, of een offline printer. We onderzoeken dit en lossen het ter plekke op.' } },
     { '@type': 'Question', name: 'Kan ik ook scannen naar mijn e-mail?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, als uw printer/scanner dit ondersteunt, stellen we scan naar e-mail in zodat gescande documenten direct naar uw inbox gaan.' } },
-    { '@type': 'Question', name: 'Mijn printer is oud, moet ik een nieuwe kopen?', acceptedAnswer: { '@type': 'Answer', text: 'We bekijken eerst of uw huidige printer nog gerepareerd kan worden. Indien nodig adviseren we u over een nieuwe printer die past bij uw gebruik.' } }
+    { '@type': 'Question', name: 'Mijn printer is oud, moet ik een nieuwe kopen?', acceptedAnswer: { '@type': 'Answer', text: 'Niet altijd. Vaak ligt het aan een instelling, een stuurprogramma of de wifi, en dat lossen we bij u thuis op. Is de printer echt aan het einde, dan zeggen we dat eerlijk en adviseren we u over een nieuwe die past bij hoe u print.' } }
   ]
 }
 
@@ -78,7 +78,7 @@ const faqs = [
   { question: 'Waarom print mijn printer niet?', answer: 'Dit kan vele oorzaken hebben: driverproblemen, verbindingsproblemen, lege inkt, papierstoring, of een offline printer. We onderzoeken dit en lossen het ter plekke op.' },
   { question: 'Helpen jullie ook met draadloos printen?', answer: 'Ja, we maken uw printer draadloos zodat u kunt printen vanaf elke plek in huis, ook vanaf uw telefoon of tablet.' },
   { question: 'Kan ik ook scannen naar mijn e-mail?', answer: 'Ja, als uw printer/scanner dit ondersteunt, stellen we scan naar e-mail in zodat gescande documenten direct naar uw inbox gaan.' },
-  { question: 'Mijn printer is oud, moet ik een nieuwe kopen?', answer: 'We bekijken eerst of uw huidige printer nog gerepareerd kan worden. Indien nodig adviseren we u over een nieuwe printer die past bij uw gebruik.' }
+  { question: 'Mijn printer is oud, moet ik een nieuwe kopen?', answer: 'Niet altijd. Vaak ligt het aan een instelling, een stuurprogramma of de wifi, en dat lossen we bij u thuis op. Is de printer echt aan het einde, dan zeggen we dat eerlijk en adviseren we u over een nieuwe die past bij hoe u print.' }
 ]
 
 export default function PrinterScannerHulpPage() {
@@ -102,7 +102,7 @@ export default function PrinterScannerHulpPage() {
         trustLine=""
         pills={[
           { icon: 'money', label: 'Betaalbare tarieven' },
-          { icon: 'book', label: 'HBO-opgeleide studenten' },
+          { icon: 'book', label: 'IT-studenten uit de regio' },
           { icon: 'check', label: '7 dagen per week' },
         ]}
       />
@@ -136,7 +136,7 @@ export default function PrinterScannerHulpPage() {
       {/* Testimonials - Swipeable Carousel */}
       <TestimonialsSection
         testimonials={SHORT_TESTIMONIALS}
-        subtitle="Wij helpen dagelijks mensen in heel Zuid-Holland"
+        subtitle="Ervaringen van klanten uit heel Zuid-Holland"
       />
       <PricingSection />
 
@@ -166,8 +166,11 @@ export default function PrinterScannerHulpPage() {
       <section className="py-12 lg:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <h2 className="content-title mb-4">Printer en scanner hulp bij u thuis</h2>
-          <div className="prose prose-lg text-gray-600 max-w-none">
-            <p>Een printer die niet print, een scanner die niet scant, of een apparaat dat niet wil verbinden met uw computer, het zijn frustrerende problemen die uw dagelijkse werk verstoren. Onze HBO-studenten kennen alle merken en modellen: HP, Canon, Epson, Brother, Samsung en meer.</p>
+          {/* Hier stond `prose prose-lg`, maar de typography-plugin is niet
+              geïnstalleerd: die klassen deden niets. De leesmaat komt nu van
+              .body-copy, en twee alinea's onder elkaar krijgen weer lucht. */}
+          <div className="body-copy text-gray-600 [&>p+p]:mt-4">
+            <p>Een printer die niet print, een scanner die niet scant, of een apparaat dat niet wil verbinden met uw computer, het zijn frustrerende problemen die uw dagelijkse werk verstoren. Onze HBO-studenten kennen de gangbare merken, zoals HP, Canon, Epson en Brother.</p>
             <p>We installeren nieuwe printers, lossen papierstoringen op, configureren draadloos printen via wifi, en stellen scan-naar-e-mail in. Alles bij u thuis, met duidelijke uitleg zodat u het voortaan zelf kunt. En als uw printer echt aan vervanging toe is, adviseren we u eerlijk welk model bij u past.</p>
           </div>
         </div>
@@ -181,11 +184,11 @@ export default function PrinterScannerHulpPage() {
       <section className="cta-section-blue">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="cta-title mb-6">Printer of scanner problemen?</h2>
-          <p className="text-xl text-blue-100 mb-10">Neem contact op en we komen vandaag of morgen al bij u langs</p>
+          <p className="text-xl text-blue-50 mb-10">Neem contact op en we komen vandaag of morgen al bij u langs</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={BUSINESS.PHONE_HREF} className="btn-cta-white" aria-label={`Bel ${BUSINESS.PHONE}`}>
               <Icon name="phone" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link href="/afspraak-maken" className="btn-cta-dark">
               Afspraak maken

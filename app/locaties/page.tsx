@@ -140,7 +140,7 @@ export default function LocatiesPage() {
             <div className="flex flex-wrap gap-4 mt-8">
               <a href={BUSINESS.PHONE_HREF} className="btn-primary" aria-label={`Bel ${BUSINESS.PHONE}`}>
                 <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-                {BUSINESS.PHONE}
+                <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
               </a>
               <Link href="/afspraak-maken" className="btn-secondary">
                 Afspraak maken
@@ -299,7 +299,7 @@ export default function LocatiesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 panel panel-pad">
           <header className="text-center mb-12">
             <h2 id="locations-testimonials-heading" className="section-title">Recent geholpen in {BUSINESS.REGION}</h2>
-            <p className="section-subtitle">Klanten uit Delft, Rotterdam, Den Haag, Gouda en meer</p>
+            <p className="section-subtitle">Ervaringen van klanten uit de regio</p>
             <p className="text-sm text-gray-500 mt-2 lg:hidden">Schuif opzij voor meer ervaringen</p>
           </header>
           <TestimonialsCarousel testimonials={HUB_TESTIMONIALS} />
@@ -312,13 +312,13 @@ export default function LocatiesPage() {
           <h2 className="cta-title mb-6">
             Staat uw plaats er niet bij?
           </h2>
-          <p className="text-xl text-blue-100 mb-10">
+          <p className="text-xl text-blue-50 mb-10">
             Wij zijn actief in heel {BUSINESS.REGION}. Neem contact op en we kijken wat we voor u kunnen betekenen.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={BUSINESS.PHONE_HREF} className="btn-cta-white" aria-label={`Bel ${BUSINESS.PHONE}`}>
               <Icon name="phone" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link href="/afspraak-maken" className="btn-cta-dark">
               Afspraak maken

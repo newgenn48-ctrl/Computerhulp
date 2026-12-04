@@ -1,7 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { Icon } from '@/components/icons'
-import { BUSINESS } from '@/lib/constants'
 
 interface ComfortSectionProps {
   /** Plaatsnaam voor de stadspagina's: "…bij u thuis in Den Haag". */
@@ -15,42 +13,53 @@ interface ComfortSectionProps {
    *  tweemaal dezelfde keukentafel binnen één scroll valt op. */
   imageSrc?: string
   imageAlt?: string
-  /** object-position van de foto. De mensen staan rechts in beeld; in deze
-   *  hoge kolom snijdt een gecentreerde uitsnede ze er juist af. */
+  /** object-position van de foto. */
   imagePosition?: string
 }
 
 /**
  * De sectie die de drempel wegneemt. Wat onze doelgroep tegenhoudt is zelden
  * de prijs, maar de angst om dom gevonden te worden of iets kapot te maken.
- * Eén foto van hoe het er echt uitziet, vier concrete geruststellingen en
- * direct de knop om te bellen. Vervangt de vier losse iconkaarten.
+ *
+ * 4 dec 2026 opnieuw opgezet (eigenaar: "de voordelen verbeteren" en "check
+ * of er duplicaties zijn"):
+ * - De vier voordelen staan als kaartjes in een raster, niet als lange lijst.
+ * - Weg: drie labels onderaan ("Rustig tempo" enz.) die de voordelen erboven
+ *   herhaalden, en een ondertitel die voordeel 1 en stap 4 van "Zo werkt
+ *   het" nog eens vertelde.
+ * - Weg: "Geen abonnement, u betaalt pas achteraf". Dat staat al in de hero.
+ *   Ervoor in de plaats: we schrijven de stappen desgewenst voor u op.
+ * - Weg: de bel- en afspraakknop. Die staan in de hero, onder "Zo werkt het"
+ *   en in de balk die op de telefoon altijd in beeld is.
+ * - De standaardfoto is nu de student die met een klant stappen opschrijft.
+ *   comfort-tafel.webp toonde dezelfde twee mensen in dezelfde kleren als de
+ *   hero (hero-tafel.webp), op de homepage, de hub, de regiopagina's en de
+ *   computerhulp-stadspagina's.
  */
 export default function ComfortSection({
   cityName,
   title = 'We leggen het uit alsof we naast u zitten.',
   eyebrow = 'Rustige uitleg aan huis',
   variant = 'computerhulp',
-  imageSrc = '/comfort-tafel.webp',
-  imagePosition = '90% center',
-  imageAlt = 'Student legt aan de keukentafel rustig iets uit op een laptop aan een oudere klant',
+  imageSrc = '/dienst-training.webp',
+  imagePosition = 'center 30%',
+  imageAlt = 'Student legt een oudere man iets uit, hij schrijft de stappen op papier',
 }: ComfortSectionProps) {
   const waar = cityName ? ` in ${cityName}` : ''
 
-  // De twee varianten stonden hier op één woord na dezelfde tekst, terwijl ze
-  // op dezelfde stad mikken. De computerhulp-pagina gaat over wat er kapot is,
-  // de studentpagina over wie er voor u staat.
+  // De computerhulp-pagina gaat over wat er kapot is, de studentpagina over
+  // wie er voor u staat. Het laatste voordeel is in beide gelijk.
   const points = variant === 'student'
     ? [
         {
           icon: 'academic-cap',
           title: 'Een student, geen monteur',
-          desc: 'Hij neemt de tijd en praat niet over uw hoofd heen.',
+          desc: 'De student neemt de tijd en praat niet over uw hoofd heen.',
         },
         {
           icon: 'home',
           title: 'Aan uw eigen keukentafel',
-          desc: `Hij werkt bij u thuis${waar}, op uw eigen apparaat.`,
+          desc: `Bij u thuis${waar}, op uw eigen apparaat.`,
         },
         {
           icon: 'chat',
@@ -58,9 +67,9 @@ export default function ComfortSection({
           desc: 'Ook die ene van vorige week. Zo vaak als u wilt.',
         },
         {
-          icon: 'shield',
-          title: 'U zit nergens aan vast',
-          desc: 'Geen abonnement. U rekent achteraf af.',
+          icon: 'book',
+          title: 'Op papier, als u dat wilt',
+          desc: 'De belangrijkste stappen schrijven we voor u op. Dan kunt u het later rustig nalezen.',
         },
       ]
     : [
@@ -80,9 +89,9 @@ export default function ComfortSection({
           desc: 'Een knop die u niet kunt vinden telt net zo goed.',
         },
         {
-          icon: 'shield',
-          title: 'U hoeft niets te kopen',
-          desc: 'Geen abonnement. U betaalt pas achteraf.',
+          icon: 'book',
+          title: 'Op papier, als u dat wilt',
+          desc: 'De belangrijkste stappen schrijven we voor u op. Dan kunt u het later rustig nalezen.',
         },
       ]
 
@@ -90,15 +99,17 @@ export default function ComfortSection({
     <section className="panel-section" aria-labelledby="comfort-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="panel overflow-hidden">
-          <div className="grid lg:grid-cols-[1.05fr_1fr]">
-            <div className="relative min-h-[280px] sm:min-h-[360px] lg:min-h-full">
+          {/* grid-cols-1 = minmax(0,1fr): zonder vaste kolom rekte de foto de
+              kolom op een telefoon op tot 544px (audit I-01). */}
+          <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="relative min-h-[260px] sm:min-h-[380px] lg:min-h-full">
               <Image
                 src={imageSrc}
                 alt={`${imageAlt}${waar}`}
                 fill
                 className="object-cover"
                 style={{ objectPosition: imagePosition }}
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, 42vw"
                 loading="lazy"
               />
             </div>
@@ -106,44 +117,23 @@ export default function ComfortSection({
             <div className="p-6 sm:p-10 lg:p-12">
               <p className="section-eyebrow">{eyebrow}</p>
               <h2 id="comfort-heading" className="section-title">{title}</h2>
-              <p className="section-subtitle mb-7">
-                U krijgt geen snelle technische uitleg, maar duidelijke stappen. We controleren samen of alles
-                werkt en schrijven de belangrijkste punten desgewenst kort voor u op.
+              <p className="section-subtitle mb-8">
+                Bij ons bestaat geen domme vraag. U bepaalt het tempo, wij nemen de tijd.
               </p>
 
-              <ul className="space-y-5">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {points.map((p) => (
-                  <li key={p.title} className="flex items-start gap-4">
-                    <span className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center flex-shrink-0 shadow-md shadow-blue-700/20">
-                      <Icon name={p.icon} className="w-5 h-5 text-white" strokeWidth={2} aria-hidden="true" />
+                  <li key={p.title} className="benefit-card">
+                    <span className="depth-icon" aria-hidden="true">
+                      <Icon name={p.icon} className="w-6 h-6" strokeWidth={2} />
                     </span>
-                    <div>
-                      <h3 className="font-bold text-gray-900 text-xl leading-snug">{p.title}</h3>
-                      <p className="body-copy text-gray-600 mt-1">{p.desc}</p>
+                    <div className="min-w-0">
+                      <h3 className="font-bold text-gray-900 text-lg leading-snug">{p.title}</h3>
+                      <p className="text-base text-gray-600 mt-1 leading-relaxed">{p.desc}</p>
                     </div>
                   </li>
                 ))}
               </ul>
-
-              <div className="flex flex-wrap gap-2.5 mt-8">
-                {['Rustig tempo', 'Uw eigen laptop of printer', 'Geen schaamte bij vragen'].map((t) => (
-                  <span key={t} className="comfort-pill">
-                    <Icon name="check-circle" className="w-4 h-4 text-blue-600" strokeWidth={2.5} aria-hidden="true" />
-                    {t}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-3 mt-8">
-                <a href={BUSINESS.PHONE_HREF} className="btn-primary" aria-label={`Bel ${BUSINESS.PHONE}`}>
-                  <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-                  {BUSINESS.PHONE}
-                </a>
-                <Link href="/afspraak-maken" className="btn-secondary">
-                  Afspraak maken
-                  <Icon name="arrow-right-short" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-                </Link>
-              </div>
             </div>
           </div>
         </div>

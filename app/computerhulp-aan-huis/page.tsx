@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { Icon } from '@/components/icons'
-import Hero from '@/components/sections/Hero'
+import Hero, { HeroTrustLinks } from '@/components/sections/Hero'
 import ServicesSection from '@/components/ServicesSection'
 import PricingSection from '@/components/sections/PricingSection'
 import ComfortSection from '@/components/sections/ComfortSection'
@@ -19,11 +19,12 @@ import {
 } from '@/lib/constants'
 import { HUB_TESTIMONIALS } from '@/lib/testimonials'
 import { TOP_CITIES, cityCount } from '@/lib/cities'
+import { hubRegions, regionWithArticle } from '@/lib/regions'
 import TestimonialsSection from '@/components/sections/TestimonialsSection'
 
 export const metadata: Metadata = {
   title: 'Computerhulp aan huis | Meestal binnen 24 uur bij u thuis',
-  description: `Computerhulp aan huis in heel ${BUSINESS.REGION}: computer, laptop, printer, wifi en tv. Een HBO-student komt meestal binnen 24 uur, geen abonnement. Bel ${BUSINESS.PHONE}.`,
+  description: `Computerhulp aan huis in heel ${BUSINESS.REGION}: computer, laptop, printer, wifi, tablet en telefoon. Meestal binnen 24 uur, geen abonnement. Bel ${BUSINESS.PHONE}.`,
   openGraph: {
     images: OG_IMAGE,
     title: 'Computerhulp aan huis | Meestal binnen 24 uur bij u thuis',
@@ -119,7 +120,7 @@ const faqItems = [
   },
   {
     q: 'Moet ik iets voorbereiden?',
-    a: 'Nee. Het enige dat handig is: leg wachtwoorden of inloggegevens klaar als u ze heeft, en zet het apparaat waar het om gaat op de plek waar u het normaal gebruikt. Verder regelen wij het.',
+    a: 'Nee. Heeft u wachtwoorden nodig, leg die dan alvast klaar: u typt ze zelf in, wij schrijven niets op en nemen niets mee. Zet het apparaat waar het om gaat op de plek waar u het normaal gebruikt. Verder regelen wij het.',
   },
   {
     q: 'Nemen jullie mijn computer mee?',
@@ -143,7 +144,7 @@ const faqItems = [
   },
   {
     q: 'Wat kost computerhulp aan huis?',
-    a: `${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier (${PRICING.MINIMUM_TOTAL}). Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. Geen abonnement, geen toeslag, betalen achteraf via pin, contant of Tikkie.`,
+    a: `U betaalt ${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier. Daar komt eenmalig ${PRICING.TRAVEL} voorrijkosten bij. Verder niets: geen abonnement en geen toeslag voor avond of weekend. U betaalt achteraf via pin, contant of Tikkie.`,
   },
 ]
 
@@ -159,11 +160,23 @@ const faqSchema = {
 }
 
 /* De regio's waarin we komen; dezelfde rol als de wijkenlijst op een stadspagina. */
-const REGIONS = [
+const REGION_NAMES = [
   'Haaglanden', 'Westland', 'Rijnmond', 'Drechtsteden', 'Holland Rijnland', 'Bollenstreek',
   'Groene Hart', 'Lansingerland', 'Voorne-Putten', 'Hoeksche Waard', 'Alblasserwaard',
   'Krimpenerwaard', 'Goeree-Overflakkee', 'Midden-Delfland',
 ]
+
+/* Alleen regio's met een eigen pagina (/regio/<slug>) worden een link. Welke
+   dat zijn bepaalt lib/regions.ts (minstens drie gemeenten), dus dat wordt
+   hier opgezocht en niet overgetikt: komt er een regiopagina bij of valt er
+   een af, dan klopt deze lijst vanzelf. De rest blijft gewone tekst zonder
+   kader, zodat het er niet klikbaar uitziet als het dat niet is. */
+const REGIONS = REGION_NAMES.map((name) => ({
+  name,
+  slug: hubRegions.find((r) => r.name === name)?.slug,
+}))
+const REGIONS_WITH_PAGE = REGIONS.filter((r) => r.slug)
+const REGIONS_WITHOUT_PAGE = REGIONS.filter((r) => !r.slug).map((r) => regionWithArticle(r.name))
 
 /* Dezelfde opbouw als een stadspagina (/computerhulp-aan-huis-[stad]), maar dan voor de hele provincie:
    hero, feiten, diensten, prijs, reviews, werkwijze, geruststelling, tekst met voordelen, regio's, plaatsen, FAQ, CTA.
@@ -185,7 +198,7 @@ export default function ComputerhulpAanHuisPage() {
       <Hero
         pills={[
           { icon: 'academic-cap', label: 'Betrouwbare HBO-studenten' },
-          { icon: 'money', label: 'Betaalbare tarieven' },
+          { icon: 'money', label: 'Geen abonnement' },
           { icon: 'check', label: 'Betalen pas achteraf' },
           { icon: 'calendar', label: '7 dagen per week' },
         ]}
@@ -197,6 +210,7 @@ export default function ComputerhulpAanHuisPage() {
         descriptions={[
           <>Heeft u hulp nodig bij uw computer, printer, internet, e-mail, tablet of telefoon? Een geduldige HBO IT-student komt bij u thuis in heel {BUSINESS.REGION}, lost het op en legt het rustig uit. <strong>Meestal binnen 24 uur.</strong></>,
         ]}
+        trustLine={<HeroTrustLinks />}
       />
 
       <ServicesSection
@@ -272,11 +286,21 @@ export default function ComputerhulpAanHuisPage() {
           <p className="section-subtitle mb-8">
             Wij komen in {cityCount} plaatsen in {BUSINESS.REGION}, van de kust tot het Groene Hart. Waar u ook woont, voorrijden kost {PRICING.TRAVEL} en we zijn er meestal binnen 24 uur.
           </p>
-          <div className="flex flex-wrap gap-3">
-            {REGIONS.map((r) => (
-              <span key={r} className="city-tag">{r}</span>
+          <ul className="flex flex-wrap gap-3">
+            {REGIONS_WITH_PAGE.map((r) => (
+              <li key={r.name}>
+                <Link href={`/regio/${r.slug}`} className="city-tag-link inline-flex min-h-[44px] items-center gap-1.5 text-base text-blue-700">
+                  {r.name}
+                  <Icon name="arrow-right-short" className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
+          {REGIONS_WITHOUT_PAGE.length > 0 && (
+            <p className="mt-5 text-gray-700">
+              Wij komen ook in {new Intl.ListFormat('nl', { type: 'conjunction' }).format(REGIONS_WITHOUT_PAGE)}.
+            </p>
+          )}
         </div>
       </section>
 
@@ -286,7 +310,6 @@ export default function ComputerhulpAanHuisPage() {
       <section className="panel-section" aria-labelledby="faq-heading">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 panel panel-pad">
           <header className="text-center mb-10">
-            <p className="section-eyebrow">FAQ</p>
             <h2 id="faq-heading" className="section-title">Veelgestelde vragen</h2>
           </header>
           <div className="space-y-4">
@@ -307,20 +330,20 @@ export default function ComputerhulpAanHuisPage() {
       <section className="cta-section-blue" aria-label="Contact opnemen">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="cta-title mb-6">Kunnen wij u ergens mee helpen?</h2>
-          <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
-            Bel ons gerust of stuur een berichtje. We komen graag bij u langs in {BUSINESS.REGION}.
+          <p className="text-xl text-blue-50 mb-10 max-w-2xl mx-auto">
+            Bel ons gerust, of vraag online een afspraak aan. We komen graag bij u langs in {BUSINESS.REGION}.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <a href={BUSINESS.PHONE_HREF} className="btn-cta-white" aria-label={`Bel ${BUSINESS.PHONE}`}>
               <Icon name="phone" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link href="/afspraak-maken" className="btn-cta-dark">
               Afspraak maken
               <Icon name="arrow-right-short" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
-          <div className="flex flex-wrap justify-center gap-6 text-sm text-blue-100">
+          <div className="flex flex-wrap justify-center gap-6 text-sm text-blue-50">
             <span className="flex items-center gap-2">
               <Icon name="check-circle" className="w-4 h-4 text-blue-200" aria-hidden="true" />{HOURS.DAYS}
             </span>

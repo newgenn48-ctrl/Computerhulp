@@ -82,6 +82,10 @@ export async function POST(request: NextRequest) {
       port,
       secure: port === 465,
       auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+      // Zelfde grenzen als in /api/afspraak: niet minutenlang wachten op een mailserver die zwijgt
+      connectionTimeout: 8000,
+      greetingTimeout: 8000,
+      socketTimeout: 8000,
     })
 
     /* Message-ID op het lead-id, zodat een eventuele latere "wél afgerond"-mail
@@ -92,7 +96,10 @@ export async function POST(request: NextRequest) {
       from: process.env.SMTP_FROM,
       to: process.env.SMTP_TO,
       messageId,
-      subject: `NIET AFGEMAAKT: ${tNaam} — ${tTel}`,
+      /* Was bij stap 1 het lokveld voor bots gevuld, dan staat dat in het
+         token. De melding gaat wel uit, met hetzelfde merkteken als de
+         volledige aanvraag zou krijgen. */
+      subject: `${lead.verdacht ? '[mogelijk spam] ' : ''}NIET AFGEMAAKT: ${tNaam} — ${tTel}`,
       html: `
         <!DOCTYPE html>
         <html>

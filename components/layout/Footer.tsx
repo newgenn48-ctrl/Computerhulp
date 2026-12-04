@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { Icon } from '@/components/icons'
 import { BUSINESS, HOURS } from '@/lib/constants'
 import { TOP_CITIES } from '@/lib/cities'
+import CookieSettingsButton from '@/components/CookieSettingsButton'
 
 
 export default function Footer() {
@@ -25,12 +26,14 @@ export default function Footer() {
                 style={{ width: 'auto', height: 'auto' }}
               />
             </Link>
-            <p className="text-gray-300 text-sm mb-4 max-w-md">
+            <p className="text-gray-300 text-base mb-4 max-w-md">
               Uw partner voor computerhulp, printerhulp en IT-ondersteuning
               aan huis in heel {BUSINESS.REGION}. Meestal binnen 24 uur bij u thuis.
             </p>
-            {/* Info links */}
-            <div className="flex flex-wrap gap-4 text-sm">
+            {/* Info links. Op 1rem, niet kleiner: dit is waar iemand het
+                telefoonnummer en de voorwaarden zoekt. Elke link houdt via
+                .footer-link een aanraakvlak van minimaal 44px. */}
+            <div className="flex flex-wrap gap-x-4 gap-y-0 text-base">
               <Link href="/over-ons" className="footer-link">
                 Over ons
               </Link>
@@ -52,13 +55,17 @@ export default function Footer() {
               <Link href="/voorwaarden" className="footer-link">
                 Voorwaarden
               </Link>
+              <CookieSettingsButton className="footer-link" />
             </div>
           </div>
 
           {/* Diensten */}
           <div>
-            <h3 className="font-bold text-lg mb-4">Diensten</h3>
-            <ul className="space-y-2 text-sm">
+            {/* h2, niet h3: boven deze koppen staat in de footer geen h2, en
+                een niveau overslaan breekt de koppenstructuur voor wie met een
+                schermlezer van kop naar kop springt. De opmaak is dezelfde. */}
+            <h2 className="font-bold text-lg mb-4">Diensten</h2>
+            <ul className="space-y-1 text-base">
               <li>
                 <Link href="/computerhulp-aan-huis" className="footer-link">
                   Computerhulp aan huis
@@ -89,18 +96,21 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="font-bold text-lg mb-4">Contact</h3>
-            <ul className="space-y-3 text-sm">
+            <h2 className="font-bold text-lg mb-4">Contact</h2>
+            <ul className="space-y-1 text-base">
               <li>
                 <a href={BUSINESS.PHONE_HREF} translate="no" className="footer-link flex items-center gap-2 whitespace-nowrap">
-                  <Icon name="phone" className="w-4 h-4" strokeWidth={2} />
+                  <Icon name="phone" className="w-4 h-4 flex-shrink-0" strokeWidth={2} aria-hidden="true" />
                   {BUSINESS.PHONE}
                 </a>
               </li>
               <li>
-                <a href={BUSINESS.EMAIL_HREF} className="footer-link flex items-center gap-2">
-                  <Icon name="email" className="w-4 h-4" strokeWidth={2} />
-                  {BUSINESS.EMAIL}
+                {/* Het e-mailadres is één lang woord zonder spaties. In de
+                    smalle kolom op een tablet liep het de kolom uit; nu mag
+                    het overal afbreken. */}
+                <a href={BUSINESS.EMAIL_HREF} className="footer-link flex items-center gap-2 min-w-0 break-all">
+                  <Icon name="email" className="w-4 h-4 flex-shrink-0" strokeWidth={2} aria-hidden="true" />
+                  <span className="min-w-0 break-all">{BUSINESS.EMAIL}</span>
                 </a>
               </li>
               <li>
@@ -110,7 +120,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="footer-link flex items-center gap-2 whitespace-nowrap"
                 >
-                  <Icon name="whatsapp" className="w-4 h-4" />
+                  <Icon name="whatsapp" className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                   <span translate="no">{BUSINESS.WHATSAPP}</span>
                 </a>
               </li>
@@ -119,8 +129,8 @@ export default function Footer() {
 
           {/* Bedrijfsgegevens */}
           <div>
-            <h3 className="font-bold text-lg mb-4">Bedrijf</h3>
-            <ul className="space-y-3 text-sm text-gray-300">
+            <h2 className="font-bold text-lg mb-4">Bedrijf</h2>
+            <ul className="space-y-3 text-base text-gray-300">
               <li>KvK: {BUSINESS.KVK}</li>
               <li>BTW: {BUSINESS.BTW}</li>
               <li className="pt-2">
@@ -174,17 +184,18 @@ export default function Footer() {
             <div>
               © {currentYear} {BUSINESS.NAME}. Alle rechten voorbehouden.
             </div>
-            <div className="flex items-center gap-1">
-              Made with{' '}
-              <Icon name="heart" className="w-4 h-4 text-red-500" />
-              {' '}by{' '}
+            {/* Makerscredit in gewoon Nederlands. Hier stond Engels met een
+                rood hartje: de enige Engelse regel en de enige rode vlek op
+                een Nederlandse, blauwe site. */}
+            <div>
+              Website gemaakt door{' '}
               <a
                 href="https://startbeheer.nl"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-400 hover:text-blue-300 transition"
+                className="inline-flex items-center min-h-[44px] text-blue-300 underline decoration-blue-300/60 underline-offset-4 hover:text-white transition-colors"
               >
-                Start Beheer Solutions
+                <span translate="no">Start Beheer Solutions</span>
               </a>
             </div>
           </div>

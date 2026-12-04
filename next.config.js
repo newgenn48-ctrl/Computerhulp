@@ -21,6 +21,10 @@ const nextConfig = {
       // Oude blogposts (/index.php/2025/08/07/hello-world/) hebben geen tegenhanger: naar de homepage
       { source: '/index.php/:year(\\d{4})/:path*', destination: '/', permanent: true },
       { source: '/index.php/:path*', destination: '/:path*', permanent: true },
+      // Een oudere versie van de regel hierboven stuurde /index.php/2025/08/07/x
+      // door naar /2025/08/07/x, en dat adres gaf een 404. Ook die vangen we op
+      // (audit 3 dec 2026, D-01).
+      { source: '/:year(\\d{4})/:month(\\d{2})/:path*', destination: '/', permanent: true },
       { source: '/hello-world', destination: '/', permanent: true },
       /* De broodkruimel bouwt zijn pad uit URL-segmenten, dus op /regio/<naam>
          ontstaat een link naar /regio. Die map heeft geen eigen pagina en moet
@@ -79,7 +83,8 @@ const nextConfig = {
           },
           {
             key: 'Referrer-Policy',
-            value: 'origin-when-cross-origin'
+            // strict-: geen verwijzer meer bij een stap van https naar http (audit K-07)
+            value: 'strict-origin-when-cross-origin'
           },
           {
             key: 'Strict-Transport-Security',
@@ -93,7 +98,9 @@ const nextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.google.com https://*.gstatic.com https://*.googletagmanager.com https://*.google-analytics.com https://*.doubleclick.net",
+              // 'unsafe-eval' alleen in development: daar gebruikt Next het voor
+              // hot reload. In productie heeft gtag het niet nodig (audit K-07).
+              `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'production' ? '' : " 'unsafe-eval'"} https://*.google.com https://*.gstatic.com https://*.googletagmanager.com https://*.google-analytics.com https://*.doubleclick.net`,
               "script-src-elem 'self' 'unsafe-inline' https://*.google.com https://*.gstatic.com https://*.googletagmanager.com https://*.google-analytics.com https://*.googleadservices.com https://*.doubleclick.net https://*.googlesyndication.com",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com",

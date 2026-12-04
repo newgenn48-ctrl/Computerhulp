@@ -31,7 +31,9 @@ export default function PricingSection({ cityName }: PricingSectionProps) {
   ]
 
   return (
-    <section className="panel-section" aria-labelledby="pricing-heading">
+    /* id="tarieven" is het anker van de link "Bekijk wat het kost" in de hero;
+       scroll-mt houdt de kop vrij van de vaste header. */
+    <section id="tarieven" className="panel-section scroll-mt-24" aria-labelledby="pricing-heading">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="panel p-6 sm:p-8">
           <div className="text-center">
@@ -66,9 +68,9 @@ export default function PricingSection({ cityName }: PricingSectionProps) {
           {/* Eén knop: bellen. De tarievenpagina blijft een tekstlink, zodat
               er niet twee knoppen om dezelfde aandacht vragen. */}
           <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-3 sm:gap-5">
-            <a href={BUSINESS.PHONE_HREF} translate="no" className="btn-primary" aria-label={`Bel ${BUSINESS.PHONE}`}>
+            <a href={BUSINESS.PHONE_HREF} className="btn-primary" aria-label={`Bel ${BUSINESS.PHONE}`}>
               <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link
               href="/tarieven"

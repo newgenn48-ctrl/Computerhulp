@@ -26,6 +26,10 @@ export interface LeadStap1 {
   email: string
   probleem: string
   bron: string
+  /* Het lokveld voor bots was gevuld bij stap 1. De lead wordt dan niet
+     weggegooid (autofill vult zo'n veld ook weleens), maar elke mail die
+     eruit voortkomt krijgt "[mogelijk spam]" in het onderwerp. */
+  verdacht?: boolean
   uitgegevenOp: number
 }
 
@@ -92,6 +96,7 @@ export function leesToken(token: unknown): LeadStap1 | null {
       email: typeof q.email === 'string' ? q.email : '',
       probleem: typeof q.probleem === 'string' ? q.probleem : '',
       bron: typeof q.bron === 'string' ? q.bron : '',
+      verdacht: q.verdacht === true,
       uitgegevenOp: q.uitgegevenOp,
     }
   } catch {

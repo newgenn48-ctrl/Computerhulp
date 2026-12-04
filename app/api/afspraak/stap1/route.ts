@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { validateEmail, validatePhone, validateLength } from '@/lib/sanitize'
+import { validateEmail, validatePhone, validateLength, normalizePhone } from '@/lib/sanitize'
 import { checkRateLimit, getClientIP, RATE_LIMITS } from '@/lib/rate-limit'
 import { maakToken, nieuwLeadId, leesToken } from '@/lib/lead-token'
 import { BUSINESS } from '@/lib/constants'
@@ -31,14 +31,19 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json()
-    const { naam, telefoon, email, probleem, bron, website, vorigToken } = body
+    const { naam, telefoon, email, probleem, bron, vorigToken } = body
 
-    /* Honeypot. De bot krijgt 200 zodat hij niet leert dat het veld een val
-       is, maar zonder token: daardoor kan hij nooit een mail veroorzaken, niet
-       via stap 2 en niet via de afhaakmelding. */
-    if (website) {
-      console.warn('[Honeypot] stap 1 geweigerd, veld "website" was gevuld')
-      return NextResponse.json({ ok: true, token: null, counted: false }, { status: 200 })
+    /* Het lokveld voor bots. Een gevuld veld gooide de aanvraag hier weg: geen
+       token, dus geen mail. Maar het veld heette "website", en dat vult
+       autofill bij echte bezoekers ook in. Die kregen de bedankpagina terwijl
+       er niets was verstuurd. Daarom gaat de aanvraag nu gewoon door, met een
+       merkteken in het token: de mail krijgt "[mogelijk spam]" in het
+       onderwerp en er telt geen Ads-conversie. De rem op echte bots is de
+       rate limit hierboven. `website` wordt nog gelezen voor tabbladen die
+       de oude versie van het formulier open hebben staan. */
+    const verdacht = Boolean(body?.controle || body?.website)
+    if (verdacht) {
+      console.warn('[Lokveld] stap 1: het verborgen veld was gevuld, aanvraag gaat door als mogelijk spam')
     }
 
     const tekst = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
@@ -57,8 +62,13 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: `Vul alle velden in (ontbreekt: ${mist})` }, { status: 400 })
     }
 
+    /* De lengte van het telefoonnummer toetsen we op het genormaliseerde
+       nummer. "+31 (0)6 - 12 34 56 78" is een geldig nummer van 22 tekens en
+       kreeg hier "te lang". De ruwe invoer houdt wel een ruime bovengrens,
+       zodat niemand een token met duizenden spaties kan laten ondertekenen. */
     const binnen = (v: string, max: number) => v === '' || validateLength(v, max)
-    if (!validateLength(sNaam, 100) || !validateLength(sTelefoon, 20) ||
+    if (!validateLength(sNaam, 100) ||
+        !validateLength(normalizePhone(sTelefoon), 20) || sTelefoon.length > 40 ||
         !binnen(sEmail, 254) || !binnen(sProbleem, 2000)) {
       return NextResponse.json({ error: 'Een of meerdere velden zijn te lang' }, { status: 400 })
     }
@@ -88,9 +98,13 @@ export async function POST(request: NextRequest) {
       email: sEmail,
       probleem: sProbleem,
       bron: sBron,
+      ...(verdacht ? { verdacht: true } : {}),
     })
 
-    return NextResponse.json({ ok: true, token }, { status: 200 })
+    return NextResponse.json(
+      verdacht ? { ok: true, token, counted: false } : { ok: true, token },
+      { status: 200 }
+    )
   } catch (error) {
     console.error('[API Error - Afspraak stap 1]', {
       endpoint: '/api/afspraak/stap1',

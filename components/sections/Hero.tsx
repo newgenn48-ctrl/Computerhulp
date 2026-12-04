@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Icon } from '@/components/icons'
 import HeroPhoto from '@/components/HeroPhoto'
-import { BUSINESS } from '@/lib/constants'
+import { BUSINESS, TRUSTPILOT } from '@/lib/constants'
 
 export interface HeroPill {
   icon: string
@@ -54,8 +54,49 @@ interface HeroProps {
   descriptions?: ReactNode[]
   /** Optionele voordelen onder de knoppen: korte regels met een groen vinkje, geen vakjes */
   pills?: HeroPill[]
-  /** Regel met groen vinkje direct onder de knoppen. Lege string verbergt hem. */
-  trustLine?: string
+  /**
+   * Regel direct onder de knoppen. Een string krijgt een vinkje ervoor; iets
+   * anders (bijvoorbeeld <HeroTrustLinks />) staat er zonder vinkje, want een
+   * vinkje voor een link leest als een afgevinkt punt en niet als iets om op
+   * te tikken. Lege string verbergt de regel.
+   */
+  trustLine?: ReactNode
+}
+
+/**
+ * Link naar de reviews, met vijf sterren en het oordeel van Trustpilot.
+ * Staat op home, de twee hubs en de stadspagina's in plaats van "Meestal
+ * binnen 24 uur bij u thuis", dat daar al vet in de herotekst erboven staat.
+ *
+ * Hier stond ook een link "Bekijk wat het kost". Die is op 3 dec 2026 op
+ * verzoek van de eigenaar uit alle hero's gehaald; niet terugzetten.
+ *
+ * Geen eigen tekstkleur: de links nemen de kleur van .hero-trust over. Die is
+ * wit op de donkere hero en donker op de lichte telefoon-hero, dus zo zijn ze
+ * op allebei leesbaar zonder dat hier twee kleuren hoeven te staan. De
+ * onderstreping maakt ze herkenbaar als link; min-h-[44px] is het tikdoel.
+ * Het anker #reviews staat op TestimonialsSection.
+ */
+export function HeroTrustLinks() {
+  const linkClass =
+    'inline-flex min-h-[44px] flex-wrap items-center font-semibold underline decoration-1 underline-offset-4 hover:decoration-2'
+  return (
+    <>
+      {/* Vijf sterren met het oordeel dat Trustpilot zelf aan het profiel
+          geeft. Zie components/TrustpilotWidget.tsx voor wanneer dit woord
+          moet worden aangepast. De sterren zijn versiering; de tekst zegt het. */}
+      <a href="#reviews" className={`${linkClass} gap-2`}>
+        <span className="inline-flex shrink-0 gap-0.5" aria-hidden="true">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <Icon key={i} name="star" className="h-5 w-5 text-yellow-400" />
+          ))}
+        </span>
+        <span>
+          {TRUSTPILOT.LABEL} op <span translate="no">Trustpilot</span>
+        </span>
+      </a>
+    </>
+  )
 }
 
 /**
@@ -149,15 +190,26 @@ export default function Hero({
             </Link>
           </div>
 
-          {trustLine && (
-            <p className="hero-trust">
-              <Icon name="check-circle" className="hero-check w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
-              {trustLine}
-            </p>
+          {typeof trustLine === 'string' ? (
+            trustLine && (
+              <p className="hero-trust">
+                <Icon name="check-circle" className="hero-check w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
+                {trustLine}
+              </p>
+            )
+          ) : (
+            /* Links in plaats van een vaste regel: ze mogen onder elkaar
+               komen op een smalle telefoon, en staan in gewone tekstgrootte
+               omdat ze bedoeld zijn om op te tikken. */
+            trustLine && (
+              <p className="hero-trust flex-wrap gap-x-6 gap-y-0 text-base">
+                {trustLine}
+              </p>
+            )
           )}
 
           {pills && pills.length > 0 && (
-            <ul className="grid grid-cols-2 lg:flex lg:flex-wrap gap-x-5 gap-y-2.5 max-w-2xl" aria-label="In het kort">
+            <ul className="hero-pills" aria-label="In het kort">
               {pills.map((pill, i) => (
                 <li key={i} className="hero-pill">
                   <Icon name="check-circle" className="hero-check w-4 h-4 flex-shrink-0" aria-hidden="true" />

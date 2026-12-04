@@ -21,7 +21,7 @@ export default function PrivacyPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <h1 className="section-title-lg mb-8">Privacyverklaring</h1>
 
-        <div className="prose prose-lg max-w-none text-gray-700 space-y-6">
+        <div className="text-gray-700 space-y-6">
           <p className="text-sm text-gray-500">Laatst bijgewerkt: 14 februari 2026</p>
 
           <section>
@@ -113,7 +113,7 @@ export default function PrivacyPage() {
               <li><strong>Overdracht:</strong> uw gegevens in een leesbaar formaat ontvangen</li>
             </ul>
             <p className="mt-4">
-              Neem contact op via <a href={BUSINESS.EMAIL_HREF} className="text-blue-600 hover:underline">{BUSINESS.EMAIL}</a> of bel <a href={BUSINESS.PHONE_HREF} className="text-blue-600 hover:underline">{BUSINESS.PHONE}</a>
+              Neem contact op via <a href={BUSINESS.EMAIL_HREF} translate="no" className="text-link break-all">{BUSINESS.EMAIL}</a> of bel <a href={BUSINESS.PHONE_HREF} translate="no" className="text-link whitespace-nowrap">{BUSINESS.PHONE}</a>
             </p>
           </section>
 
@@ -148,8 +148,8 @@ export default function PrivacyPage() {
               Neem gerust contact op:
             </p>
             <ul className="list-none space-y-2 mt-4">
-              <li><strong>E-mail:</strong> <a href={BUSINESS.EMAIL_HREF} className="text-blue-600 hover:underline">{BUSINESS.EMAIL}</a></li>
-              <li><strong>Telefoon:</strong> <a href={BUSINESS.PHONE_HREF} className="text-blue-600 hover:underline">{BUSINESS.PHONE}</a></li>
+              <li><strong>E-mail:</strong> <a href={BUSINESS.EMAIL_HREF} translate="no" className="text-link break-all">{BUSINESS.EMAIL}</a></li>
+              <li><strong>Telefoon:</strong> <a href={BUSINESS.PHONE_HREF} translate="no" className="text-link whitespace-nowrap">{BUSINESS.PHONE}</a></li>
             </ul>
           </section>
         </div>

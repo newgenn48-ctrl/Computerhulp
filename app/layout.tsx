@@ -139,19 +139,78 @@ export default function RootLayout({
                 });
               }
             } catch(e) {}
+
+            // Tijdstempel en config staan hier, vóór de klik-luisteraar, en
+            // niet meer in de latere scripts. gtag.js werkt de wachtrij in
+            // volgorde af: een gebeurtenis die vóór de config in de rij staat,
+            // kent zijn bestemming nog niet. Met de config hier vooraan komt
+            // ook een tik in de eerste seconden bij Google Ads en GA4 aan.
+            gtag('js', new Date());
+            gtag('config', 'AW-16733341823');
+            ${gaId ? `gtag('config', '${gaId}');` : ''}
+
+            // Klikken op bellen, WhatsApp en e-mail. Deze luisteraar stond in
+            // een script dat pas na hydratie startte; wie in de eerste seconden
+            // op het nummer tikte, werd niet gemeten. Hij zet alleen iets in de
+            // wachtrij (dataLayer); verstuurd wordt het zodra gtag.js binnen is.
+            //
+            // Bellen: de klik gaat als beacon weg en de telefoon opent direct,
+            // zonder preventDefault en zonder wachttijd. Maximaal één telling
+            // per paginabezoek, zodat herhaald tikken niet dubbel telt. Alleen
+            // op een aanraakscherm telt de klik als Ads-conversie: op een
+            // computer opent een tel-link meestal niets, en Google Ads stuurde
+            // daardoor op loze kliks. GA4 krijgt de klik altijd, met het
+            // apparaattype erbij.
+            //
+            // Wie eerst het formulier verstuurde en daarna ook nog belt, is één
+            // klant. Het formulier zet dan 'chzh-lead-afgerond' in
+            // sessionStorage (LEAD_DONE_KEY in components/ConversionTracker.tsx)
+            // en de belklik telt alleen nog als GA-gebeurtenis.
+            //
+            // WhatsApp en e-mail zijn alleen GA-gebeurtenissen, geen
+            // Ads-conversies.
+            var chzhCallCounted = false;
+            document.addEventListener('click', function(e) {
+              var t = e.target && e.target.closest ? e.target : null;
+              if (!t) return;
+              if (t.closest('a[href^="tel:"]')) {
+                if (chzhCallCounted) return;
+                chzhCallCounted = true;
+                var touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+                // Belangrijke gebeurtenis 'tel_click' in GA4
+                gtag('event', 'tel_click', { 'event_category': 'contact', 'device': touch ? 'touch' : 'desktop', 'transport_type': 'beacon' });
+                if (!touch) return;
+                var leadDone = false;
+                try { leadDone = sessionStorage.getItem('chzh-lead-afgerond') === '1'; } catch(err) {}
+                if (leadDone) return;
+                gtag('event', 'conversion', {
+                  'send_to': 'AW-16733341823/KWVeCKj-u_gbEP-Qiqs-',
+                  'value': 1.0,
+                  'currency': 'EUR',
+                  'transport_type': 'beacon'
+                });
+                return;
+              }
+              if (t.closest('a[href*="wa.me"]')) {
+                gtag('event', 'whatsapp_click', { 'event_category': 'contact', 'transport_type': 'beacon' });
+                return;
+              }
+              if (t.closest('a[href^="mailto:"]')) {
+                gtag('event', 'email_click', { 'event_category': 'contact', 'transport_type': 'beacon' });
+              }
+            }, true);
           `}
         </Script>
 
         {/* Google Ads Tag (gtag.js). De stub hieronder staat er meteen, het script zelf laden we
             pas bij de eerste interactie of na 3,5 seconden: zo blokkeert het de eerste weergave niet.
             Alles wat vóór het laden gebeurt (consent, config, een belklik-conversie) staat in de
-            dataLayer-wachtrij en wordt verstuurd zodra gtag.js binnen is. */}
+            dataLayer-wachtrij en wordt verstuurd zodra gtag.js binnen is. De config zelf en de
+            klik-luisteraar staan in het vroege script hierboven. */}
         <Script id="google-ads" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'AW-16733341823');
             (function(){
               var loaded = false;
               function loadGtag(){
@@ -175,45 +234,6 @@ export default function RootLayout({
           `}
         </Script>
 
-        {/* Google Ads Click-to-Call Conversions */}
-        <Script id="google-ads-conversion" strategy="afterInteractive">
-          {`
-            // Bel-conversie: meet de klik als beacon en laat de telefoon direct openen.
-            // Geen preventDefault en geen wachttijd meer: de klant wacht niet op de meting.
-            // Maximaal één telling per bezoek, zodat herhaald tikken niet dubbel telt.
-            // Alleen op een aanraakscherm telt de klik als Ads-conversie: op een computer
-            // opent een tel-link meestal niets, en Google Ads stuurde daardoor op loze kliks.
-            // GA4 krijgt de klik altijd, met het apparaattype erbij.
-            var chzhCallCounted = false;
-            document.addEventListener('click', function(e) {
-              var link = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
-              if (!link || chzhCallCounted) return;
-              chzhCallCounted = true;
-              var touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-              if (typeof gtag === 'function') {
-                // Zelfde klik ook als GA4-gebeurtenis (belangrijke gebeurtenis 'tel_click')
-                gtag('event', 'tel_click', { 'event_category': 'contact', 'device': touch ? 'touch' : 'desktop', 'transport_type': 'beacon' });
-                if (!touch) return;
-                gtag('event', 'conversion', {
-                  'send_to': 'AW-16733341823/KWVeCKj-u_gbEP-Qiqs-',
-                  'value': 1.0,
-                  'currency': 'EUR',
-                  'transport_type': 'beacon'
-                });
-              }
-            }, true);
-          `}
-        </Script>
-
-
-        {/* Google Analytics Tag */}
-        {gaId && (
-          <Script id="google-analytics" strategy="afterInteractive">
-            {`
-              gtag('config', '${gaId}');
-            `}
-          </Script>
-        )}
       </head>
       <body className="font-sans antialiased">
         <SvgSprite />

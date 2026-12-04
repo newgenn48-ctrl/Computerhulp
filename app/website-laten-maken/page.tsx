@@ -240,7 +240,7 @@ export default function WebsiteLatenMakenPage() {
                   </div>
 
                   {/* Floating Design Icon */}
-                  <div className="absolute top-1/3 -right-3 lg:-right-6 z-40"
+                  <div className="absolute top-1/3 right-1 sm:-right-3 lg:-right-6 z-40"
                     style={{ animation: 'float 4.5s ease-in-out infinite', animationDelay: '1s' }}>
                     <div className="bg-gradient-to-br from-indigo-600 to-blue-700 w-14 h-14 lg:w-20 lg:h-20 rounded-xl lg:rounded-2xl shadow-2xl flex items-center justify-center text-2xl lg:text-4xl transform rotate-12 border-2 border-white/20">
                       🎨
@@ -248,7 +248,7 @@ export default function WebsiteLatenMakenPage() {
                   </div>
 
                   {/* Floating Speed Icon */}
-                  <div className="absolute bottom-20 -right-4 lg:-right-8 z-40"
+                  <div className="absolute bottom-20 right-1 sm:-right-4 lg:-right-8 z-40"
                     style={{ animation: 'float 5s ease-in-out infinite', animationDelay: '1.5s' }}>
                     <div className="bg-gradient-to-br from-blue-700 to-indigo-800 w-12 h-12 lg:w-16 lg:h-16 rounded-xl lg:rounded-2xl shadow-2xl flex items-center justify-center text-2xl lg:text-3xl transform -rotate-12 border-2 border-white/20">
                       ⚡

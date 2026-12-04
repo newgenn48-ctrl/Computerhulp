@@ -134,7 +134,7 @@ export default function ComputercursusOuderenPage() {
         trustLine=""
         pills={[
           { icon: 'money', label: 'Betaalbare tarieven' },
-          { icon: 'book', label: 'HBO-opgeleide studenten' },
+          { icon: 'book', label: 'IT-studenten uit de regio' },
           { icon: 'check', label: '7 dagen per week' },
         ]}
       />
@@ -170,7 +170,7 @@ export default function ComputercursusOuderenPage() {
       {/* Testimonials - Swipeable Carousel */}
       <TestimonialsSection
         testimonials={SHORT_TESTIMONIALS}
-        subtitle="Wij helpen dagelijks mensen in heel Zuid-Holland"
+        subtitle="Ervaringen van klanten uit heel Zuid-Holland"
       />
       <PricingSection />
 
@@ -182,7 +182,7 @@ export default function ComputercursusOuderenPage() {
               <h2 id="seo-content-heading" className="section-title mb-6">
                 Een computercursus aan uw eigen keukentafel
               </h2>
-              <div className="prose prose-lg max-w-none">
+              <div>
                 <p className="body-copy text-gray-700 mb-6">
                   Geen klaslokaal en geen tempo van een groep: bij onze cursus bepaalt ú wat u wilt leren en hoe snel het gaat. Denk aan e-mailen, videobellen en appen met de kleinkinderen, veilig internetbankieren, of orde in uw foto’s. De les is bij u thuis, op uw eigen apparaat. Of u nu zoekt naar een computercursus voor ouderen of naar computerles voor senioren: het is dezelfde les, bij u aan tafel, en u bepaalt zelf hoeveel lessen u wilt.
                 </p>
@@ -214,11 +214,11 @@ export default function ComputercursusOuderenPage() {
                 </p>
 
                 <p className="body-copy text-gray-700 mb-6">
-                  Liever eerst één losse vraag opgelost? Kijk dan bij <Link href="/diensten/computerhulp-senioren" className="text-blue-600 hover:underline">computerhulp voor senioren</Link>. Ook hulp bij <Link href="/diensten/smartphone-hulp-aan-huis" className="text-blue-600 hover:underline">tablet en smartphone</Link> en <Link href="/diensten/email-hulp" className="text-blue-600 hover:underline">e-mail</Link>.
+                  Liever eerst één losse vraag opgelost? Kijk dan bij <Link href="/diensten/computerhulp-senioren" className="text-link">computerhulp voor senioren</Link>. Ook hulp bij <Link href="/diensten/smartphone-hulp-aan-huis" className="text-link">tablet en smartphone</Link> en <Link href="/diensten/email-hulp" className="text-link">e-mail</Link>.
                 </p>
 
                 <p className="body-copy text-gray-700">
-                  Bel ons gerust op <a href={BUSINESS.PHONE_HREF} className="text-blue-600 font-semibold hover:underline">{BUSINESS.PHONE}</a> of <Link href="/afspraak-maken" className="text-blue-600 font-semibold hover:underline">maak een afspraak online</Link>. Wij zijn elke dag bereikbaar van {HOURS.OPEN} tot {HOURS.CLOSE} uur, ook in het weekend.
+                  Bel ons gerust op <a href={BUSINESS.PHONE_HREF} translate="no" className="text-link whitespace-nowrap">{BUSINESS.PHONE}</a> of <Link href="/afspraak-maken" className="text-link">maak een afspraak online</Link>. Wij zijn elke dag bereikbaar van {HOURS.OPEN} tot {HOURS.CLOSE} uur, ook in het weekend.
                 </p>
               </div>
             </article>
@@ -238,13 +238,9 @@ export default function ComputercursusOuderenPage() {
 
                 <div className="bg-blue-50 rounded-2xl p-6 border border-blue-100">
                   <h3 className="text-xl font-bold text-gray-900 mb-4">Waar we komen</h3>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {cities.map((city, idx) => (
-                      <span key={idx} className="bg-white px-3 py-1 rounded-full text-sm text-gray-700 border border-gray-200">
-                        {city}
-                      </span>
-                    ))}
-                  </div>
+                  {/* Gewone tekst, geen rondjes met een rand: die zagen eruit
+                      als klikbare plaatsknoppen, maar er zat geen link achter. */}
+                  <p className="text-gray-700 mb-2">{cities.join(', ')}.</p>
                   <Link href="/computerhulp-aan-huis" className="inline-flex items-center gap-2 min-h-[44px] text-blue-600 hover:text-blue-700 font-semibold text-sm">
                     Bekijk alle {cityCount} locaties
                     <Icon name="arrow-right-short" className="w-4 h-4" strokeWidth={2} />
@@ -301,7 +297,7 @@ export default function ComputercursusOuderenPage() {
           <h2 className="cta-title mb-6">
             Kunnen wij u ergens mee helpen?
           </h2>
-          <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
+          <p className="text-xl text-blue-50 mb-10 max-w-2xl mx-auto">
             Bel ons gerust of plan een afspraak in. Wij komen bij u thuis en helpen het oplossen, rustig en zonder gedoe.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -311,7 +307,7 @@ export default function ComputercursusOuderenPage() {
               aria-label={`Bel ${BUSINESS.PHONE}`}
             >
               <Icon name="phone" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link
               href="/afspraak-maken"

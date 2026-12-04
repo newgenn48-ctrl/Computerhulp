@@ -1,3 +1,4 @@
+import { Icon } from '@/components/icons'
 import { TRUSTPILOT } from '@/lib/constants'
 
 /**
@@ -42,16 +43,41 @@ import { TRUSTPILOT } from '@/lib/constants'
  * Komt er ooit een betaald Trustpilot-abonnement, dan is dit het bestand dat
  * verandert: het id staat klaar in TRUSTPILOT.BUSINESS_UNIT_ID.
  */
-export default function TrustpilotWidget({ className }: { className?: string }) {
+export default function TrustpilotWidget({
+  className,
+  tone = 'light',
+}: {
+  className?: string
+  /** 'dark' op een donker vlak zoals .panel-dark: witte en lichtblauwe tekst. */
+  tone?: 'light' | 'dark'
+}) {
+  const dark = tone === 'dark'
   return (
     <div className={className}>
+      {/* Sterren met het oordeel van Trustpilot (toegevoegd 3 dec 2026 op
+          verzoek van de eigenaar). Bewust het woord en niet het cijfer: het
+          cijfer veroudert, het woord alleen als de score onder 4,3 zakt (zie
+          TRUSTPILOT.LABEL). Eigen gele sterren, niet het groene sterrenbeeld
+          of het logo van Trustpilot: dat mag alleen als het officiële bestand
+          uit hun Brand Hub, zie de notitie hierboven. */}
+      <p className="mb-2 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
+        <span className="inline-flex gap-0.5" role="img" aria-label="Vijf van de vijf sterren">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <Icon key={i} name="star" className="h-6 w-6 text-yellow-400" aria-hidden="true" />
+          ))}
+        </span>
+        <span className={`text-lg ${dark ? 'text-white' : 'text-gray-900'}`}>
+          <strong className="font-bold">{TRUSTPILOT.LABEL}</strong> op{' '}
+          <span translate="no">Trustpilot</span>
+        </span>
+      </p>
       {/* Deze regel staat er om twee redenen. Trustpilot noemt het tonen van
           uitsluitend vijfsterrenreviews zonder toelichting uitdrukkelijk
           misleidend, en hun voorwaarden vragen om een verwijzing terug naar het
           profiel zodra je reviews laat zien. Even belangrijk: het is gewoon
           waar. Hieronder staat een selectie, niet het volledige beeld, en wie
           dat wil controleren hoort dat te kunnen. */}
-      <p className="text-sm text-gray-600">
+      <p className={`text-sm ${dark ? 'text-blue-100' : 'text-gray-600'}`}>
         Een selectie uit de beoordelingen op ons{' '}
         <span translate="no">Trustpilot</span>-profiel.
       </p>
@@ -60,7 +86,11 @@ export default function TrustpilotWidget({ className }: { className?: string }) 
           href={TRUSTPILOT.PROFILE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-blue-700 hover:text-blue-800 underline underline-offset-4 decoration-blue-300 hover:decoration-blue-600 transition-colors"
+          className={`inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold underline underline-offset-4 transition-colors ${
+            dark
+              ? 'text-white decoration-blue-300 hover:decoration-white'
+              : 'text-blue-700 hover:text-blue-800 decoration-blue-300 hover:decoration-blue-600'
+          }`}
         >
           Lees ze allemaal op <span translate="no">Trustpilot</span>
           <span aria-hidden="true">&rarr;</span>

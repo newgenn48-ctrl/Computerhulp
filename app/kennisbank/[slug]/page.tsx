@@ -61,12 +61,15 @@ function Block({ block }: { block: ArticleBlock }) {
       )
     case 'let-op':
       return (
-        <aside className="mb-6 rounded-2xl border border-amber-200/80 bg-amber-50 p-5 shadow-sm">
-          <p className="flex items-center gap-2 font-bold text-amber-900 mb-1.5">
+        /* Blauw, niet amber: de site heeft één merkkleur. Het blok valt op
+           door zijn rand, het pictogram en het woord 'Let op', niet door een
+           tweede kleur. */
+        <aside className="mb-6 rounded-2xl border border-blue-200 bg-blue-50 p-5 shadow-sm text-blue-900">
+          <p className="flex items-center gap-2 font-bold mb-1.5">
             <Icon name="lightbulb" className="w-5 h-5 flex-shrink-0" strokeWidth={2} aria-hidden="true" />
             Let op
           </p>
-          <p className="body-copy text-amber-900/90">{block.text}</p>
+          <p className="body-copy">{block.text}</p>
         </aside>
       )
     default:
@@ -109,7 +112,7 @@ export default async function KennisbankArtikelPage({ params }: PageProps) {
       '@type': 'LocalBusiness',
       '@id': BUSINESS_ENTITY_ID,
       name: BUSINESS.NAME,
-      telephone: BUSINESS.PHONE,
+      telephone: BUSINESS.PHONE_INTL,
       url: BUSINESS.URL,
       areaServed: { '@type': 'AdministrativeArea', name: BUSINESS.REGION },
     },
@@ -127,7 +130,7 @@ export default async function KennisbankArtikelPage({ params }: PageProps) {
             <h1 className="section-title-lg mb-4" style={{ textWrap: 'balance' }}>
               {article.title}
             </h1>
-            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500">
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-600">
               <span className="flex items-center gap-1.5">
                 <Icon name="clock" className="w-4 h-4 flex-shrink-0" strokeWidth={2} aria-hidden="true" />
                 {article.readingMinutes}&nbsp;minuten lezen
@@ -154,11 +157,15 @@ export default async function KennisbankArtikelPage({ params }: PageProps) {
 
             {/* Belblok middenin het artikel, niet pas onderaan: wie hier is
                 beland heeft een klacht en wil weten wat de volgende stap is. */}
-            <div className="mt-10 rounded-2xl bg-gray-900 p-6 sm:p-8 text-white">
+            {/* Zelfde blauwe verloop als de afsluitbanden (.cta-section-blue),
+                zodat een vraag om te bellen er overal hetzelfde uitziet. Hier
+                stond een bijna zwart vlak, het enige op de site buiten hero
+                en footer. */}
+            <div className="mt-10 rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 p-6 sm:p-8 text-white">
               <h2 className="text-2xl sm:text-3xl font-bold mb-3" style={{ textWrap: 'balance' }}>
                 Laat het bij u thuis nakijken
               </h2>
-              <p className="body-copy text-gray-200 mb-6">
+              <p className="body-copy text-white mb-6">
                 Een geduldige HBO IT-student komt langs, kijkt wat er bij ú speelt en legt in gewone
                 woorden uit wat hij doet. Bereikbaar van {HOURS.OPEN} tot {HOURS.CLOSE},{' '}
                 {HOURS.DAYS}, meestal binnen 24 uur bij u thuis.
@@ -166,12 +173,11 @@ export default async function KennisbankArtikelPage({ params }: PageProps) {
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
                   href={BUSINESS.PHONE_HREF}
-                  translate="no"
                   className="btn-cta-white"
                   aria-label={`Bel ${BUSINESS.PHONE}`}
                 >
                   <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-                  {BUSINESS.PHONE}
+                  <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
                 </a>
                 <Link href="/afspraak-maken" className="btn-cta-dark">
                   Afspraak maken
@@ -185,12 +191,12 @@ export default async function KennisbankArtikelPage({ params }: PageProps) {
                 Meer over wat wij hierin doen en wat het kost, staat op{' '}
                 <Link
                   href={dienst.slug}
-                  className="text-blue-600 hover:text-blue-800 font-semibold"
+                  className="text-link"
                 >
                   {dienst.title.toLowerCase()} aan huis
                 </Link>
                 . Liever eerst de tarieven zien? Die staan op{' '}
-                <Link href="/tarieven" className="text-blue-600 hover:text-blue-800 font-semibold">
+                <Link href="/tarieven" className="text-link">
                   de tarievenpagina
                 </Link>
                 .

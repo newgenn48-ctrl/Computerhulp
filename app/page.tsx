@@ -2,9 +2,8 @@ import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Icon } from '@/components/icons'
-import Hero from '@/components/sections/Hero'
+import Hero, { HeroTrustLinks } from '@/components/sections/Hero'
 import ServicesSection from '@/components/ServicesSection'
-import PricingSection from '@/components/sections/PricingSection'
 import ComfortSection from '@/components/sections/ComfortSection'
 import LocalCitiesSection from '@/components/sections/LocalCitiesSection'
 import HowItWorksSection from '@/components/sections/HowItWorksSection'
@@ -19,7 +18,7 @@ import {
   BUSINESS_GEO,
 } from '@/lib/constants'
 import { HUB_TESTIMONIALS } from '@/lib/testimonials'
-import { cityCount, TOP_CITIES } from '@/lib/cities'
+import { TOP_CITIES } from '@/lib/cities'
 import TestimonialsSection from '@/components/sections/TestimonialsSection'
 
 
@@ -61,7 +60,7 @@ const faqItems = [
   },
   {
     q: 'Wat kost het?',
-    a: `We rekenen ${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier (${PRICING.MINIMUM_TOTAL}). Voorrijden kost slechts ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. U betaalt pas achteraf, gewoon via pin, contant of Tikkie.`,
+    a: `U betaalt ${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier. Daar komt eenmalig ${PRICING.TRAVEL} voorrijkosten bij. Verder niets: geen abonnement en geen toeslag voor avond of weekend. U betaalt pas achteraf, gewoon via pin, contant of Tikkie.`,
   },
   {
     q: 'Waar kunnen jullie mee helpen?',
@@ -78,27 +77,9 @@ const faqItems = [
 ]
 
 // ─── Structured data (split @ids to avoid @type collision) ───────────────────
-const organizationData = {
-  '@type': 'Organization',
-  '@id': `${BUSINESS.URL}/#organization`,
-  name: BUSINESS.NAME,
-  url: BUSINESS.URL,
-  sameAs: [BUSINESS.GBP_URL, BUSINESS.TRUSTPILOT_URL],
-  logo: {
-    '@type': 'ImageObject',
-    url: `${BUSINESS.URL}/logo.png`,
-    width: 200,
-    height: 60,
-  },
-  contactPoint: {
-    '@type': 'ContactPoint',
-    telephone: BUSINESS.PHONE_INTL,
-    contactType: 'customer service',
-    availableLanguage: 'Dutch',
-    areaServed: BUSINESS.COUNTRY,
-  },
-}
-
+/* Hier stond ook een Organization onder #organization. Dat was een tweede
+   bedrijfsentiteit naast de LocalBusiness, met verkeerde logomaten. Er is er
+   nu één: BUSINESS_ENTITY_ID. Niet terugzetten (audit 3 dec 2026, D-02). */
 const localBusinessData = {
   '@type': 'LocalBusiness',
   // Deze velden staan op elke pagina onder hetzelfde ID, dus ze komen uit
@@ -111,7 +92,13 @@ const localBusinessData = {
   sameAs: [BUSINESS.GBP_URL, BUSINESS.TRUSTPILOT_URL],
   telephone: BUSINESS.PHONE_INTL,
   email: BUSINESS.EMAIL,
-  logo: `${BUSINESS.URL}/logo.png`,
+  // Echte maten van public/logo.png
+  logo: {
+    '@type': 'ImageObject',
+    url: `${BUSINESS.URL}/logo.png`,
+    width: 360,
+    height: 142,
+  },
   image: BUSINESS_IMAGES,
   address: {
     '@type': 'PostalAddress',
@@ -125,7 +112,9 @@ const localBusinessData = {
   ],
   priceRange: '€€',
   currenciesAccepted: 'EUR',
-  paymentAccepted: 'Cash, Credit Card, Debit Card',
+  // Pin, contant en Tikkie: wat de site overal zegt. Creditcard stond hier
+  // wel, maar die nemen we niet aan.
+  paymentAccepted: 'Cash, Debit Card',
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
@@ -141,7 +130,7 @@ const websiteData = {
   '@id': `${BUSINESS.URL}/#website`,
   name: BUSINESS.NAME,
   url: BUSINESS.URL,
-  publisher: { '@id': `${BUSINESS.URL}/#organization` },
+  publisher: { '@id': BUSINESS_ENTITY_ID },
   inLanguage: 'nl-NL',
 }
 
@@ -149,7 +138,7 @@ const serviceData = {
   '@type': 'Service',
   '@id': `${BUSINESS.URL}/#service`,
   name: 'Computerhulp aan Huis',
-  serviceType: 'Computer Repair Service',
+  serviceType: 'Computerhulp aan huis',
   provider: { '@id': BUSINESS_ENTITY_ID },
   areaServed: { '@type': 'State', name: BUSINESS.REGION },
   description: `Professionele computerhulp aan huis voor particulieren en kleine ondernemers in ${BUSINESS.REGION}. Wij lossen computer, laptop, printer, wifi en andere IT-problemen snel en vakkundig op.`,
@@ -189,7 +178,6 @@ const breadcrumbData = {
 
 const testimonials = HUB_TESTIMONIALS
 
-const cities = TOP_CITIES.map((c) => c.name)
 
 export default function HomePage() {
   return (
@@ -198,7 +186,6 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         '@context': 'https://schema.org',
         '@graph': [
-          organizationData,
           localBusinessData,
           websiteData,
           serviceData,
@@ -210,7 +197,7 @@ export default function HomePage() {
       <Hero
         pills={[
           { icon: 'academic-cap', label: 'Betrouwbare HBO-studenten' },
-          { icon: 'money', label: 'Betaalbare tarieven' },
+          { icon: 'money', label: 'Geen abonnement' },
           { icon: 'check', label: 'Betalen pas achteraf' },
           { icon: 'calendar', label: '7 dagen per week' },
         ]}
@@ -221,8 +208,11 @@ export default function HomePage() {
         eyebrow={`In heel ${BUSINESS.REGION}`}
         title={<>Computerhulp <span className="hero-highlight">aan huis</span> in Zuid-Holland</>}
         descriptions={[
-          <>Heeft u hulp nodig bij uw computer, printer, internet, e-mail, tablet of telefoon? Een geduldige HBO IT-student komt bij u thuis, lost het op en legt het rustig uit. <strong>Meestal binnen 24 uur.</strong></>,
+          // Korter gemaakt (4 dec 2026): 31 woorden werden 20, en "HBO" staat
+          // al in het eerste voordeel onder de knoppen.
+          <>Computer, printer, wifi of telefoon? Een geduldige IT-student komt bij u thuis, lost het op en legt het rustig uit. <strong>Meestal binnen 24 uur.</strong></>,
         ]}
+        trustLine={<HeroTrustLinks />}
       />
 
       {/* Diensten als fotokaarten: het apparaat op de foto vertelt meteen
@@ -235,107 +225,121 @@ export default function HomePage() {
         limitServices={6}
         showAllButton={true}
       />
-      <ComfortSection
-        imageSrc="/comfort-tafel.webp"
-        imageAlt="HBO-student legt aan de keukentafel iets uit op de laptop aan een oudere vrouw"
-      />
+      {/* Standaardfoto van ComfortSection: niet comfort-tafel.webp, want daar
+          staan dezelfde twee mensen op als in de hero hierboven. */}
+      <ComfortSection />
 
-      {/* Prijs direct na de diensten: dat is de volgorde waarin
-          mensen het vragen, en zonder dit blok stond er nergens
-          boven de FAQ een bedrag. */}
+      {/* Geen prijsblok op de homepage (besluit van de eigenaar, 3 dec 2026).
+          Het tarief staat op /tarieven en op de landingspagina's; de link
+          onder de heroknoppen gaat daarom hier naar /tarieven. */}
 
       {/* Reviews */}
       <TestimonialsSection
         testimonials={testimonials}
-        subtitle={<>Wij helpen dagelijks mensen in heel {BUSINESS.REGION}</>}
+        subtitle={<>Ervaringen van klanten uit heel {BUSINESS.REGION}</>}
       />
-      <PricingSection />
 
       {/* Zo werkt het */}
       <HowItWorksSection />
 
       {/* Plaatsen met een eigen zin per stad */}
-      <LocalCitiesSection />
+      <LocalCitiesSection showPrice={false} />
 
-      {/* SEO Content Section */}
+      {/* Eén nummer voor al uw apparaten. Was een paneel over de volle breedte
+          met een grote foto en een tweede plaatsenlijst ernaast, terwijl de
+          plaatsen er vlak boven al staan. Nu één leeskolom van ~65 tekens:
+          rustiger, korter, en dezelfde tekst en links voor Google (3 dec 2026).
+          De foto staat nu op de contactkaart bij de veelgestelde vragen. */}
       <section className="panel-section" aria-labelledby="seo-content-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="panel panel-pad grid lg:grid-cols-2 gap-12 items-start">
-            <article>
+          <div className="panel panel-pad">
+            <article className="max-w-3xl mx-auto">
               <h2 id="seo-content-heading" className="section-title mb-6">
                 Eén nummer voor al uw apparaten
               </h2>
-              <div className="prose prose-lg max-w-none">
-                <p className="body-copy text-gray-700 mb-6">
-                  {BUSINESS.NAME} is een kleine, lokale dienst: één telefoonnummer voor alles met een scherm of een stekker. Een HBO-student komt bij u thuis, of u nu in <Link href="/computerhulp-aan-huis-den-haag" className="text-blue-600 hover:underline">Den Haag</Link>, <Link href="/computerhulp-aan-huis-rotterdam" className="text-blue-600 hover:underline">Rotterdam</Link>, <Link href="/computerhulp-aan-huis-leiden" className="text-blue-600 hover:underline">Leiden</Link>, <Link href="/computerhulp-aan-huis-delft" className="text-blue-600 hover:underline">Delft</Link>, <Link href="/computerhulp-aan-huis-zoetermeer" className="text-blue-600 hover:underline">Zoetermeer</Link> of <Link href="/computerhulp-aan-huis-dordrecht" className="text-blue-600 hover:underline">Dordrecht</Link> woont, of in een van de dorpen daartussen.
-                </p>
-
-                <p className="body-copy text-gray-700 mb-6">
-                  Kies wat bij u past. Werkt er iets niet, dan is <Link href="/computerhulp-aan-huis" className="text-blue-600 hover:underline">computerhulp aan huis</Link> de snelste weg: van een trage laptop tot een printer die zwijgt. Zoekt u vooral iemand die rustig uitlegt, kijk dan bij <Link href="/student-aan-huis" className="text-blue-600 hover:underline">student aan huis</Link>. En wilt u het zelf leren, dan is er de <Link href="/diensten/computercursus-ouderen" className="text-blue-600 hover:underline">computercursus aan uw eigen keukentafel</Link>. Alle onderwerpen staan op een rij bij <Link href="/diensten" className="text-blue-600 hover:underline">onze diensten</Link>.
-                </p>
-
+              <div className="space-y-5 text-lg">
                 <p className="body-copy text-gray-700">
-                  Bel ons gerust op <a href={BUSINESS.PHONE_HREF} className="text-blue-600 font-semibold hover:underline">{BUSINESS.PHONE}</a> of <Link href="/afspraak-maken" className="text-blue-600 font-semibold hover:underline">maak een afspraak online</Link>. Wij zijn elke dag bereikbaar van {HOURS.OPEN} tot {HOURS.CLOSE} uur, ook in het weekend.
+                  {BUSINESS.NAME} is een kleine, lokale dienst: één telefoonnummer voor computer, telefoon, tablet, printer en wifi. Een HBO-student komt bij u thuis, of u nu in <Link href="/computerhulp-aan-huis-den-haag" className="text-link">Den Haag</Link>, <Link href="/computerhulp-aan-huis-rotterdam" className="text-link">Rotterdam</Link>, <Link href="/computerhulp-aan-huis-leiden" className="text-link">Leiden</Link>, <Link href="/computerhulp-aan-huis-delft" className="text-link">Delft</Link>, <Link href="/computerhulp-aan-huis-zoetermeer" className="text-link">Zoetermeer</Link> of <Link href="/computerhulp-aan-huis-dordrecht" className="text-link">Dordrecht</Link> woont, of in een van de dorpen daartussen.
+                </p>
+                <p className="body-copy text-gray-700">
+                  Kies wat bij u past. Werkt er iets niet, dan is <Link href="/computerhulp-aan-huis" className="text-link">computerhulp aan huis</Link> de snelste weg: van een trage laptop tot een printer die zwijgt. Zoekt u vooral iemand die rustig uitlegt, kijk dan bij <Link href="/student-aan-huis" className="text-link">student aan huis</Link>. En wilt u het zelf leren, dan is er de <Link href="/diensten/computercursus-ouderen" className="text-link">computercursus aan uw eigen keukentafel</Link>. Alle onderwerpen staan op een rij bij <Link href="/diensten" className="text-link">onze diensten</Link>.
+                </p>
+                <p className="body-copy text-gray-700">
+                  Bel ons gerust op <a href={BUSINESS.PHONE_HREF} className="text-link font-semibold">{BUSINESS.PHONE}</a> of <Link href="/afspraak-maken" className="text-link font-semibold">maak een afspraak online</Link>. Wij zijn elke dag bereikbaar van {HOURS.OPEN} tot {HOURS.CLOSE} uur, ook in het weekend.
                 </p>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
 
-            <aside>
-              <div className="sticky top-24">
-                <div className="relative h-80 lg:h-96 rounded-2xl overflow-hidden shadow-xl mb-8">
+      {/* Veelgestelde vragen met een vaste contactkaart ernaast (3 dec 2026).
+          Wie vragen leest, twijfelt nog: de belknop staat dan direct naast
+          het antwoord in plaats van pas onderaan de pagina. Op de telefoon
+          komt de kaart onder de vragen. De vragen delen hun tekst met de
+          JSON-LD hierboven. */}
+      <section className="panel-section" aria-labelledby="faq-heading">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="panel panel-pad grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22rem] gap-8 lg:gap-12 items-start">
+            <div>
+              <header className="mb-8">
+                <p className="section-eyebrow">Goed om te weten</p>
+                <h2 id="faq-heading" className="section-title">
+                  Veelgestelde vragen
+                </h2>
+              </header>
+
+              <div className="space-y-4">
+                {faqItems.map((faq, idx) => (
+                  <details key={idx} className="group faq-item-white">
+                    <summary className="faq-summary">
+                      {faq.q}
+                      <Icon name="chevron-down" className="w-5 h-5 text-gray-500 transition-transform group-open:rotate-180" strokeWidth={2} />
+                    </summary>
+                    <div className="faq-answer">
+                      {faq.a}
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </div>
+
+            <aside className="lg:sticky lg:top-28" aria-labelledby="contact-card-heading">
+              <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-soft-lg">
+                <div className="relative h-44">
                   <Image
                     src="/aan-de-deur.webp"
                     alt="HBO-student belt aan bij een oudere vrouw, die hem in de deuropening begroet"
                     fill
                     className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    sizes="(max-width: 1024px) 100vw, 352px"
                     loading="lazy"
                   />
                 </div>
-
-                <div className="bg-blue-50 rounded-2xl p-6 border border-blue-100">
-                  <h3 className="text-xl font-bold text-gray-900 mb-4">Waar we komen</h3>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {cities.map((city, idx) => (
-                      <span key={idx} className="bg-white px-3 py-1 rounded-full text-sm text-gray-700 border border-gray-200">
-                        {city}
-                      </span>
-                    ))}
+                <div className="p-6">
+                  <h3 id="contact-card-heading" className="text-xl font-bold text-gray-900">
+                    Staat uw vraag er niet bij?
+                  </h3>
+                  <p className="body-copy text-gray-600 mt-2">
+                    Bel ons gerust. We denken met u mee, ook als u nog niet weet wat er precies aan de hand is.
+                  </p>
+                  <div className="mt-5 flex flex-col gap-3">
+                    <a href={BUSINESS.PHONE_HREF} className="btn-primary w-full" aria-label={`Bel ${BUSINESS.PHONE}`}>
+                      <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+                      <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
+                    </a>
+                    <Link href="/afspraak-maken" className="btn-secondary w-full">
+                      Afspraak maken
+                      <Icon name="arrow-right-short" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+                    </Link>
                   </div>
-                  <Link href="/computerhulp-aan-huis" className="inline-flex items-center gap-2 min-h-[44px] text-blue-600 hover:text-blue-700 font-semibold text-sm">
-                    Bekijk alle {cityCount} locaties
-                    <Icon name="arrow-right-short" className="w-4 h-4" strokeWidth={2} />
-                  </Link>
+                  <p className="mt-4 flex items-center gap-2 text-sm text-gray-600">
+                    <Icon name="clock" className="w-4 h-4 text-blue-600 flex-shrink-0" strokeWidth={2} aria-hidden="true" />
+                    {HOURS.DAYS}, {HOURS.OPEN}–{HOURS.CLOSE} uur
+                  </p>
                 </div>
               </div>
             </aside>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section, shares data with JSON-LD above */}
-
-      {/* Andere foto dan de hero hierboven: die is dezelfde student. */}
-      <section className="panel-section" aria-labelledby="faq-heading">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 panel panel-pad">
-          <header className="text-center mb-10">
-            <h2 id="faq-heading" className="section-title">
-              Veelgestelde vragen
-            </h2>
-          </header>
-
-          <div className="space-y-4">
-            {faqItems.map((faq, idx) => (
-              <details key={idx} className="group faq-item-white">
-                <summary className="faq-summary">
-                  {faq.q}
-                  <Icon name="chevron-down" className="w-5 h-5 text-gray-500 transition-transform group-open:rotate-180" strokeWidth={2} />
-                </summary>
-                <div className="faq-answer">
-                  {faq.a}
-                </div>
-              </details>
-            ))}
           </div>
         </div>
       </section>
@@ -346,7 +350,7 @@ export default function HomePage() {
           <h2 className="cta-title mb-6">
             Kunnen wij u ergens mee helpen?
           </h2>
-          <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
+          <p className="text-xl text-blue-50 mb-10 max-w-2xl mx-auto">
             Bel ons gerust of plan een afspraak in. Wij komen bij u thuis en helpen het oplossen, rustig en zonder gedoe.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -355,8 +359,8 @@ export default function HomePage() {
               className="btn-cta-white"
               aria-label={`Bel ${BUSINESS.PHONE}`}
             >
-              <Icon name="phone" className="w-6 h-6" strokeWidth={2} />
-              {BUSINESS.PHONE}
+              <Icon name="phone" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link
               href="/afspraak-maken"

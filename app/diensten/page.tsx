@@ -10,7 +10,7 @@ import TestimonialsSection from '@/components/sections/TestimonialsSection'
 
 // Elke pagina onder app/diensten/. Houd gelijk aan lib/cities.ts -> services.
 const ALL_TOPICS = [
-  { slug: 'computer-laptop-hulp', label: 'Computer- en laptophulp (ook reparatie en pc-hulp)' },
+  { slug: 'computer-laptop-hulp', label: 'Computer- en laptophulp (ook pc-hulp)' },
   { slug: 'computerhulp-senioren', label: 'Computerhulp voor senioren' },
   { slug: 'computercursus-ouderen', label: 'Computercursus en computerles voor ouderen' },
   { slug: 'printer-scanner-hulp', label: 'Printer en scanner' },
@@ -116,7 +116,7 @@ export default function DienstenPage() {
             <div className="flex flex-col sm:flex-row gap-4">
               <a href={BUSINESS.PHONE_HREF} className="btn-primary" aria-label={`Bel ${BUSINESS.PHONE}`}>
                 <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-                {BUSINESS.PHONE}
+                <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
               </a>
               <Link href="/afspraak-maken" className="btn-secondary">
                 Afspraak maken
@@ -223,7 +223,7 @@ export default function DienstenPage() {
       {/* Testimonials, social proof voor verdere conversie */}
       <TestimonialsSection
         testimonials={HUB_TESTIMONIALS}
-        subtitle={<>Dagelijks helpen we mensen in heel {BUSINESS.REGION}</>}
+        subtitle={<>Ervaringen van klanten uit heel {BUSINESS.REGION}</>}
       />
 
       {/* SEO Content */}
@@ -232,7 +232,7 @@ export default function DienstenPage() {
           <h2 className="section-title mb-6">
             Computerhulp aan huis in {BUSINESS.REGION}
           </h2>
-          <div className="prose prose-lg max-w-none">
+          <div>
             <p className="body-copy text-gray-700 mb-4">
               Zoekt u betrouwbare <strong>computerhulp aan huis</strong>? We helpen particulieren en kleine ondernemers in heel {BUSINESS.REGION} met alles rondom hun apparaten. Van computer- en laptophulp tot wifi-installatie, van printerproblemen tot smart-home-oplossingen.
             </p>
@@ -240,7 +240,7 @@ export default function DienstenPage() {
               Onze HBO-studenten komen bij u thuis en lossen uw technische probleem ter plekke op. Trage computer, internetproblemen, e-mailinstellingen of smartphone-hulp, we helpen vakkundig en persoonlijk, in gewone taal.
             </p>
             <p className="body-copy text-gray-700">
-              Elke dienst voor hetzelfde transparante tarief van {PRICING.PER_QUARTER} per kwartier, met slechts {PRICING.TRAVEL} voorrijkosten. Bel <a href={BUSINESS.PHONE_HREF} className="text-blue-600 font-semibold">{BUSINESS.PHONE}</a> en we komen meestal binnen 24 uur bij u langs.
+              Elke dienst voor hetzelfde transparante tarief van {PRICING.PER_QUARTER} per kwartier, met slechts {PRICING.TRAVEL} voorrijkosten. Bel <a href={BUSINESS.PHONE_HREF} translate="no" className="text-link whitespace-nowrap">{BUSINESS.PHONE}</a> en we komen meestal binnen 24 uur bij u langs.
             </p>
           </div>
         </div>
@@ -250,13 +250,13 @@ export default function DienstenPage() {
       <section className="cta-section-blue" aria-label="Contact opnemen">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="cta-title mb-6">Hulp nodig met computer of techniek?</h2>
-          <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
+          <p className="text-xl text-blue-50 mb-10 max-w-2xl mx-auto">
             Bel ons of maak een afspraak, we helpen u graag met uw computerprobleem.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={BUSINESS.PHONE_HREF} className="btn-cta-white" aria-label={`Bel ${BUSINESS.PHONE}`}>
               <Icon name="phone" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link href="/afspraak-maken" className="btn-cta-dark">
               Afspraak maken

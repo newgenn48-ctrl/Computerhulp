@@ -12,7 +12,7 @@ export interface Testimonial {
 
 /* ECHTE REVIEWS — overgenomen van het Trustpilot-profiel van dit bedrijf.
  * Bron: https://nl.trustpilot.com/review/computerhulpzh.nl
- * Opgehaald op 2026-11-16: TrustScore 4,8 over 41 reviews.
+ * Eerst opgehaald op 2026-11-16 (4,8 over 41), bijgewerkt op 2026-12-03 (4,8 over 52).
  *
  * Hiervoor stonden hier twaalf verzonnen testimonials met verzonnen namen,
  * plaatsen en datums. Die zijn vervangen omdat de echte reviews er zijn,
@@ -33,6 +33,64 @@ export interface Testimonial {
  * actueel en haalt deze onderhoudsklus weg. Zie de notitie onderaan.
  */
 export const TESTIMONIALS: Testimonial[] = [
+  /* Bijgewerkt op 2026-12-03: TrustScore 4,8 over 52 reviews. De negen
+   * hieronder zijn van 18 t/m 30 november. Eén review uit die periode staat er
+   * bewust niet bij: die gaat over tv-ondertiteling, en tv-werk biedt de
+   * eigenaar niet meer aan. */
+  {
+    quote: 'Adam heeft ons geweldig goed geholpen. Bovendien een hele aardige man. Werkt heel snel en accuraat. Wij zijn heel tevreden.',
+    name: 'J.m Huisman',
+    initials: 'J',
+    date: '30 november 2026',
+  },
+  {
+    quote: 'Erg prettige ontmoeting. Was binnen 20 minuten klaar. Dus ik weer heel gelukkig. Fijn dat er deze hulp is als je niet meer verder kan op je telefoon en iPad. Een echte aanrader voor als je problemen hebt met je iPhone, iPad, etc.',
+    name: 'Paul Kurvers',
+    initials: 'P',
+    date: '29 november 2026',
+  },
+  {
+    quote: 'De oplossing van het probleem is perfect uitgezocht',
+    name: 'ary krohne',
+    initials: 'A',
+    date: '28 november 2026',
+  },
+  {
+    quote: 'Snel, prettig en betrouwbaar. Goede service. Zeker aan te raden.',
+    name: 'John',
+    initials: 'J',
+    date: '27 november 2026',
+  },
+  {
+    quote: 'Ik ben heel prettig en vakkundig geholpen door Adam. Met mijn beperkte digitale kennis was het fijn dat hij steeds de tijd nam om de zaken aan mij uit te leggen. Zeker aan te bevelen.',
+    name: 'Blandine van Schelven',
+    initials: 'B',
+    date: '23 november 2026',
+  },
+  {
+    quote: 'Prima geholpen en zeer tevreden. aanbevelen',
+    name: 'Hans Scholte',
+    initials: 'H',
+    date: '23 november 2026',
+  },
+  {
+    quote: 'Op voorbeeldige wijze heeft Adam de computerproblemen opgelost. Ik ben zeer tevreden. Hans Abelman.',
+    name: 'hans abelman',
+    initials: 'H',
+    date: '21 november 2026',
+  },
+  {
+    quote: 'Goed geholpen door Adam. Heel erg bedankt',
+    name: 'Miceli',
+    initials: 'M',
+    date: '18 november 2026',
+  },
+  {
+    quote: 'Hartstikke fijn dat er een ervaren iemand komt! Adam is heel rustig, geduldig en professioneel. Bedankt!',
+    name: 'cees zwueste',
+    initials: 'C',
+    date: '18 november 2026',
+  },
   {
     quote: 'Ik ben heel blij dat ik binnen enkele uren geholpen ben. Heel erg bedankt. Adam is betrouwbaar en deskundig',
     name: 'Mioulet P.',

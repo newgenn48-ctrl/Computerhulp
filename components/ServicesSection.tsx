@@ -84,6 +84,27 @@ export const services = [
       'Foto\'s en contacten overzetten'
     ]
   },
+  /* Volgorde telt: de landingspagina's tonen alleen de eerste zes
+     (limitServices={6}). Televisie stond op plek zes en senioren op zeven,
+     waardoor tv-werk op ruim honderd pagina's stond en de seniorenhulp
+     nergens. De eigenaar doet geen tv-werk, dus senioren hoort bij de eerste
+     zes en televisie komt daarna. De tv-pagina zelf blijft bestaan. */
+  {
+    title: 'Computerhulp voor senioren',
+    shortTitle: 'Voor senioren',
+    description: 'Rustige hulp in uw tempo, op uw eigen apparaat. Geen vraag is te klein en u hoeft niets te kopen.',
+    icon: 'users',
+    image: '/dienst-senioren.webp',
+    imageWide: '/dienst-senioren-16x9.webp',
+    imageAlt: 'Oudere vrouw werkt zelf op de laptop, de student kijkt naast haar mee',
+    slug: '/diensten/computerhulp-senioren',
+    features: [
+      'Alles in gewone taal uitgelegd',
+      'Stappen op papier om na te lezen',
+      'Geen haast, geen verkooppraatjes',
+      'Ook voor kleine vragen'
+    ]
+  },
   {
     title: 'Televisie & streamen',
     shortTitle: 'Televisie',
@@ -99,22 +120,6 @@ export const services = [
       'Decoder en mediabox instellen',
       'Soundbar aansluiten',
       'Netflix, YouTube en andere apps instellen'
-    ]
-  },
-  {
-    title: 'Computerhulp voor senioren',
-    shortTitle: 'Voor senioren',
-    description: 'Rustige hulp in uw tempo, op uw eigen apparaat. Geen vraag is te klein en u hoeft niets te kopen.',
-    icon: 'users',
-    image: '/dienst-senioren.webp',
-    imageWide: '/dienst-senioren-16x9.webp',
-    imageAlt: 'Oudere vrouw werkt zelf op de laptop, de student kijkt naast haar mee',
-    slug: '/diensten/computerhulp-senioren',
-    features: [
-      'Alles in gewone taal uitgelegd',
-      'Stappen op papier om na te lezen',
-      'Geen haast, geen verkooppraatjes',
-      'Ook voor kleine vragen'
     ]
   },
   {
@@ -207,7 +212,7 @@ export default function ServicesSection({
           {showAllButton && (
             <Link
               href="/diensten"
-              className="shrink-0 inline-flex items-center gap-1.5 self-start md:self-auto md:mb-1 text-lg font-semibold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 hover:text-blue-800 hover:decoration-blue-600"
+              className="shrink-0 inline-flex min-h-[44px] items-center gap-1.5 self-start md:self-auto md:mb-1 text-lg font-semibold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 hover:text-blue-800 hover:decoration-blue-600"
             >
               Alle diensten
               <Icon name="arrow-right-short" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
@@ -216,16 +221,16 @@ export default function ServicesSection({
         </div>
 
         {photoCards ? (
-          /* Eén kaart per regel op mobiel: een smalle foto links, de naam en
-             de reden om te bellen rechts. Twee vierkante tegels naast elkaar
-             persten de beschrijving in vier regels van drie woorden; zo leest
-             die als een zin. Vanaf sm klapt dezelfde kaart om naar foto boven
-             tekst, twee naast elkaar, en drie op een breed scherm. */
-          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+          /* 4 dec 2026: op de telefoon twee tegels naast elkaar met de foto
+             groot bovenaan en alleen de naam eronder (verzoek eigenaar). Ervoor
+             stond er één kaart per regel met een fotostrook van 112x235 px
+             waar niemand iets op herkende, en de sectie was 1.743 px hoog.
+             De beschrijving komt terug vanaf sm, waar er ruimte voor is. */
+          <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 lg:gap-6">
             {displayServices.map((service) => (
               <li key={service.slug}>
-                <Link href={service.slug} className="group service-tile flex h-full sm:flex-col">
-                  <div className="relative w-28 shrink-0 overflow-hidden bg-surface sm:aspect-[3/2] sm:w-auto">
+                <Link href={service.slug} className="group service-tile flex h-full flex-col">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface sm:aspect-[3/2]">
                     {/* De foto is hier decoratief: de naam ernaast zegt al
                         waar de kaart over gaat, dus een alt-tekst zou de
                         linknaam alleen verdubbelen. */}
@@ -233,7 +238,7 @@ export default function ServicesSection({
                       src={service.imageWide}
                       alt=""
                       fill
-                      sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 112px"
+                      sizes="(min-width: 1024px) 360px, 50vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     {/* Pictogram op de foto, alleen waar de foto breed genoeg
@@ -242,20 +247,20 @@ export default function ServicesSection({
                       <Icon name={service.icon ?? 'check'} className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
                     </span>
                   </div>
-                  <div className="flex min-w-0 flex-1 items-center gap-3 p-4 sm:flex-col sm:items-stretch sm:p-5">
-                    <div className="min-w-0 flex-1 sm:flex-none">
-                      <h3 className="text-lg sm:text-xl font-bold text-gray-900 group-hover:text-blue-700 transition-colors text-balance">
+                  <div className="flex min-w-0 flex-1 items-start justify-between gap-2 p-3 sm:flex-col sm:items-stretch sm:justify-start sm:p-5">
+                    <div className="min-w-0 flex-1 break-words hyphens-auto sm:flex-none">
+                      <h3 className="text-base leading-snug sm:text-xl font-bold text-gray-900 group-hover:text-blue-700 transition-colors text-balance">
                         {service.title}
                       </h3>
-                      <p className="mt-1.5 body-copy text-gray-600 text-pretty">
+                      <p className="mt-1.5 hidden body-copy text-gray-600 text-pretty sm:block">
                         {service.description}
                       </p>
                     </div>
                     {/* Zichtbare klik-aanwijzing: de hele kaart is een link,
                         maar onze doelgroep ontdekt dat niet via hover. Op
-                        mobiel een pijl naast de tekst, daarboven een regel
+                        mobiel een pijl naast de naam, daarboven een regel
                         onderaan de kaart. */}
-                    <Icon name="arrow-right-short" className="w-6 h-6 shrink-0 text-blue-700 sm:hidden" strokeWidth={2} aria-hidden="true" />
+                    <Icon name="arrow-right-short" className="mt-0.5 w-5 h-5 shrink-0 text-blue-700 sm:hidden" strokeWidth={2} aria-hidden="true" />
                     <span className="mt-auto hidden items-center gap-1.5 pt-4 font-semibold text-blue-700 group-hover:text-blue-800 sm:inline-flex">
                       Meer informatie
                       <Icon name="arrow-right-short" className="w-4 h-4 transition-transform group-hover:translate-x-0.5" strokeWidth={2} aria-hidden="true" />

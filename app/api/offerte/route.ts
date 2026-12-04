@@ -48,7 +48,9 @@ export async function POST(request: NextRequest) {
         !validateLength(type_website, 50) ||
         (budget && !validateLength(budget, 50)) ||
         (deadline && !validateLength(deadline, 50)) ||
-        (beschrijving && !validateLength(beschrijving, 2000))) {
+        /* 4000: het formulier voegt bedrijf, technologie, functionaliteiten
+           (max 1500) en opmerkingen (max 1500) samen tot deze ene tekst. */
+        (beschrijving && !validateLength(beschrijving, 4000))) {
       return NextResponse.json(
         { error: 'Een of meerdere velden zijn te lang' },
         { status: 400 }
@@ -101,13 +103,16 @@ export async function POST(request: NextRequest) {
     })
 
     // Type website labels (sanitized values only for display)
+    // Dezelfde waarden als de keuzelijst op /offerte-aanvragen. Hier stonden
+    // ecommerce/webapplicatie/anders, waardoor de mail "webshop" of
+    // "maatwerk" als kale code liet zien.
     const typeLabels: Record<string, string> = {
-      'ecommerce': '🛒 Webshop / E-commerce',
-      'bedrijfswebsite': '🏢 Bedrijfswebsite',
-      'portfolio': '🎨 Portfolio / Creatief',
-      'blog': '📝 Blog / Nieuwssite',
-      'webapplicatie': '⚙️ Webapplicatie',
-      'anders': '📦 Anders'
+      'visitekaartje': 'Visitekaartje-website (1-5 pagina\'s)',
+      'bedrijfswebsite': 'Bedrijfswebsite (6-15 pagina\'s)',
+      'webshop': 'Webshop',
+      'portfolio': 'Portfolio',
+      'blog': 'Blog / nieuwssite',
+      'maatwerk': 'Maatwerk / anders',
     }
 
     const typeLabel = typeLabels[textTypeWebsite] || textTypeWebsite
@@ -231,7 +236,9 @@ Neem zo snel mogelijk contact op met de klant!
     const customerMailOptions = {
       from: process.env.SMTP_FROM,
       to: safeEmail,
-      subject: 'Aanvraag bevestiging - ${BUSINESS.NAME}',
+      // Backticks, geen enkele aanhalingstekens: anders kreeg de klant letterlijk
+      // "${BUSINESS.NAME}" in de onderwerpregel (audit J-02).
+      subject: `Uw aanvraag is ontvangen - ${BUSINESS.NAME}`,
       html: `
         <!DOCTYPE html>
         <html>

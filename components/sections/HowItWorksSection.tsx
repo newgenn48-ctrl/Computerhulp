@@ -1,3 +1,7 @@
+import Link from 'next/link'
+import { Icon } from '@/components/icons'
+import { BUSINESS } from '@/lib/constants'
+
 interface HowItWorksSectionProps {
   title?: string
   background?: 'white' | 'gray'
@@ -27,8 +31,11 @@ const steps = [
 ]
 
 /**
- * Vier stappen als kaarten. De vierde stap, samen controleren, is wat de
- * doelgroep het meest geruststelt: er wordt niet weggelopen zodra het werkt.
+ * Vier stappen als tijdlijn (3 dec 2026). Het waren vier losse kaartjes met
+ * veel lege ruimte eronder; een lijn door de nummers laat zien dat het één
+ * route is, en de route eindigt nu op de knoppen om hem te beginnen.
+ * De vierde stap, samen controleren, is wat de doelgroep het meest
+ * geruststelt: er wordt niet weggelopen zodra het werkt.
  */
 export default function HowItWorksSection({
   title = 'In vier eenvoudige stappen',
@@ -37,23 +44,39 @@ export default function HowItWorksSection({
     <section className="panel-section" aria-labelledby="how-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="panel panel-pad">
-          <header className="mb-8">
+          <header className="mb-10 text-center">
             <p className="section-eyebrow">Zo werkt het</p>
             <h2 id="how-heading" className="section-title">{title}</h2>
-            <p className="section-subtitle">Geen ingewikkeld proces. We nemen rustig met u door wat er gebeurt.</p>
+            <p className="section-subtitle max-w-2xl mx-auto">Geen ingewikkeld proces. We nemen rustig met u door wat er gebeurt.</p>
           </header>
 
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+          <ol className="timeline">
             {steps.map((item) => (
-              <li key={item.step} className="step-card">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 text-white text-lg font-bold flex items-center justify-center shadow-md shadow-blue-700/20 mb-4" aria-hidden="true">
-                  {item.step}
+              <li key={item.step} className="timeline-step">
+                <span className="timeline-dot" aria-hidden="true">{item.step}</span>
+                <div className="min-w-0 pt-2 lg:pt-0 lg:pr-4">
+                  <h3 className="font-bold text-gray-900 text-xl leading-snug mb-1.5">
+                    <span className="sr-only">Stap {item.step}: </span>
+                    {item.title}
+                  </h3>
+                  <p className="body-copy text-gray-600">{item.desc}</p>
                 </div>
-                <h3 className="font-bold text-gray-900 text-xl leading-snug mb-1.5">{item.title}</h3>
-                <p className="body-copy text-gray-600">{item.desc}</p>
               </li>
             ))}
           </ol>
+
+          {/* Stap 1 is "bel of plan online": de knoppen staan dus direct onder
+              de route. Bellen voorop, zoals overal op de site. */}
+          <div className="mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+            <a href={BUSINESS.PHONE_HREF} className="btn-primary" aria-label={`Bel ${BUSINESS.PHONE}`}>
+              <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
+            </a>
+            <Link href="/afspraak-maken" className="btn-secondary">
+              Afspraak maken
+              <Icon name="arrow-right-short" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

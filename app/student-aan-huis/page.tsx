@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Icon } from '@/components/icons'
-import Hero from '@/components/sections/Hero'
+import Hero, { HeroTrustLinks } from '@/components/sections/Hero'
 import LocalCitiesSection from '@/components/sections/LocalCitiesSection'
 import ServicesSection from '@/components/ServicesSection'
 import PricingSection from '@/components/sections/PricingSection'
@@ -127,7 +127,7 @@ const faqItems = [
   },
   {
     q: 'Wat kost een student aan huis?',
-    a: `${PRICING.PER_QUARTER} per kwartier, minimaal drie kwartier (${PRICING.MINIMUM_TOTAL}). Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. Geen abonnement en geen jaarbijdrage; u betaalt na afloop via pin, contant of Tikkie.`,
+    a: `U betaalt ${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier. Daar komt eenmalig ${PRICING.TRAVEL} voorrijkosten bij. Verder niets: geen abonnement en geen toeslag voor avond of weekend. U betaalt na afloop via pin, contant of Tikkie.`,
   },
   {
     q: 'Kan ik dezelfde student terugvragen?',
@@ -163,7 +163,7 @@ export default function StudentAanHuisPage() {
       <Hero
         pills={[
           { icon: 'academic-cap', label: 'Betrouwbare HBO-studenten' },
-          { icon: 'money', label: 'Betaalbare tarieven' },
+          { icon: 'money', label: 'Geen abonnement' },
           { icon: 'check', label: 'Betalen pas achteraf' },
           { icon: 'calendar', label: '7 dagen per week' },
         ]}
@@ -175,6 +175,7 @@ export default function StudentAanHuisPage() {
         descriptions={[
           <>Heeft u hulp nodig bij uw computer, printer, internet, e-mail, tablet of telefoon? Dan komt er een geduldige computerstudent aan huis: een HBO IT-student die het oplost en rustig uitlegt.</>,
         ]}
+        trustLine={<HeroTrustLinks />}
       />
 
       <ServicesSection
@@ -188,6 +189,7 @@ export default function StudentAanHuisPage() {
       <ComfortSection
         variant="student"
         imageSrc="/comfort-tafel.webp"
+        imagePosition="90% center"
         imageAlt="HBO-student legt aan de keukentafel iets uit op de laptop aan een oudere vrouw"
       />
 
@@ -252,7 +254,6 @@ export default function StudentAanHuisPage() {
       <section className="panel-section" aria-labelledby="faq-heading">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 panel panel-pad">
           <header className="text-center mb-10">
-            <p className="section-eyebrow">FAQ</p>
             <h2 id="faq-heading" className="section-title">Veelgestelde vragen over student aan huis</h2>
           </header>
           <div className="space-y-4">
@@ -273,20 +274,20 @@ export default function StudentAanHuisPage() {
       <section className="cta-section-blue" aria-label="Contact opnemen">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="cta-title mb-6">Kunnen wij u helpen?</h2>
-          <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
-            Bel ons gerust of stuur een berichtje. We komen graag bij u langs.
+          <p className="text-xl text-blue-50 mb-10 max-w-2xl mx-auto">
+            Bel ons gerust, of vraag online een afspraak aan. We komen graag bij u langs.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <a href={BUSINESS.PHONE_HREF} className="btn-cta-white" aria-label={`Bel ${BUSINESS.PHONE}`}>
               <Icon name="phone" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-              {BUSINESS.PHONE}
+              <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
             </a>
             <Link href="/afspraak-maken" className="btn-cta-dark">
               Afspraak maken
               <Icon name="arrow-right-short" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
-          <div className="flex flex-wrap justify-center gap-6 text-sm text-blue-100">
+          <div className="flex flex-wrap justify-center gap-6 text-sm text-blue-50">
             <span className="flex items-center gap-2">
               <Icon name="check-circle" className="w-4 h-4 text-blue-200" aria-hidden="true" />{HOURS.DAYS}
             </span>
