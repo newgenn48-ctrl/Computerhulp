@@ -102,7 +102,10 @@ export default function ContactPage() {
                     </div>
                     <div className="min-w-0">
                       <div className="font-bold text-gray-900">E-mail</div>
-                      <div className="text-sm text-gray-600 break-all">{BUSINESS.EMAIL}</div>
+                      {/* Afbreken mag alleen na de @, niet midden in de domeinnaam. */}
+                      <div className="text-sm text-gray-600 break-words">
+                        {BUSINESS.EMAIL.split('@')[0]}@<wbr />{BUSINESS.EMAIL.split('@')[1]}
+                      </div>
                     </div>
                   </div>
                 </a>

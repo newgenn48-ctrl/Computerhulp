@@ -248,9 +248,15 @@ export default function ServicesSection({
                     </span>
                   </div>
                   <div className="flex min-w-0 flex-1 items-start justify-between gap-2 p-3 sm:flex-col sm:items-stretch sm:justify-start sm:p-5">
-                    <div className="min-w-0 flex-1 break-words hyphens-auto sm:flex-none">
+                    {/* Op de telefoon staat de pijl ín de kopregel, niet in een
+                        eigen kolom ernaast: die kolom nam 28px van de 126px
+                        die er per kaart is, en dan brak "Computerhulp" midden
+                        in het woord af (5 dec 2026). Geen hyphens-auto: dat
+                        zette woorden met een streepje over twee regels. */}
+                    <div className="min-w-0 flex-1 break-words sm:flex-none">
                       <h3 className="text-base leading-snug sm:text-xl font-bold text-gray-900 group-hover:text-blue-700 transition-colors text-balance">
                         {service.title}
+                        <Icon name="arrow-right-short" className="ml-0.5 inline-block h-5 w-5 align-[-0.3em] text-blue-700 sm:hidden" strokeWidth={2} aria-hidden="true" />
                       </h3>
                       <p className="mt-1.5 hidden body-copy text-gray-600 text-pretty sm:block">
                         {service.description}
@@ -260,7 +266,6 @@ export default function ServicesSection({
                         maar onze doelgroep ontdekt dat niet via hover. Op
                         mobiel een pijl naast de naam, daarboven een regel
                         onderaan de kaart. */}
-                    <Icon name="arrow-right-short" className="mt-0.5 w-5 h-5 shrink-0 text-blue-700 sm:hidden" strokeWidth={2} aria-hidden="true" />
                     <span className="mt-auto hidden items-center gap-1.5 pt-4 font-semibold text-blue-700 group-hover:text-blue-800 sm:inline-flex">
                       Meer informatie
                       <Icon name="arrow-right-short" className="w-4 h-4 transition-transform group-hover:translate-x-0.5" strokeWidth={2} aria-hidden="true" />

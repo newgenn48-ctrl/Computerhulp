@@ -86,7 +86,7 @@ export default function TrustpilotWidget({
           href={TRUSTPILOT.PROFILE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold underline underline-offset-4 transition-colors ${
+          className={`inline-flex flex-wrap items-center gap-x-1.5 min-h-[44px] text-sm font-semibold underline underline-offset-4 transition-colors ${
             dark
               ? 'text-white decoration-blue-300 hover:decoration-white'
               : 'text-blue-700 hover:text-blue-800 decoration-blue-300 hover:decoration-blue-600'

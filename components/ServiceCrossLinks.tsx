@@ -63,7 +63,7 @@ export default function ServiceCrossLinks({ currentService, serviceName }: Servi
               >
                 {/* min-w-0 + afbreken: "Computercursus" paste bij tekst op
                     200% niet naast de pijl en maakte de pagina 23px te breed. */}
-                <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere] font-medium text-gray-900 group-hover:text-blue-700 transition-colors">{service.name}</span>
+                <span className="min-w-0 break-words font-medium text-gray-900 group-hover:text-blue-700 transition-colors">{service.name}</span>
                 <span
                   className="w-7 h-7 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:translate-x-1"
                   aria-hidden="true"

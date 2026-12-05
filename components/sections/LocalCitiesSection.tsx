@@ -54,14 +54,14 @@ export default function LocalCitiesSection({
               "Computerhulp aan huis Den Haag": beide regels staan in de link.
               De zin per stad blijft voor wie hem leest en voor Google, maar
               valt op de telefoon weg zodat er twee tegels naast elkaar passen. */}
-          <div className="grid grid-schaal sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
+          <div className="grid grid-tegels sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
             {CITY_CARDS.map((c) => (
               <Link key={c.slug} href={`/${pagePrefix}-${c.slug}`} className="group place-tile">
                 {/* Op de telefoon staat de plaatsnaam boven: daar loopt het
                     label over twee regels en drukte het de naam weg. In de
                     broncode blijft het label eerst, dus de linktekst blijft
                     "Computerhulp aan huis Den Haag". */}
-                <span className="block order-2 sm:order-none text-sm font-semibold text-blue-700 mt-1 sm:mt-0 leading-snug">{label}</span>
+                <span className="block order-2 sm:order-none text-[13px] sm:text-sm font-semibold text-blue-700 mt-1 sm:mt-0 leading-snug">{label}</span>
                 <span className="block order-1 sm:order-none font-bold text-gray-900 text-lg sm:text-2xl leading-tight sm:mt-0.5 break-words group-hover:text-blue-700 transition-colors">
                   {c.name}
                 </span>

@@ -19,8 +19,25 @@
      Bewust NIET op body: dan breken ook tabelkoppen, prijzen als "€14,50" en
      plaatsnamen bij gewone tekst (gemeten). Met alleen deze elementen
      verandert er bij normale tekst op 320 en 360px niets. */
+  /* 5 dec 2026: "anywhere" werd "break-word". Met anywhere mocht elke kolom,
+     knop of kaart smaller worden dan zijn langste woord, en dan brak dat
+     woord midden af ("Computerhul|p", "Trustpilo|t") op gewone telefoons
+     (eigenaar: "een woord komt op twee regels"). break-word breekt alleen
+     een woord dat op geen enkele regel past. De kaarten die bij 200% te breed
+     werden, lossen dat nu zelf op met .grid-schaal, .icoon-rij en de
+     flex-wrap in .benefit-card. */
   @media (max-width: 639px) {
     h1, h2, h3, h4, h5, h6, p, li, dd, dt, blockquote, figcaption {
+      overflow-wrap: break-word;
+    }
+  }
+  /* Alleen bij vergrote tekst of ingezoomd scherm: dan mag een woord overal
+     breken, anders loopt de pagina tot 65px buiten beeld (gemeten bij 200%).
+     em in een media-query rekent met de lettergrootte van de browser, dus
+     dit is waar bij minder dan 18 letterbreedtes schermbreedte. Een gewone
+     telefoon van 320px is 20em en valt er buiten. */
+  @media (max-width: 18em) {
+    h1, h2, h3, h4, h5, h6, p, li, dd, dt, blockquote, figcaption, span, a, label {
       overflow-wrap: anywhere;
     }
   }
@@ -212,7 +229,9 @@
      korte gekleurde streep eronder (in onze eigen blauwtinten). */
   .section-title {
     @apply font-bold text-gray-900 mb-4;
-    font-size: 2rem;
+    /* 2rem vanaf ~640px; op 320px 25,6px, anders past "beschikbaarheid"
+       niet op één regel en breekt het af (5 dec 2026). */
+    font-size: clamp(1.6rem, 1.2rem + 2vw, 2rem);
     line-height: 1.2;
     letter-spacing: -0.02em;
     text-wrap: balance;
@@ -449,9 +468,17 @@
   .place-tile {
     @apply relative flex min-h-[88px] flex-col justify-center rounded-2xl border border-gray-100 bg-white py-4 px-3 sm:pl-5 sm:pr-14 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-soft-lg;
   }
+  /* Geen hyphens:auto meer: op een telefoon (lang="nl") zette dat
+     "Computer-hulp" over twee regels terwijl er genoeg ruimte was. */
   .place-tile span {
-    hyphens: auto;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+  }
+  /* Raster voor plaatstegels: twee naast elkaar vanaf 140px per tegel
+     (telefoons van 390px en breder), daaronder één. Smaller brak met een
+     breder lettertype "Zoetermee|r" en "Rotterda|m" af (gemeten met
+     Verdana als zwaarste geval, 5 dec 2026). */
+  .grid-tegels {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8.75rem, calc(50% - 1rem))), 1fr));
   }
 
   /* Twee kolommen op de telefoon die meeschalen met de letters. Minimaal
@@ -459,9 +486,13 @@
      (plaatstegels in een paneel, 238px) heeft 113px per kolom, dus twee naast
      elkaar. Bij tekst op 200% is het minimum 208px en wordt het vanzelf één
      kolom; met vaste grid-cols-2 brak "Computer & Laptop" daar letter voor
-     letter af. sm:/md:/lg:grid-cols-* nemen het over. */
+     letter af. sm:/md:/lg:grid-cols-* nemen het over.
+     Nooit meer dan twee: elke kolom is minstens de helft min 1rem (ruim voor
+     gaps tot 2rem). Zonder dat maximum werden het op 390-414px drie kolommen
+     van 110px en brak "Computer" en "Betrouwbare" midden in het woord af
+     (eigenaar 5 dec 2026: "een woord komt op twee regels"). */
   .grid-schaal {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(6.5rem, calc(50% - 1rem))), 1fr));
   }
 
   .card-bezel {
@@ -646,7 +677,7 @@
     @apply grid max-w-2xl gap-x-5 gap-y-2.5;
     /* Zelfde gedrag als .grid-schaal: twee kolommen bij normale tekst, één
        bij tekst op 200%, in plaats van woorden die letter voor letter breken. */
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(6.5rem, calc(50% - 1rem))), 1fr));
   }
   @media (min-width: 768px) {
     .hero-pills {
@@ -663,7 +694,7 @@
     /* Bij sterk vergrote tekst mag een lang woord afbreken in plaats van
        de pagina breder te maken dan het scherm. */
     min-width: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   /* Vertrouwensregel en vinkjes staan in een eigen klasse en niet als
