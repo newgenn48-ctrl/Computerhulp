@@ -59,11 +59,15 @@ export default function StickyMobileBar() {
       aria-hidden={!show}
       inert={!show}
     >
-      <div className="bg-white border-t border-gray-200 shadow-lg px-3 py-3 flex gap-2" style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}>
+      {/* flex-wrap met een basis in rem: bij normale tekst past alles op één
+          rij (11rem = 176px), bij tekst op 200% is de basis groter dan het
+          scherm en krijgt de belknop een eigen rij, met afspraak en WhatsApp
+          eronder. Zonder dit stak de balk tot 550px uit op een scherm van 360px. */}
+      <div className="bg-white border-t border-gray-200 shadow-lg px-3 py-3 flex flex-wrap gap-2" style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}>
         <a
           href={BUSINESS.PHONE_HREF}
           translate="no"
-          className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white rounded-xl py-3 font-semibold text-base shadow-depth whitespace-nowrap"
+          className="flex-[10_1_11rem] min-w-0 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white rounded-xl py-3 font-semibold text-base shadow-depth whitespace-nowrap"
           aria-label={`Bel ${BUSINESS.PHONE}`}
         >
           <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
@@ -71,7 +75,7 @@ export default function StickyMobileBar() {
         </a>
         <Link
           href="/afspraak-maken"
-          className="inline-flex items-center justify-center gap-1.5 bg-white border-2 border-gray-200 text-gray-900 rounded-xl px-3.5 font-medium text-sm whitespace-nowrap"
+          className="flex-[1_0_auto] inline-flex items-center justify-center gap-1.5 bg-white border-2 border-gray-200 text-gray-900 rounded-xl px-3.5 min-h-[48px] font-medium text-sm whitespace-nowrap"
           aria-label="Online afspraak maken"
         >
           <Icon name="calendar" className="w-5 h-5 text-blue-600" strokeWidth={2} aria-hidden="true" />

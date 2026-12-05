@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Icon } from '@/components/icons'
-import Hero, { HeroTrustLinks } from '@/components/sections/Hero'
+import Hero from '@/components/sections/Hero'
 import LocalCitiesSection from '@/components/sections/LocalCitiesSection'
 import ServicesSection from '@/components/ServicesSection'
 import PricingSection from '@/components/sections/PricingSection'
@@ -163,7 +163,6 @@ export default function StudentAanHuisPage() {
       <Hero
         pills={[
           { icon: 'academic-cap', label: 'Betrouwbare HBO-studenten' },
-          { icon: 'money', label: 'Geen abonnement' },
           { icon: 'check', label: 'Betalen pas achteraf' },
           { icon: 'calendar', label: '7 dagen per week' },
         ]}
@@ -175,7 +174,7 @@ export default function StudentAanHuisPage() {
         descriptions={[
           <>Heeft u hulp nodig bij uw computer, printer, internet, e-mail, tablet of telefoon? Dan komt er een geduldige computerstudent aan huis: een HBO IT-student die het oplost en rustig uitlegt.</>,
         ]}
-        trustLine={<HeroTrustLinks />}
+        trustLine=""
       />
 
       <ServicesSection

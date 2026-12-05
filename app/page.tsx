@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Icon } from '@/components/icons'
-import Hero, { HeroTrustLinks } from '@/components/sections/Hero'
+import Hero from '@/components/sections/Hero'
 import ServicesSection from '@/components/ServicesSection'
 import ComfortSection from '@/components/sections/ComfortSection'
 import LocalCitiesSection from '@/components/sections/LocalCitiesSection'
@@ -197,7 +197,6 @@ export default function HomePage() {
       <Hero
         pills={[
           { icon: 'academic-cap', label: 'Betrouwbare HBO-studenten' },
-          { icon: 'money', label: 'Geen abonnement' },
           { icon: 'check', label: 'Betalen pas achteraf' },
           { icon: 'calendar', label: '7 dagen per week' },
         ]}
@@ -212,7 +211,7 @@ export default function HomePage() {
           // al in het eerste voordeel onder de knoppen.
           <>Computer, printer, wifi of telefoon? Een geduldige IT-student komt bij u thuis, lost het op en legt het rustig uit. <strong>Meestal binnen 24 uur.</strong></>,
         ]}
-        trustLine={<HeroTrustLinks />}
+        trustLine=""
       />
 
       {/* Diensten als fotokaarten: het apparaat op de foto vertelt meteen

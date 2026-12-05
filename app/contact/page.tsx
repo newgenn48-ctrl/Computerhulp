@@ -51,18 +51,22 @@ export default function ContactPage() {
                 aria-label={`Bel ${BUSINESS.PHONE}`}
               >
                 <div className="flex items-center gap-4 sm:gap-5 justify-between">
-                  <div className="flex items-center gap-4 sm:gap-5 min-w-0">
+                  {/* flex-wrap: bij tekst op 200% komt het icoon boven het
+                      nummer in plaats van de kaart 26px breder te maken. */}
+                  <div className="flex flex-wrap items-center gap-4 sm:gap-5 min-w-0">
                     <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
                       <Icon name="phone" className="w-6 h-6 sm:w-7 sm:h-7 text-white" strokeWidth={2} aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
                       <p className="text-white text-sm mb-0.5">De snelste manier</p>
-                      <div translate="no" className="text-2xl sm:text-3xl font-bold whitespace-nowrap tabular-nums tracking-tight">
+                      {/* nowrap pas vanaf sm: bij tekst op 200% op een telefoon
+                          mag het nummer na het streepje afbreken in plaats van
+                          de pagina breder te maken dan het scherm. */}
+                      <div translate="no" className="text-2xl sm:text-3xl font-bold sm:whitespace-nowrap tabular-nums tracking-tight">
                         {BUSINESS.PHONE}
                       </div>
                       <p className="text-white text-sm mt-0.5">
-                        <span className="whitespace-nowrap">{HOURS.DAYS}</span>{' '}
-                        <span className="whitespace-nowrap">· {HOURS.OPEN}–{HOURS.CLOSE}</span>
+                        {HOURS.DAYS} · {HOURS.OPEN}–{HOURS.CLOSE}
                       </p>
                     </div>
                   </div>
@@ -78,7 +82,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="group card-bezel"
                 >
-                  <div className="card-bezel-inner flex items-center gap-4 p-5 h-full">
+                  <div className="card-bezel-inner icoon-rij flex items-center gap-4 p-5 h-full">
                     <div className="w-11 h-11 bg-[#25D366] rounded-xl flex items-center justify-center text-white flex-shrink-0">
                       <Icon name="whatsapp" className="w-6 h-6" aria-hidden="true" />
                     </div>
@@ -92,7 +96,7 @@ export default function ContactPage() {
                 </a>
 
                 <a href={BUSINESS.EMAIL_HREF} className="group card-bezel">
-                  <div className="card-bezel-inner flex items-center gap-4 p-5 h-full">
+                  <div className="card-bezel-inner icoon-rij flex items-center gap-4 p-5 h-full">
                     <div className="w-11 h-11 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl flex items-center justify-center text-white flex-shrink-0">
                       <Icon name="email" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
                     </div>
@@ -122,6 +126,15 @@ export default function ContactPage() {
                     Bekijk alle {cityCount} locaties
                     <Icon name="arrow-right-short" className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                   </Link>
+                  <a
+                    href={BUSINESS.GBP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 min-h-[44px] text-blue-700 hover:text-blue-800 font-semibold text-sm"
+                  >
+                    <Icon name="location-pin" className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                    Bekijk ons op Google
+                  </a>
                 </div>
               </div>
             </div>

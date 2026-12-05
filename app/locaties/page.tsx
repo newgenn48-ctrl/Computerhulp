@@ -166,7 +166,10 @@ export default function LocatiesPage() {
       {/* Stats */}
       <section className="py-10 border-b border-white/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          {/* Kolombreedte in rem: bij normale tekst twee naast elkaar, bij
+              tekst op 200% één kolom. Met vaste twee kolommen liep "€12,50"
+              op een telefoon 100px buiten het scherm. */}
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(8rem,1fr))] md:grid-cols-4 gap-x-4 gap-y-8 sm:gap-8 text-center">
             <div>
               <div className="text-4xl font-bold text-blue-600 mb-2">{cities.length}</div>
               <div className="text-gray-600">Gemeenten</div>

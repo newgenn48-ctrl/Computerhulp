@@ -74,9 +74,13 @@ function TestimonialsCarouselInner({ testimonials }: TestimonialsCarouselProps) 
     if (scrollRef.current) {
       const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current
       setCanScrollLeft(scrollLeft > 0)
-      setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10)
+      const atEnd = scrollLeft >= scrollWidth - clientWidth - 10
+      setCanScrollRight(!atEnd)
       const card = scrollRef.current.querySelector('[role="listitem"]') as HTMLElement | null
-      if (card) setActiveIdx(Math.round(scrollLeft / (card.offsetWidth + 24)))
+      // Aan het eind staat de laatste kaart in beeld, ook als de schuifbak
+      // daar niet een hele kaartbreedte meer kan opschuiven ("8 van 8").
+      if (atEnd) setActiveIdx(testimonials.length - 1)
+      else if (card) setActiveIdx(Math.round(scrollLeft / (card.offsetWidth + 24)))
     }
   }
 
@@ -182,26 +186,53 @@ function TestimonialsCarouselInner({ testimonials }: TestimonialsCarouselProps) 
        </div>
       </div>
 
-      {/* Stipjes, mobiel. Het waren decoratieve divjes die uitzagen als
-          paginering maar niets deden; nu springen ze naar de review. De knop
-          is 44px hoog zodat hij te raken is, de stip zelf blijft klein. */}
-      <div className="flex justify-center gap-1 mt-4 lg:hidden">
-        {testimonials.map((_, idx) => (
-          <button
-            key={idx}
-            type="button"
-            onClick={() => scrollToIndex(idx)}
-            className="inline-flex items-center justify-center h-11 w-6"
-            aria-label={`Naar review ${idx + 1} van ${testimonials.length}`}
-            aria-current={idx === activeIdx ? 'true' : undefined}
-          >
-            <span
-              className={`h-2 rounded-full transition-colors duration-200 ${
-                idx === activeIdx ? 'w-5 bg-blue-600' : 'w-2 bg-gray-400'
-              }`}
-            />
-          </button>
-        ))}
+      {/* Bediening op telefoon en tablet. Alleen vegen was niet genoeg: niet
+          iedereen weet dat een rij kaarten opzij schuift, en de stipjes waren
+          24px brede doelen. Nu twee pijlknoppen van 44px met de stand
+          ertussen; de stipjes blijven vanaf 640px, waar er ruimte voor is. */}
+      <div className="flex items-center justify-center gap-3 mt-4 lg:hidden">
+        <button
+          type="button"
+          onClick={() => scroll('left')}
+          disabled={!canScrollLeft}
+          className="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-800 shadow-soft disabled:opacity-40"
+          aria-label="Vorige review"
+        >
+          <Icon name="chevron-left" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
+        </button>
+
+        <span className="sm:hidden text-center font-semibold tabular-nums whitespace-nowrap">
+          {Math.min(activeIdx + 1, testimonials.length)} van {testimonials.length}
+        </span>
+
+        <div className="hidden sm:flex gap-1">
+          {testimonials.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => scrollToIndex(idx)}
+              className="inline-flex items-center justify-center h-11 w-6"
+              aria-label={`Naar review ${idx + 1} van ${testimonials.length}`}
+              aria-current={idx === activeIdx ? 'true' : undefined}
+            >
+              <span
+                className={`h-2 rounded-full transition-colors duration-200 ${
+                  idx === activeIdx ? 'w-5 bg-blue-600' : 'w-2 bg-gray-400'
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => scroll('right')}
+          disabled={!canScrollRight}
+          className="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-800 shadow-soft disabled:opacity-40"
+          aria-label="Volgende review"
+        >
+          <Icon name="chevron-right" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
+        </button>
       </div>
     </div>
   )

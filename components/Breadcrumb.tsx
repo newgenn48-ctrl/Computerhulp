@@ -12,16 +12,18 @@ interface BreadcrumbItem {
 export default function Breadcrumb() {
   const pathname = usePathname()
 
-  // Niet op de homepage en niet op de pure conversiepagina's
-  const hiddenPaths = ['/', '/afspraak-maken', '/offerte-aanvragen', '/afspraak-bevestiging', '/offerte-bevestiging']
+  /* Alleen op de tekstpagina's hieronder, een lijst van wat WEL mag in plaats
+     van wat niet mag. Niet op de homepage en de conversiepagina's, en niet op
+     pagina's met een fotohero: daar stond de breadcrumb onzichtbaar achter de
+     vaste header en kostte hij 47px boven de vouw. Die pagina's leveren hun
+     spoor zelf in de JSON-LD.
 
-  /* En niet op pagina's die met een fotohero beginnen. Daar stond de
-     breadcrumb onzichtbaar achter de vaste header en kostte hij 47px boven
-     de vouw, precies de ruimte die de belknop nodig heeft. Die pagina's
-     leveren hun breadcrumb-spoor zelf in de JSON-LD, dus Google ziet het
-     nog steeds, en de bezoeker heeft er een H1 die de plaats al noemt. */
-  const heroPrefixes = ['/computerhulp-aan-huis', '/student-aan-huis', '/regio/', '/diensten', '/over-ons', '/locaties']
-  if (hiddenPaths.includes(pathname) || heroPrefixes.some(prefix => pathname.startsWith(prefix))) {
+     Een lijst met uitzonderingen ging mis op de 404: de server rendert die
+     onder "/_not-found" en toonde "_not found", de browser kreeg de echte URL
+     en toonde iets anders. Dat gaf een hydratiefout (React #418). Met deze
+     lijst krijgt een onbekende URL op beide plekken geen breadcrumb. */
+  const toegestaan = ['/contact', '/faq', '/privacy', '/tarieven', '/voorwaarden', '/waarom-ons', '/website-laten-maken', '/kennisbank']
+  if (!toegestaan.some(pad => pathname === pad || pathname.startsWith(`${pad}/`))) {
     return null
   }
 

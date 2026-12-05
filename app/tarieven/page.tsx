@@ -71,7 +71,9 @@ export default function TarievenPage() {
             <div className="card-bezel-inner">
             <div className="bg-gradient-to-r from-blue-600 to-indigo-700 px-8 py-8 text-white text-center">
               <div className="text-sm font-semibold uppercase tracking-[0.1em] mb-2 text-blue-50">Ons tarief</div>
-              <div className="text-6xl font-extrabold tracking-display-tight tabular-nums mb-1">{PRICING.PER_QUARTER}</div>
+              {/* text-5xl op de telefoon: met 6xl was "€14,50" op 320px 251px
+                  breed in een vak van 210px en stak het in de binnenrand. */}
+              <div className="text-5xl sm:text-6xl font-extrabold tracking-display-tight tabular-nums mb-1">{PRICING.PER_QUARTER}</div>
               <div className="text-xl text-blue-50">per kwartier</div>
               <div className="text-sm text-blue-50 mt-1">{PRICING.VAT_NOTE}</div>
             </div>

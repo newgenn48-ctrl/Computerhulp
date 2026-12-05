@@ -54,7 +54,7 @@ export default function LocalCitiesSection({
               "Computerhulp aan huis Den Haag": beide regels staan in de link.
               De zin per stad blijft voor wie hem leest en voor Google, maar
               valt op de telefoon weg zodat er twee tegels naast elkaar passen. */}
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
+          <div className="grid grid-schaal sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
             {CITY_CARDS.map((c) => (
               <Link key={c.slug} href={`/${pagePrefix}-${c.slug}`} className="group place-tile">
                 {/* Op de telefoon staat de plaatsnaam boven: daar loopt het

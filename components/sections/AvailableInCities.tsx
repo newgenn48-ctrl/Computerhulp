@@ -28,7 +28,7 @@ export default function AvailableInCities({
           </p>
         </header>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+        <div className="grid grid-schaal sm:grid-cols-3 lg:grid-cols-4 gap-3">
           {TOP_CITIES.map((city) => (
             <Link
               key={city.slug}

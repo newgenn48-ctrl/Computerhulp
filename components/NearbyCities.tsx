@@ -39,7 +39,7 @@ export default function NearbyCities({ currentCity, cityName, pageType }: Nearby
         <h2 className="section-title mb-6">
           {titleText}
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mb-6">
+        <div className="grid grid-schaal sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mb-6">
           {nearbyCities.map(city => (
             <Link
               key={city.slug}

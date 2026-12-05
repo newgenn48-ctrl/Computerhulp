@@ -7,7 +7,7 @@ import ServiceCrossLinks from '@/components/ServiceCrossLinks'
 import PricingSection from '@/components/sections/PricingSection'
 import Hero from '@/components/sections/Hero'
 import HowItWorksSection from '@/components/sections/HowItWorksSection'
-import { BUSINESS, PRICING, HOURS } from '@/lib/constants'
+import { BUSINESS, PRICING, HOURS, OG_IMAGE } from '@/lib/constants'
 import AvailableInCities from '@/components/sections/AvailableInCities'
 import { cityCount, TOP_CITIES } from '@/lib/cities'
 import TestimonialsSection from '@/components/sections/TestimonialsSection'
@@ -23,13 +23,7 @@ export const metadata: Metadata = {
     url: 'https://computerhulpzh.nl/diensten/computerhulp-senioren',
     siteName: 'Computerhulp Zuid-Holland',
     locale: 'nl_NL',
-    images: [
-      {
-        url: 'https://computerhulpzh.nl/logo.png',
-        width: 1200,
-        height: 630,
-        alt: 'Computerhulp Zuid-Holland - computerhulp aan huis'},
-    ]},
+    images: OG_IMAGE},
   alternates: {
     canonical: 'https://computerhulpzh.nl/diensten/computerhulp-senioren'},
   robots: {

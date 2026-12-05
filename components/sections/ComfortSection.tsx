@@ -38,7 +38,10 @@ interface ComfortSectionProps {
  */
 export default function ComfortSection({
   cityName,
-  title = 'We leggen het uit alsof we naast u zitten.',
+  // 5 dec 2026: was "We leggen het uit alsof we naast u zitten." De
+  // eigenaar wilde die zin anders. De kop is nu de belofte uit de oude
+  // ondertitel; daar blijft alleen "geen domme vraag" over.
+  title = 'U bepaalt het tempo, wij nemen de tijd.',
   eyebrow = 'Rustige uitleg aan huis',
   variant = 'computerhulp',
   imageSrc = '/dienst-training.webp',
@@ -118,7 +121,7 @@ export default function ComfortSection({
               <p className="section-eyebrow">{eyebrow}</p>
               <h2 id="comfort-heading" className="section-title">{title}</h2>
               <p className="section-subtitle mb-8">
-                Bij ons bestaat geen domme vraag. U bepaalt het tempo, wij nemen de tijd.
+                Bij ons bestaat geen domme vraag.
               </p>
 
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">

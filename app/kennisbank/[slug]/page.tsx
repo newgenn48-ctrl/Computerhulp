@@ -107,7 +107,9 @@ export default async function KennisbankArtikelPage({ params }: PageProps) {
     articleSection: article.category,
     datePublished: article.datePublished,
     dateModified: article.dateModified,
-    author: { '@type': 'Organization', name: BUSINESS.NAME, url: BUSINESS.URL },
+    // Verwijzing naar dezelfde bedrijfsentiteit als publisher, in plaats van
+    // een losse Organization zonder @id die Google als tweede bedrijf leest.
+    author: { '@id': BUSINESS_ENTITY_ID },
     publisher: {
       '@type': 'LocalBusiness',
       '@id': BUSINESS_ENTITY_ID,

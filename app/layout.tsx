@@ -10,7 +10,7 @@ import { BUSINESS, PRICING, OG_IMAGE } from '@/lib/constants'
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || BUSINESS.URL),
   title: {
-    default: `${BUSINESS.NAME} | IT-Problemen Snel Opgelost`,
+    default: `${BUSINESS.NAME} | Computerhulp aan huis`,
     template: '%s',
   },
   description: `Problemen met computer, laptop, printer, e-mail of wifi? Meestal binnen 24 uur geholpen in heel ${BUSINESS.REGION}. Transparant tarief: ${PRICING.PER_QUARTER} per kwartier. Bel ${BUSINESS.PHONE}.`,

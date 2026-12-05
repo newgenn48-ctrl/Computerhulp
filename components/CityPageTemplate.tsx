@@ -4,7 +4,7 @@ import { Metadata } from 'next'
 import NearbyCities from '@/components/NearbyCities'
 import ServicesSection from '@/components/ServicesSection'
 import PricingSection from '@/components/sections/PricingSection'
-import Hero, { HeroTrustLinks } from '@/components/sections/Hero'
+import Hero from '@/components/sections/Hero'
 import HowItWorksSection from '@/components/sections/HowItWorksSection'
 import ComfortSection from '@/components/sections/ComfortSection'
 import { Icon } from '@/components/icons'
@@ -498,7 +498,7 @@ function ComputerhulpContentSection({ city }: { city: City }) {
               Uw voordelen
             </h3>
             <ul className="space-y-6">
-              <li className="flex items-start gap-4">
+              <li className="icoon-rij flex items-start gap-4">
                 <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
                   <Icon name="check" className="w-5 h-5 text-white" strokeWidth={2} />
                 </div>
@@ -507,7 +507,7 @@ function ComputerhulpContentSection({ city }: { city: City }) {
                   <div className="text-gray-600">U hoeft nergens naartoe, wij komen bij u in {city.name}.</div>
                 </div>
               </li>
-              <li className="flex items-start gap-4">
+              <li className="icoon-rij flex items-start gap-4">
                 <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
                   <Icon name="check" className="w-5 h-5 text-white" strokeWidth={2} />
                 </div>
@@ -516,7 +516,7 @@ function ComputerhulpContentSection({ city }: { city: City }) {
                   <div className="text-gray-600">Meestal is het probleem in één bezoek opgelost.</div>
                 </div>
               </li>
-              <li className="flex items-start gap-4">
+              <li className="icoon-rij flex items-start gap-4">
                 <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
                   <Icon name="check" className="w-5 h-5 text-white" strokeWidth={2} />
                 </div>
@@ -525,7 +525,7 @@ function ComputerhulpContentSection({ city }: { city: City }) {
                   <div className="text-gray-600">We nemen de tijd om alles duidelijk uit te leggen.</div>
                 </div>
               </li>
-              <li className="flex items-start gap-4">
+              <li className="icoon-rij flex items-start gap-4">
                 <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
                   <Icon name="check" className="w-5 h-5 text-white" strokeWidth={2} />
                 </div>
@@ -707,7 +707,6 @@ export default function CityPageTemplate({ city, variant }: CityPageTemplateProp
       <Hero
         pills={[
           { icon: 'academic-cap', label: 'Betrouwbare HBO-studenten' },
-          { icon: 'money', label: 'Geen abonnement' },
           { icon: 'check', label: 'Betalen pas achteraf' },
           { icon: 'calendar', label: '7 dagen per week' },
         ]}
@@ -717,7 +716,7 @@ export default function CityPageTemplate({ city, variant }: CityPageTemplateProp
         eyebrow={`In ${city.name} en omgeving`}
         title={config.heroTitle(city.name)}
         descriptions={[config.heroDescription(city.name)]}
-        trustLine={<HeroTrustLinks />}
+        trustLine=""
       />
 
       {/* Vaste volgorde voor beide varianten: feiten → diensten → reviews

@@ -49,7 +49,7 @@ export const services = [
       'Nieuwe printer aansluiten en instellen',
       'Scanner instellen',
       'Draadloos printen instellen',
-      'Printer doet het niet? Wij fixen het'
+      'Printer die niet meer print'
     ]
   },
   {
@@ -226,7 +226,7 @@ export default function ServicesSection({
              stond er één kaart per regel met een fotostrook van 112x235 px
              waar niemand iets op herkende, en de sectie was 1.743 px hoog.
              De beschrijving komt terug vanaf sm, waar er ruimte voor is. */
-          <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+          <ul className="grid grid-schaal sm:grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 lg:gap-6">
             {displayServices.map((service) => (
               <li key={service.slug}>
                 <Link href={service.slug} className="group service-tile flex h-full flex-col">

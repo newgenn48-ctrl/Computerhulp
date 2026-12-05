@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Icon } from '@/components/icons'
 import HeroPhoto from '@/components/HeroPhoto'
-import { BUSINESS, TRUSTPILOT } from '@/lib/constants'
+import { BUSINESS } from '@/lib/constants'
 
 export interface HeroPill {
   icon: string
@@ -63,41 +63,11 @@ interface HeroProps {
   trustLine?: ReactNode
 }
 
-/**
- * Link naar de reviews, met vijf sterren en het oordeel van Trustpilot.
- * Staat op home, de twee hubs en de stadspagina's in plaats van "Meestal
- * binnen 24 uur bij u thuis", dat daar al vet in de herotekst erboven staat.
- *
- * Hier stond ook een link "Bekijk wat het kost". Die is op 3 dec 2026 op
- * verzoek van de eigenaar uit alle hero's gehaald; niet terugzetten.
- *
- * Geen eigen tekstkleur: de links nemen de kleur van .hero-trust over. Die is
- * wit op de donkere hero en donker op de lichte telefoon-hero, dus zo zijn ze
- * op allebei leesbaar zonder dat hier twee kleuren hoeven te staan. De
- * onderstreping maakt ze herkenbaar als link; min-h-[44px] is het tikdoel.
- * Het anker #reviews staat op TestimonialsSection.
- */
-export function HeroTrustLinks() {
-  const linkClass =
-    'inline-flex min-h-[44px] flex-wrap items-center font-semibold underline decoration-1 underline-offset-4 hover:decoration-2'
-  return (
-    <>
-      {/* Vijf sterren met het oordeel dat Trustpilot zelf aan het profiel
-          geeft. Zie components/TrustpilotWidget.tsx voor wanneer dit woord
-          moet worden aangepast. De sterren zijn versiering; de tekst zegt het. */}
-      <a href="#reviews" className={`${linkClass} gap-2`}>
-        <span className="inline-flex shrink-0 gap-0.5" aria-hidden="true">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <Icon key={i} name="star" className="h-5 w-5 text-yellow-400" />
-          ))}
-        </span>
-        <span>
-          {TRUSTPILOT.LABEL} op <span translate="no">Trustpilot</span>
-        </span>
-      </a>
-    </>
-  )
-}
+/* Hier stond HeroTrustLinks: vijf sterren met "Uitstekend op Trustpilot",
+   als link naar #reviews. Op 5 dec 2026 op verzoek van de eigenaar uit alle
+   hero's gehaald, net als eerder (3 dec) de link "Bekijk wat het kost".
+   Niet terugzetten. De pagina's geven nu trustLine="" mee, omdat de
+   standaardregel "Meestal binnen 24 uur" al vet in de herotekst staat. */
 
 /**
  * Eén shared Hero voor alle landingspagina's.
@@ -227,7 +197,13 @@ export default function Hero({
               alt={imageAlt}
               width={1000}
               height={750}
-              sizes="100vw"
+              /* Op de telefoon is dit de grootste afbeelding in beeld en dus de
+                 LCP. Lui geladen vroeg de browser hem pas na 2,3 s op (LCP 3,8 s
+                 op trage 4G). Eager met hoge prioriteit, en op de computer is hij
+                 verborgen: daar kiest de browser met "1px" de kleinste variant. */
+              loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 767px) calc(100vw - 32px), 1px"
               className="hero-photo-loose"
             />
           )}

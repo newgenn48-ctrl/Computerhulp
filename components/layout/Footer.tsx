@@ -124,6 +124,20 @@ export default function Footer() {
                   <span translate="no">{BUSINESS.WHATSAPP}</span>
                 </a>
               </li>
+              {/* Het Bedrijfsprofiel stond alleen in de schema-markup. Een
+                  zichtbare link laat bezoekers de reviews daar lezen en geeft
+                  Google een tweede, gewone verwijzing naar het profiel. */}
+              <li>
+                <a
+                  href={BUSINESS.GBP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-link flex items-center gap-2"
+                >
+                  <Icon name="location-pin" className="w-4 h-4 flex-shrink-0" strokeWidth={2} aria-hidden="true" />
+                  <span>Bekijk ons op Google</span>
+                </a>
+              </li>
             </ul>
           </div>
 

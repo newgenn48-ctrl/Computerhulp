@@ -61,7 +61,9 @@ export default function ServiceCrossLinks({ currentService, serviceName }: Servi
                 href={`/diensten/${service.slug}`}
                 className="group flex items-center justify-between gap-3 bg-white rounded-xl p-4 border border-gray-200 hover:border-blue-300 hover:shadow-soft transition duration-200"
               >
-                <span className="font-medium text-gray-900 group-hover:text-blue-700 transition-colors">{service.name}</span>
+                {/* min-w-0 + afbreken: "Computercursus" paste bij tekst op
+                    200% niet naast de pijl en maakte de pagina 23px te breed. */}
+                <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere] font-medium text-gray-900 group-hover:text-blue-700 transition-colors">{service.name}</span>
                 <span
                   className="w-7 h-7 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:translate-x-1"
                   aria-hidden="true"

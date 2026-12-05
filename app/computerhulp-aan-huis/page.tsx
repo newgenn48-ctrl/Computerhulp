@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { Icon } from '@/components/icons'
-import Hero, { HeroTrustLinks } from '@/components/sections/Hero'
+import Hero from '@/components/sections/Hero'
 import ServicesSection from '@/components/ServicesSection'
 import PricingSection from '@/components/sections/PricingSection'
 import ComfortSection from '@/components/sections/ComfortSection'
@@ -198,7 +198,6 @@ export default function ComputerhulpAanHuisPage() {
       <Hero
         pills={[
           { icon: 'academic-cap', label: 'Betrouwbare HBO-studenten' },
-          { icon: 'money', label: 'Geen abonnement' },
           { icon: 'check', label: 'Betalen pas achteraf' },
           { icon: 'calendar', label: '7 dagen per week' },
         ]}
@@ -210,7 +209,7 @@ export default function ComputerhulpAanHuisPage() {
         descriptions={[
           <>Heeft u hulp nodig bij uw computer, printer, internet, e-mail, tablet of telefoon? Een geduldige HBO IT-student komt bij u thuis in heel {BUSINESS.REGION}, lost het op en legt het rustig uit. <strong>Meestal binnen 24 uur.</strong></>,
         ]}
-        trustLine={<HeroTrustLinks />}
+        trustLine=""
       />
 
       <ServicesSection
@@ -263,7 +262,7 @@ export default function ComputerhulpAanHuisPage() {
               <h3 className="text-2xl font-bold text-gray-900 mb-8">Uw voordelen</h3>
               <ul className="space-y-6">
                 {voordelen.map((v) => (
-                  <li key={v.title} className="flex items-start gap-4">
+                  <li key={v.title} className="icoon-rij flex items-start gap-4">
                     <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
                       <Icon name="check" className="w-5 h-5 text-white" strokeWidth={2} />
                     </div>

@@ -12,6 +12,18 @@
   h1, h2, h3, h4, h5, h6 {
     overflow-wrap: break-word;
   }
+  /* Op de telefoon "anywhere" voor lopende tekst. break-word verandert de
+     minimale breedte van een flex- of gridkolom niet, dus een kaart met een
+     icoon ernaast bleef bij 200% net zo breed als zijn langste woord en duwde
+     de pagina tot 504px breed (audit 4 dec 2026, I-02).
+     Bewust NIET op body: dan breken ook tabelkoppen, prijzen als "€14,50" en
+     plaatsnamen bij gewone tekst (gemeten). Met alleen deze elementen
+     verandert er bij normale tekst op 320 en 360px niets. */
+  @media (max-width: 639px) {
+    h1, h2, h3, h4, h5, h6, p, li, dd, dt, blockquote, figcaption {
+      overflow-wrap: anywhere;
+    }
+  }
 
   /* Een grid zonder kolom voor de telefoon (bijv. "grid lg:grid-cols-2")
      kreeg een automatische kolom die meegroeit met de inhoud: bij tekst op
@@ -338,8 +350,25 @@
      onderin, zodat het leest als een kaartje dat op het paneel ligt. Het is
      geen link, dus het beweegt niet bij aanwijzen. */
   .benefit-card {
-    @apply flex items-start gap-4 rounded-2xl border border-blue-100/70 p-4 sm:p-5 shadow-soft;
+    @apply flex flex-wrap items-start gap-4 rounded-2xl border border-blue-100/70 p-4 sm:p-5 shadow-soft;
     background: linear-gradient(180deg, #fff 0%, rgb(248 250 255) 100%);
+  }
+  /* De tekst krijgt minimaal 8rem naast het icoon. Gemeten op 320px: 204px
+     binnenruimte, icoon 48 + 16 + 128 = 192px, dus naast elkaar. Bij tekst
+     op 200% schuift de tekst onder het icoon; zonder dit werd de tekstkolom
+     4px breed en brak elk woord letter voor letter. */
+  .benefit-card > :last-child {
+    flex: 1 1 8rem;
+  }
+  /* Zelfde regel voor elke rij "icoon + tekst" (kaarten op /waarom-ons en
+     /over-ons, de voordelenlijst op de stadspagina's, de contactkaarten).
+     Bij tekst op 200% werd de tekstkolom daar 54-108px breed. */
+  .icoon-rij {
+    flex-wrap: wrap;
+  }
+  .icoon-rij > :last-child {
+    flex: 1 1 8rem;
+    min-width: 0;
   }
   .city-card {
     @apply block rounded-2xl bg-white border border-gray-100 shadow-soft p-5 sm:p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-soft-lg hover:border-blue-200;
@@ -413,8 +442,26 @@
 
   /* PLAATSTEGEL: plaatsnaam groot, het soort hulp klein erboven. Vervangt de
      kaarten die zes keer "Computerhulp aan huis ..." als kop herhaalden. */
+  /* px-3 op de telefoon: "Computerhulp" is 105px breed en de tegel liet er
+     met px-4 op 360px maar 99px voor over, op 320px 79px. Het woord liep
+     over de rand. Nu past het vanaf 360px; daaronder breekt het af met een
+     afbreekstreepje (lang="nl") in plaats van uit de tegel te steken. */
   .place-tile {
-    @apply relative flex min-h-[88px] flex-col justify-center rounded-2xl border border-gray-100 bg-white py-4 px-4 sm:pl-5 sm:pr-14 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-soft-lg;
+    @apply relative flex min-h-[88px] flex-col justify-center rounded-2xl border border-gray-100 bg-white py-4 px-3 sm:pl-5 sm:pr-14 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-soft-lg;
+  }
+  .place-tile span {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  /* Twee kolommen op de telefoon die meeschalen met de letters. Minimaal
+     6,5rem per kolom: bij normale tekst 104px, en de smalste grid op 320px
+     (plaatstegels in een paneel, 238px) heeft 113px per kolom, dus twee naast
+     elkaar. Bij tekst op 200% is het minimum 208px en wordt het vanzelf één
+     kolom; met vaste grid-cols-2 brak "Computer & Laptop" daar letter voor
+     letter af. sm:/md:/lg:grid-cols-* nemen het over. */
+  .grid-schaal {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
   }
 
   .card-bezel {
@@ -596,11 +643,14 @@
      2026, "iets 3d"). Het kaartje is bewust geen knopvorm: geen blauw, geen
      hoeken als de knoppen, zodat de belknop de enige klikbare vorm blijft. */
   .hero-pills {
-    @apply grid max-w-2xl grid-cols-2 gap-x-5 gap-y-2.5;
+    @apply grid max-w-2xl gap-x-5 gap-y-2.5;
+    /* Zelfde gedrag als .grid-schaal: twee kolommen bij normale tekst, één
+       bij tekst op 200%, in plaats van woorden die letter voor letter breken. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
   }
   @media (min-width: 768px) {
     .hero-pills {
-      @apply inline-grid gap-x-8 gap-y-3 rounded-2xl border border-white/20 bg-white/10 py-4 px-[20px] backdrop-blur-md;
+      @apply inline-grid grid-cols-2 gap-x-8 gap-y-3 rounded-2xl border border-white/20 bg-white/10 py-4 px-[20px] backdrop-blur-md;
       box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 18px 40px -16px rgb(0 0 0 / 0.55);
     }
   }
