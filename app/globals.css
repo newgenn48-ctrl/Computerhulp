@@ -151,6 +151,11 @@
     html[data-stickybar] .cookie-consent {
       margin-bottom: calc(4.75rem + env(safe-area-inset-bottom));
     }
+    /* Pas na de eerste scrollbeweging tonen (zie CookieConsent.tsx): bij
+       binnenkomst lag hij over de heroknop en het e-mailveld. */
+    html:not([data-scrolled]) .cookie-consent {
+      display: none;
+    }
 
     /* Tijdens het typen weg: met het toetsenbord open blijft er weinig scherm
        over, en de melding lag dan over het veld dat iemand aan het invullen

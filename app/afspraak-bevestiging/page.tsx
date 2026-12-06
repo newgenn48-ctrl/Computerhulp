@@ -52,7 +52,7 @@ export default function AfspraakBevestigingPage() {
                     <span className="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-sm">2</span>
                     <div>
                       <p className="font-semibold text-gray-900">Meestal binnen 24 uur</p>
-                      <p className="text-gray-700">Onze HBO-student komt bij u thuis en helpt u rustig verder</p>
+                      <p className="text-gray-700">Uw computerhulp komt bij u thuis en helpt u rustig verder</p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">

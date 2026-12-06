@@ -570,7 +570,7 @@ function StudentContentSection({ city }: { city: City }) {
             <strong>Een HBO-student uit de buurt.</strong> {city.name} ligt voor ons dichtbij. Meestal staat er binnen 24 uur iemand bij u aan de deur, ook ’s avonds en in het weekend.
           </p>
           <p className="body-copy text-gray-700 mb-6">
-            U krijgt vooraf de naam van de student en een tijdvak. De student komt naar {kernen}, luistert eerst naar wat u dwarszit en gaat dan pas aan de slag, op uw eigen{' '}
+            De student komt naar {kernen}, luistert eerst naar wat u dwarszit en gaat dan pas aan de slag, op uw eigen{' '}
             <Link href="/diensten/computer-laptop-hulp" className="text-blue-600 hover:text-blue-800 font-medium">computer of laptop</Link>,{' '}
             <Link href="/diensten/smartphone-hulp-aan-huis" className="text-blue-600 hover:text-blue-800 font-medium">tablet of telefoon</Link>{' '}of{' '}
             <Link href="/diensten/wifi-internet-hulp" className="text-blue-600 hover:text-blue-800 font-medium">wifi</Link>. Ondertussen vertelt hij of zij in gewone woorden wat er gebeurt, zodat u het de volgende keer zelf kunt.

@@ -131,48 +131,16 @@ export default function OverOnsPage() {
         </div>
       </section>
 
-      {/* Het team */}
-      <section className="panel-section">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 panel panel-pad">
-          <header className="text-center mb-12">
-            <h2 className="section-title">Ons team</h2>
-            <p className="section-subtitle max-w-2xl mx-auto">
-              HBO-studenten van hogescholen en universiteiten in {BUSINESS.REGION}. Allemaal uit de regio, en u hoort vooraf wie er bij u langskomt.
-            </p>
-          </header>
+      {/* "Ons team" (HBO-studenten, "u hoort vooraf wie er komt") is op
+          6 dec 2026 geschrapt: de eigenaar doet alle klussen zelf. */}
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
-            {[
-              { title: 'Technisch opgeleid', desc: 'IT, Informatica of Technische Informatica, zowel hbo als wo.', icon: 'users' },
-              { title: 'Ervaren met senioren', desc: 'We leggen uit in gewone taal, in uw tempo. Geen vaktermen.', icon: 'heart' },
-              { title: 'U weet wie er komt', desc: `Geen onbekende voor de deur: bel ${BUSINESS.PHONE} en we vertellen wie er ingepland staat.`, icon: 'shield' },
-            ].map((item, idx) => (
-              <div key={idx} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 text-center">
-                <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
-                  <Icon name={item.icon} className="w-6 h-6 text-blue-600" strokeWidth={2} aria-hidden="true" />
-                </div>
-                <h3 className="font-bold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-sm text-gray-600">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <p className="text-center text-sm text-gray-500">
-            Wilt u vooraf weten wie er komt? Bel <a href={BUSINESS.PHONE_HREF} translate="no" className="text-link whitespace-nowrap">{BUSINESS.PHONE}</a>, dan vertellen we wie er ingepland staat.
-          </p>
-        </div>
-      </section>
-
-      {/* Onze garanties */}
+      {/* Wat u kunt verwachten */}
       <section className="panel-section">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 panel panel-pad">
           <div className="text-center mb-12">
             <h2 className="section-title">
-              Onze garanties
-            </h2>
-            <p className="section-subtitle">
               Dit kunt u van ons verwachten
-            </p>
+            </h2>
           </div>
 
           <div className="space-y-4">

@@ -225,7 +225,7 @@ export default function StudentAanHuisPage() {
                     Een student van een technische HBO-opleiding in {BUSINESS.REGION}, zoals ICT of Informatica. Iemand die is opgegroeid met computers, tablets en telefoons en de nieuwste apparaten uit eigen ervaring kent. Elke student is door ons persoonlijk gesproken en ingewerkt voordat hij of zij bij klanten komt.
                   </p>
                   <p>
-                    U krijgt vooraf de naam van de student en een tijdvak. De student komt op tijd, stelt zich voor, luistert eerst naar wat u dwarszit en gaat dan pas aan de slag. Ondertussen vertelt hij of zij wat er gebeurt, in gewone woorden, zodat u het de volgende keer zelf kunt.
+                    De student komt op tijd, stelt zich voor, luistert eerst naar wat u dwarszit en gaat dan pas aan de slag. Ondertussen vertelt hij of zij wat er gebeurt, in gewone woorden, zodat u het de volgende keer zelf kunt.
                   </p>
                 </div>
                 <ul className="grid sm:grid-cols-2 gap-3 mt-6">

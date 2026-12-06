@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 }
 
 const faqs = [
-  { q: 'Wat kost computerhulp aan huis?', a: `Wij rekenen ${PRICING.PER_QUARTER} per kwartier met een minimum van 3 kwartier (${PRICING.MINIMUM_TOTAL} totaal). Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. Alle bedragen zijn inclusief btw; u krijgt geen naheffing.` },
+  { q: 'Wat kost computerhulp aan huis?', a: `Wij rekenen ${PRICING.PER_QUARTER} per kwartier met een minimum van 3 kwartier. Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. Alle bedragen zijn inclusief btw; u krijgt geen naheffing.` },
   { q: 'Wat kost een student aan huis?', a: `Hetzelfde tarief: ${PRICING.PER_QUARTER} per kwartier, met een minimum van 3 kwartier (${PRICING.MINIMUM_TOTAL}) en ${PRICING.TRAVEL} voorrijkosten. Er komt niets bovenop omdat er een student langskomt; het is gewoon ons normale tarief.` },
   { q: 'Heb ik een abonnement nodig?', a: 'Nee. Bij ons betaalt u per bezoek. Geen maandelijkse kosten, geen jaarlijks lidmaatschap.' },
   { q: 'Zit ik bij jullie vast aan een abonnement dat ik moet opzeggen?', a: 'Nee. Er is bij ons niets om op te zeggen, omdat er niets doorloopt. U belt wanneer u ons nodig heeft en betaalt alleen dat bezoek. Blijft het een jaar stil, dan kost het u ook niets.' },

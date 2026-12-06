@@ -44,7 +44,25 @@ export default function CookieConsent() {
       setVisible(true)
     }
     window.addEventListener(OPEN_EVENT, reopen)
-    return () => window.removeEventListener(OPEN_EVENT, reopen)
+
+    /* Op de telefoon lag de melding bij binnenkomst over de knop "Afspraak
+       maken" in de hero en over het e-mailveld op /afspraak-maken (gemeten op
+       360x640, 6 dec 2026). Daarom toont globals.css hem onder 640px pas na
+       de eerste scrollbeweging; dan schuift de inhoud al onder hem door. */
+    const root = document.documentElement
+    const markScrolled = () => {
+      if (window.scrollY > 40) {
+        root.setAttribute('data-scrolled', '')
+        window.removeEventListener('scroll', markScrolled)
+      }
+    }
+    markScrolled()
+    window.addEventListener('scroll', markScrolled, { passive: true })
+
+    return () => {
+      window.removeEventListener(OPEN_EVENT, reopen)
+      window.removeEventListener('scroll', markScrolled)
+    }
   }, [])
 
   const decide = (granted: boolean) => {
