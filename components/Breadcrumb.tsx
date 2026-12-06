@@ -22,7 +22,7 @@ export default function Breadcrumb() {
      onder "/_not-found" en toonde "_not found", de browser kreeg de echte URL
      en toonde iets anders. Dat gaf een hydratiefout (React #418). Met deze
      lijst krijgt een onbekende URL op beide plekken geen breadcrumb. */
-  const toegestaan = ['/contact', '/faq', '/privacy', '/tarieven', '/voorwaarden', '/waarom-ons', '/website-laten-maken', '/kennisbank']
+  const toegestaan = ['/contact', '/faq', '/privacy', '/tarieven', '/voorwaarden', '/waarom-ons', '/kennisbank']
   if (!toegestaan.some(pad => pathname === pad || pathname.startsWith(`${pad}/`))) {
     return null
   }

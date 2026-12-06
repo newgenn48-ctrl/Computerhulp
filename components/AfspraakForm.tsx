@@ -13,10 +13,6 @@ const ADS_ID = 'AW-16733341823'
 const FORM_LABEL = 'aDxYCK7Ct-gaEP-Qiqs-'
 
 const CONCEPT_KEY = 'chzh-afspraak-concept'
-/* Onthoudt voor welk token de afhaakmelding al is verstuurd. Komt iemand na
-   een uitstapje binnen de site terug en maakt hij het formulier alsnog af,
-   dan weet de server dat het om het vervolg op die melding gaat. */
-const GEMELD_KEY = 'chzh-afspraak-gemeld'
 
 /* Klik-id's van Google Ads. ClickIdKeeper houdt ze bij interne paginawissels
    in de adresbalk, dus bij het versturen staan ze daar nog. */
@@ -37,12 +33,16 @@ function leesKlikIds(): Record<string, string> {
   return uit
 }
 
-const GEEN_VERBINDING = 'U lijkt geen internetverbinding te hebben. Probeer het zo opnieuw, of bel ons.'
+/* Wie in het besturingssysteem "minder beweging" heeft aangezet, springt
+   direct naar de fout in plaats van een glijdende pagina te krijgen. De regel
+   in globals.css geldt alleen voor CSS, niet voor scrollIntoView vanuit
+   script (ontwerp B9, zelfde hulpfunctie als in TestimonialsCarousel). */
+function scrollGedrag(): ScrollBehavior {
+  if (typeof window === 'undefined' || !window.matchMedia) return 'auto'
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}
 
-/* Hoe lang het tabblad weg mag zijn voordat we het als afhaken zien. Iemand
-   die even naar zijn post loopt om zijn postcode op te zoeken is geen
-   afhaker; iemand die na drie minuten nog niet terug is, waarschijnlijk wel. */
-const AFHAAK_VERTRAGING_MS = 3 * 60 * 1000
+const GEEN_VERBINDING = 'U lijkt geen internetverbinding te hebben. Probeer het zo opnieuw, of bel ons.'
 
 type Field = 'naam' | 'telefoon' | 'email' | 'adres' | 'postcode' | 'plaats' | 'probleem'
 
@@ -54,32 +54,21 @@ type Rule = {
 }
 
 /**
- * Twee stappen, zoals de eigenaar wil.
- *
- * Stap 1 vraagt naam, telefoonnummer, e-mail en waar het om gaat. Daarmee is
- * de lead compleet genoeg om te bellen. Stap 2 vraagt alleen het adres, want
- * dat is nodig om een student in de buurt in te plannen.
- *
- * De winst van het splitsen zit niet in de stappen zelf maar hierin: zodra
- * stap 1 klaar is, staat het telefoonnummer al bij de server. Haakt iemand af
- * op het adres, dan is dat voortaan een belletje in plaats van een gemiste
- * klant. Zie /api/afspraak/onvoltooid.
- *
- * Naam, telefoonnummer en e-mailadres zijn verplicht, de omschrijving niet.
- * Die mag iemand ook aan de telefoon vertellen; een verplicht tekstvak is op
- * een telefoon de grootste drempel van het hele formulier.
+ * Eén scherm, met de velden en de volgorde van de gemeten basis van september
+ * en oktober 2026 (f9ee821): alle zeven velden verplicht, e-mail ook. Besluit
+ * V-10 van 6 december; het formulier in twee stappen van 15 november is terug
+ * naar één scherm.
  */
-const STAP1: Field[] = ['naam', 'telefoon', 'email', 'probleem']
-const STAP2: Field[] = ['adres', 'postcode', 'plaats']
+const FIELDS: Field[] = ['naam', 'telefoon', 'email', 'adres', 'postcode', 'plaats', 'probleem']
 
 const validationRules: Record<Field, Rule> = {
   naam: { required: 'Vul uw voor- en achternaam in', minLength: [2, 'Naam moet minimaal 2 karakters bevatten'] },
   telefoon: { required: 'Vul uw telefoonnummer in', check: [validatePhone, 'Voer een geldig Nederlands telefoonnummer in, bijvoorbeeld 06-12345678'] },
+  email: { required: 'Vul uw e-mailadres in', pattern: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Voer een geldig e-mailadres in'] },
   adres: { required: 'Vul straat en huisnummer in' },
   postcode: { required: 'Vul uw postcode in', pattern: [/^[1-9]\d{3}\s?[A-Za-z]{2}$/, 'Voer een geldige postcode in (bijv. 2511 CV)'] },
   plaats: { required: 'Vul uw woonplaats in' },
-  email: { required: 'Vul uw e-mailadres in', pattern: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Voer een geldig e-mailadres in'] },
-  probleem: {},
+  probleem: { required: 'Beschrijf kort waar het om gaat', minLength: [10, 'Beschrijf in minimaal 10 tekens waar het om gaat'] },
 }
 
 function validate(name: Field, value: string): string {
@@ -101,7 +90,6 @@ const LEEG = { naam: '', telefoon: '', email: '', adres: '', postcode: '', plaat
 
 export default function AfspraakForm() {
   const router = useRouter()
-  const [stap, setStap] = useState<1 | 2>(1)
   const [formData, setFormData] = useState({ ...LEEG })
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [touched, setTouched] = useState<Record<string, boolean>>({})
@@ -109,15 +97,9 @@ export default function AfspraakForm() {
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
   const [serverError, setServerError] = useState('')
 
-  /* Refs en geen state: de afhaak-beacon wordt afgevuurd uit een
-     event-listener die bij het wegklikken van de pagina loopt. Die ziet geen
-     verse state uit een closure, maar wel de huidige waarde van een ref. */
+  /* Het ondertekende token van /api/afspraak/stap1. Bij een tweede poging na
+     een fout gaat het mee als vorigToken, zodat het dezelfde lead blijft. */
   const tokenRef = useRef<string | null>(null)
-  const stapRef = useRef<1 | 2>(1)
-  const verzondenRef = useRef(false)
-  const gemeldRef = useRef(false)
-
-  stapRef.current = stap
 
   /* Een per ongeluk verversen mag het ingevulde werk niet wissen. Voor een
      doelgroep die niet gewend is aan formulieren is dat het verschil tussen
@@ -126,23 +108,24 @@ export default function AfspraakForm() {
     try {
       const ruw = window.sessionStorage.getItem(CONCEPT_KEY)
       if (!ruw) return
-      const c = JSON.parse(ruw) as { stap?: number; formData?: Record<string, string>; token?: string }
-      if (c?.formData) setFormData(prev => ({ ...prev, ...c.formData }))
-      if (c?.token) {
-        tokenRef.current = c.token
-        if (window.sessionStorage.getItem(GEMELD_KEY) === c.token) gemeldRef.current = true
+      const c = JSON.parse(ruw) as { formData?: Record<string, string> }
+      if (c?.formData) {
+        const bewaard: Partial<typeof LEEG> = {}
+        for (const f of FIELDS) {
+          if (typeof c.formData[f] === 'string') bewaard[f] = c.formData[f]
+        }
+        setFormData(prev => ({ ...prev, ...bewaard }))
       }
-      if (c?.stap === 2 && c?.token) setStap(2)
     } catch {
       // sessionStorage geblokkeerd of onleesbaar concept: gewoon leeg beginnen
     }
   }, [])
 
-  const bewaarConcept = useCallback((s: 1 | 2, data: typeof LEEG) => {
+  const bewaarConcept = useCallback((data: typeof LEEG) => {
     try {
       const { controle: _negeer, ...rest } = data
       void _negeer
-      window.sessionStorage.setItem(CONCEPT_KEY, JSON.stringify({ stap: s, formData: rest, token: tokenRef.current }))
+      window.sessionStorage.setItem(CONCEPT_KEY, JSON.stringify({ formData: rest }))
     } catch {
       // niet kunnen bewaren is jammer, geen reden om het formulier te blokkeren
     }
@@ -151,98 +134,27 @@ export default function AfspraakForm() {
   const wisConcept = useCallback(() => {
     try {
       window.sessionStorage.removeItem(CONCEPT_KEY)
-      window.sessionStorage.removeItem(GEMELD_KEY)
     } catch {
       // niets te doen
     }
   }, [])
 
+  /* De foutbalk staat boven zeven velden. Wie onderaan op verzenden tikt ziet
+     daar niets gebeuren, denkt dat de knop stuk is en vertrekt. Dus de melding
+     naar de bezoeker toe brengen. */
   const showErrorBanner = () => {
     requestAnimationFrame(() => {
       const el = document.getElementById('afspraak-error')
-      el?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      el?.scrollIntoView({ block: 'center', behavior: scrollGedrag() })
       el?.focus({ preventScroll: true })
     })
   }
 
-  const springNaarEersteFout = (velden: Field[], fouten: Record<string, string>) => {
-    const eerste = velden.find(v => fouten[v])
-    if (!eerste) return
-    const el = document.getElementById(eerste)
+  const springNaarVeld = (veld: Field) => {
+    const el = document.getElementById(veld)
     el?.focus({ preventScroll: true })
-    el?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    el?.scrollIntoView({ block: 'center', behavior: scrollGedrag() })
   }
-
-  /* De afhaakmelding. Eén keer per lead, en alleen zolang de aanvraag niet is
-     verstuurd. Drie aanleidingen:
-       - de pagina wordt echt weggegooid (persisted === false): tabblad dicht,
-         of weg navigeren. Terugkomen kan dan niet meer.
-       - het tabblad is langer dan drie minuten onzichtbaar.
-       - de bezoeker tikt op stap 2 een link binnen de site aan. Dat geeft
-         geen pagehide: Next wisselt de pagina zonder hem te verversen. Zonder
-         de melding in de opruimfunctie hieronder verdween zo iemand ongemerkt.
-     Bij persisted === true gebeurt er niets: dan gaat de pagina de
-     back/forward-cache in of wisselt iemand even van app, en kan hij zó terug
-     zijn. */
-  useEffect(() => {
-    if (stap !== 2) return
-
-    let timer: ReturnType<typeof setTimeout> | undefined
-
-    const meld = () => {
-      if (gemeldRef.current || verzondenRef.current) return
-      const token = tokenRef.current
-      if (!token) return
-      gemeldRef.current = true
-      try {
-        window.sessionStorage.setItem(GEMELD_KEY, token)
-      } catch {
-        // niet kunnen onthouden: dan heet de latere mail "nieuw" in plaats van "afgerond"
-      }
-      const body = JSON.stringify({ token })
-      try {
-        /* Blob met text/plain: dat is een "simple request", dus geen
-           preflight die bij het wegklikken toch niet meer afgaat. */
-        const ok = navigator.sendBeacon?.('/api/afspraak/onvoltooid', new Blob([body], { type: 'text/plain' }))
-        if (!ok) throw new Error('sendBeacon weigerde')
-      } catch {
-        /* Oudere browsers zonder sendBeacon: keepalive-fetch doet hetzelfde
-           werk en overleeft het sluiten van de pagina meestal ook. */
-        try {
-          void fetch('/api/afspraak/onvoltooid', { method: 'POST', body, keepalive: true })
-        } catch {
-          // dan niet; de melding is een beste poging, geen garantie
-        }
-      }
-    }
-
-    const opPagehide = (e: PageTransitionEvent) => {
-      if (e.persisted) return
-      meld()
-    }
-    const opVisibility = () => {
-      if (document.visibilityState === 'hidden') {
-        timer = setTimeout(meld, AFHAAK_VERTRAGING_MS)
-      } else if (timer) {
-        clearTimeout(timer)
-        timer = undefined
-      }
-    }
-
-    window.addEventListener('pagehide', opPagehide)
-    document.addEventListener('visibilitychange', opVisibility)
-    return () => {
-      window.removeEventListener('pagehide', opPagehide)
-      document.removeEventListener('visibilitychange', opVisibility)
-      if (timer) clearTimeout(timer)
-      /* Deze opruimfunctie loopt ook als iemand op "Terug naar mijn gegevens"
-         tikt. Dan staat stapRef al op 1 en is er niets te melden. Staat hij
-         nog op 2, dan verdwijnt het formulier zelf van het scherm: de
-         bezoeker is binnen de site ergens anders heen gegaan. Na een
-         geslaagde verzending houdt verzondenRef de melding tegen. */
-      if (stapRef.current === 2) meld()
-    }
-  }, [stap])
 
   // Waarschuw bij wegklikken als er al iets is ingevuld en nog niet is verstuurd
   const isDirty = Object.entries(formData).some(([k, v]) => k !== 'controle' && v.trim() !== '')
@@ -282,7 +194,7 @@ export default function AfspraakForm() {
     const { name, value } = e.target
     setFormData(prev => {
       const next = { ...prev, [name]: value }
-      bewaarConcept(stapRef.current, next)
+      bewaarConcept(next)
       return next
     })
     if (touched[name]) {
@@ -290,50 +202,15 @@ export default function AfspraakForm() {
     }
   }
 
-  /* Stap 1 niet kunnen opslaan mag de klant niet tegenhouden. Door naar
-     stap 2 zonder token: de aanvraag komt dan nog gewoon binnen, alleen
-     de afhaakmelding kan niet werken. Liever dat dan een doodlopend
-     formulier. */
-  const doorZonderToken = () => {
-    tokenRef.current = null
-    setStap(2)
-    bewaarConcept(2, formData)
-    setIsSubmitting(false)
-    requestAnimationFrame(() => document.getElementById('adres')?.focus({ preventScroll: true }))
-  }
-
-  /* Stap 1 → stap 2. De gegevens gaan nu al naar de server, die ze valideert
-     en ondertekend terugstuurt. Er wordt nog niets gemaild. */
-  const naarStap2 = async (e: React.FormEvent) => {
-    e.preventDefault()
-
-    const nieuweFouten: Record<string, string> = {}
-    const nieuwTouched: Record<string, boolean> = {}
-    STAP1.forEach(f => {
-      nieuwTouched[f] = true
-      const fout = validate(f, formData[f])
-      if (fout) nieuweFouten[f] = fout
-    })
-    setErrors(nieuweFouten)
-    setTouched(prev => ({ ...prev, ...nieuwTouched }))
-    if (Object.keys(nieuweFouten).length > 0) {
-      springNaarEersteFout(STAP1, nieuweFouten)
-      return
-    }
-
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      setSubmitStatus('error')
-      setServerError('U lijkt geen internetverbinding te hebben.')
-      showErrorBanner()
-      return
-    }
-
-    setIsSubmitting(true)
-    setSubmitStatus('idle')
-    setServerError('')
-
+  /* Haalt bij de server een ondertekend token op voor naam, telefoon, e-mail
+     en omschrijving. Er wordt hier niets gemaild. Het token is nodig voor de
+     bevestigingsmail aan de klant (audit 3 dec, J-03): zonder token komt de
+     aanvraag wel binnen, maar krijgt de klant geen bevestiging.
+     Geeft terug: 'ok', 'geen-token' (storing, door zonder token) of een
+     foutmelding over de invoer die de bezoeker zelf kan verbeteren. */
+  const haalToken = async (): Promise<{ soort: 'ok' | 'geen-token' } | { soort: 'invoer'; melding: string }> => {
     const controller = new AbortController()
-    const timeoutId = setTimeout(() => controller.abort(), 15000)
+    const timeoutId = setTimeout(() => controller.abort(), 10000)
     try {
       const res = await fetch('/api/afspraak/stap1', {
         method: 'POST',
@@ -350,57 +227,17 @@ export default function AfspraakForm() {
         signal: controller.signal,
       })
       const data = await res.json().catch(() => null)
-
       /* Een storing bij ons (5xx) of de rem op te veel verzoeken (429) kan de
-         bezoeker niet oplossen. Zelfde behandeling als een netwerkfout: door
-         naar stap 2 zonder token. Alleen een fout over de invoer zelf houdt
-         hem hier, want die kan hij verbeteren. */
-      if (res.status >= 500 || res.status === 429) {
-        doorZonderToken()
-        return
-      }
-
-      if (!res.ok) {
-        const msg = typeof data?.error === 'string' ? data.error : ''
-        if (/telefoon/i.test(msg)) {
-          setErrors(prev => ({ ...prev, telefoon: msg }))
-          setTouched(prev => ({ ...prev, telefoon: true }))
-          document.getElementById('telefoon')?.focus({ preventScroll: true })
-        }
-        setServerError(msg)
-        setSubmitStatus('error')
-        setIsSubmitting(false)
-        showErrorBanner()
-        return
-      }
-
+         bezoeker niet oplossen: dan gaat de aanvraag zonder token door. */
+      if (res.status >= 500 || res.status === 429) return { soort: 'geen-token' }
+      if (!res.ok) return { soort: 'invoer', melding: typeof data?.error === 'string' ? data.error : '' }
       tokenRef.current = typeof data?.token === 'string' ? data.token : null
-      gemeldRef.current = false
-      setStap(2)
-      bewaarConcept(2, formData)
-      setIsSubmitting(false)
-      /* Alleen een GA-gebeurtenis, zodat te zien is hoeveel mensen stap 1
-         halen. Geen Ads-conversie: zie de toelichting bij het versturen. */
-      const w = window as Window & { gtag?: (...args: unknown[]) => void }
-      if (data?.counted !== false && typeof w.gtag === 'function') {
-        w.gtag('event', 'afspraak_stap1', { event_category: 'contact', form: 'afspraak' })
-      }
-      requestAnimationFrame(() => {
-        const el = document.getElementById('adres')
-        el?.focus({ preventScroll: true })
-        document.getElementById('stap-kop')?.scrollIntoView({ block: 'start', behavior: 'smooth' })
-      })
+      return { soort: 'ok' }
     } catch {
-      doorZonderToken()
+      return { soort: 'geen-token' }
     } finally {
       clearTimeout(timeoutId)
     }
-  }
-
-  const terugNaarStap1 = () => {
-    setStap(1)
-    bewaarConcept(1, formData)
-    requestAnimationFrame(() => document.getElementById('naam')?.focus({ preventScroll: true }))
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -408,7 +245,7 @@ export default function AfspraakForm() {
 
     const nieuweFouten: Record<string, string> = {}
     const nieuwTouched: Record<string, boolean> = {}
-    STAP2.forEach(f => {
+    FIELDS.forEach(f => {
       nieuwTouched[f] = true
       const fout = validate(f, formData[f])
       if (fout) nieuweFouten[f] = fout
@@ -416,7 +253,9 @@ export default function AfspraakForm() {
     setErrors(nieuweFouten)
     setTouched(prev => ({ ...prev, ...nieuwTouched }))
     if (Object.keys(nieuweFouten).length > 0) {
-      springNaarEersteFout(STAP2, nieuweFouten)
+      // Spring naar het eerste foute veld, anders lijkt het formulier stil te falen
+      const eerste = FIELDS.find(f => nieuweFouten[f])
+      if (eerste) springNaarVeld(eerste)
       return
     }
 
@@ -430,6 +269,22 @@ export default function AfspraakForm() {
     setIsSubmitting(true)
     setSubmitStatus('idle')
     setServerError('')
+
+    const token = await haalToken()
+    if (token.soort === 'invoer') {
+      const msg = token.melding
+      if (/telefoon/i.test(msg)) {
+        setErrors(prev => ({ ...prev, telefoon: msg }))
+        setTouched(prev => ({ ...prev, telefoon: true }))
+        document.getElementById('telefoon')?.focus({ preventScroll: true })
+      }
+      setServerError(msg)
+      setSubmitStatus('error')
+      setIsSubmitting(false)
+      showErrorBanner()
+      return
+    }
+    if (token.soort === 'geen-token') tokenRef.current = null
 
     /* Langer dan de server zelf over de aanvraag mag doen (maxDuration 30 in
        /api/afspraak). Was dit korter, dan kon de browser afhaken terwijl de
@@ -445,14 +300,12 @@ export default function AfspraakForm() {
         body: JSON.stringify({
           ...formData,
           token: tokenRef.current,
-          onvoltooidGemeld: gemeldRef.current,
           klikId: leesKlikIds(),
         }),
         signal: controller.signal,
       })
 
       if (response.ok) {
-        verzondenRef.current = true
         setSubmitStatus('success')
         wisConcept()
         /* De conversie gaat af op het antwoord van de server, en niet
@@ -460,10 +313,7 @@ export default function AfspraakForm() {
            vlag overleefde geen geblokkeerde sessionStorage en geen routewissel
            die onderweg misgaat: de aanvraag kwam dan binnen zonder dat Google
            Ads hem ooit zag. Lukt het hier niet, dan valt hij terug op de
-           bedankpagina — nooit beide, dus nooit dubbel geteld.
-
-           Alleen een áfgeronde aanvraag telt als conversie. Stap 1 niet: dan
-           zou Google gaan optimaliseren op half ingevulde formulieren. */
+           bedankpagina — nooit beide, dus nooit dubbel geteld. */
         const payload = await response.json().catch(() => null)
         const isLead = payload?.counted !== false
         if (isLead) {
@@ -504,6 +354,10 @@ export default function AfspraakForm() {
         setErrors(prev => ({ ...prev, postcode: msg }))
         setTouched(prev => ({ ...prev, postcode: true }))
         document.getElementById('postcode')?.focus({ preventScroll: true })
+      } else if (/telefoon/i.test(msg)) {
+        setErrors(prev => ({ ...prev, telefoon: msg }))
+        setTouched(prev => ({ ...prev, telefoon: true }))
+        document.getElementById('telefoon')?.focus({ preventScroll: true })
       }
       setServerError(msg)
       setSubmitStatus('error')
@@ -515,6 +369,7 @@ export default function AfspraakForm() {
       showErrorBanner()
     } finally {
       clearTimeout(timeoutId)
+      // Bij succes blijft de knop uit tot de bedankpagina er is: geen dubbele inzending door een tweede klik
     }
   }
 
@@ -533,6 +388,7 @@ export default function AfspraakForm() {
 
   const labelClass = 'block text-base font-semibold text-gray-700 mb-2'
   const hulpClass = 'mt-1.5 text-base text-gray-600'
+  const ster = <span className="text-red-700" aria-hidden="true">*</span>
 
   const fout = (f: Field) =>
     touched[f] && errors[f] ? <p id={`${f}-error`} role="alert" className="mt-1.5 text-base font-medium text-red-700">{errors[f]}</p> : null
@@ -596,169 +452,128 @@ export default function AfspraakForm() {
         </div>
       )}
 
-      {/* Voortgang. Twee stappen is kort genoeg om het gewoon op te schrijven;
-          een balk met percentages voegt hier niets toe. */}
-      <div id="stap-kop" className="mb-5 scroll-mt-24">
-        <p className="text-sm font-semibold text-gray-500" aria-live="polite">
-          Stap {stap} van 2: {stap === 1 ? 'uw gegevens' : 'waar komen we langs?'}
-        </p>
-        <div className="mt-2 flex gap-2" aria-hidden="true">
-          <span className="h-1.5 flex-1 rounded-full bg-blue-600" />
-          <span className={`h-1.5 flex-1 rounded-full ${stap === 2 ? 'bg-blue-600' : 'bg-gray-200'}`} />
+      <form onSubmit={handleSubmit} noValidate aria-busy={isSubmitting} className="space-y-5">
+        <div>
+          <label htmlFor="naam" className={labelClass}>Uw naam {ster}</label>
+          <input
+            type="text" id="naam" name="naam" value={formData.naam}
+            onChange={handleChange} onBlur={handleBlur}
+            required aria-required="true" autoComplete="name"
+            className={inputClass('naam')} placeholder="Voor- en achternaam"
+            disabled={isSubmitting} {...aria('naam')}
+          />
+          {fout('naam')}
         </div>
-      </div>
 
-      {stap === 1 ? (
-        <form onSubmit={naarStap2} noValidate aria-busy={isSubmitting} className="space-y-5">
-          <div>
-            <label htmlFor="naam" className={labelClass}>Uw naam</label>
+        <div>
+          <label htmlFor="telefoon" className={labelClass}>Telefoonnummer {ster}</label>
+          <input
+            type="tel" id="telefoon" name="telefoon" value={formData.telefoon}
+            onChange={handleChange} onBlur={handleBlur}
+            required aria-required="true" autoComplete="tel" inputMode="tel" spellCheck={false}
+            className={inputClass('telefoon')} placeholder="06-12345678"
+            disabled={isSubmitting} {...aria('telefoon')}
+          />
+          {fout('telefoon')}
+        </div>
+
+        <div>
+          <label htmlFor="email" className={labelClass}>E-mail {ster}</label>
+          <input
+            type="email" id="email" name="email" value={formData.email}
+            onChange={handleChange} onBlur={handleBlur}
+            required aria-required="true"
+            autoComplete="email" inputMode="email" spellCheck={false} autoCapitalize="none"
+            className={inputClass('email')} placeholder="uw@email.nl"
+            disabled={isSubmitting} {...aria('email', 'email-hulp')}
+          />
+          <p id="email-hulp" className={hulpClass}>Hier sturen we alleen de bevestiging van uw aanvraag naartoe.</p>
+          {fout('email')}
+        </div>
+
+        <div>
+          <label htmlFor="adres" className={labelClass}>Straat en huisnummer {ster}</label>
+          <input
+            type="text" id="adres" name="adres" value={formData.adres}
+            onChange={handleChange} onBlur={handleBlur}
+            required aria-required="true" autoComplete="street-address"
+            className={inputClass('adres')} placeholder="Bijv. Stationsweg 12"
+            disabled={isSubmitting} {...aria('adres', 'adres-hulp')}
+          />
+          <p id="adres-hulp" className={hulpClass}>Uw adres gebruiken we alleen om het bezoek in te plannen.</p>
+          {fout('adres')}
+        </div>
+
+        {/* Naast elkaar zolang het past; bij tekst op 200% schuift woonplaats
+            onder de postcode in plaats van van het scherm af te lopen. */}
+        <div className="flex flex-wrap gap-3">
+          <div className="basis-[8.5rem] grow-0 shrink-0 max-w-full">
+            <label htmlFor="postcode" className={labelClass}>Postcode {ster}</label>
             <input
-              type="text" id="naam" name="naam" value={formData.naam}
+              type="text" id="postcode" name="postcode" value={formData.postcode}
               onChange={handleChange} onBlur={handleBlur}
-              required aria-required="true" autoComplete="name"
-              className={inputClass('naam')} placeholder="Voor- en achternaam"
-              disabled={isSubmitting} {...aria('naam')}
+              required aria-required="true" autoComplete="postal-code" spellCheck={false} autoCapitalize="characters"
+              className={inputClass('postcode')} placeholder="2511 CV"
+              disabled={isSubmitting} {...aria('postcode')}
             />
-            {fout('naam')}
           </div>
-
-          <div>
-            <label htmlFor="telefoon" className={labelClass}>Telefoonnummer</label>
+          <div className="basis-[7rem] grow min-w-0">
+            <label htmlFor="plaats" className={labelClass}>Woonplaats {ster}</label>
             <input
-              type="tel" id="telefoon" name="telefoon" value={formData.telefoon}
+              type="text" id="plaats" name="plaats" value={formData.plaats}
               onChange={handleChange} onBlur={handleBlur}
-              required aria-required="true" autoComplete="tel" inputMode="tel" spellCheck={false}
-              className={inputClass('telefoon')} placeholder="06-12345678"
-              disabled={isSubmitting} {...aria('telefoon')}
+              required aria-required="true" autoComplete="address-level2"
+              className={inputClass('plaats')} placeholder="Bijv. Den Haag"
+              disabled={isSubmitting} {...aria('plaats')}
             />
-            {fout('telefoon')}
           </div>
-
-          <div>
-            <label htmlFor="email" className={labelClass}>
-              E-mailadres
-            </label>
-            <input
-              type="email" id="email" name="email" value={formData.email}
-              onChange={handleChange} onBlur={handleBlur}
-              required aria-required="true"
-              autoComplete="email" inputMode="email" spellCheck={false} autoCapitalize="none"
-              className={inputClass('email')} placeholder="uw@email.nl"
-              disabled={isSubmitting} {...aria('email', 'email-hulp')}
-            />
-            <p id="email-hulp" className={hulpClass}>Hier sturen we alleen de bevestiging van uw aanvraag naartoe.</p>
-            {fout('email')}
+        </div>
+        {/* Fouten van het postcode/plaats-paar onder de rij, zodat de kolommen niet verspringen */}
+        {((touched.postcode && errors.postcode) || (touched.plaats && errors.plaats)) && (
+          <div className="-mt-3">
+            {fout('postcode')}
+            {fout('plaats')}
           </div>
+        )}
 
-          <div>
-            <label htmlFor="probleem" className={labelClass}>
-              Waar gaat het om? <span className="font-normal text-gray-500">(mag u ook aan de telefoon vertellen)</span>
-            </label>
-            <textarea
-              id="probleem" name="probleem" value={formData.probleem}
-              onChange={handleChange} onBlur={handleBlur} onKeyDown={verzendMetToets} rows={3}
-              className={`${inputClass('probleem')} resize-none`}
-              placeholder="Bijv. ‘Mijn laptop start niet op’ of ‘Wifi werkt niet meer’"
-              disabled={isSubmitting} {...aria('probleem')}
-            />
-            {fout('probleem')}
-          </div>
+        <div>
+          <label htmlFor="probleem" className={labelClass}>Waar gaat het om? {ster}</label>
+          <textarea
+            id="probleem" name="probleem" value={formData.probleem}
+            onChange={handleChange} onBlur={handleBlur} onKeyDown={verzendMetToets} rows={4}
+            required aria-required="true"
+            className={`${inputClass('probleem')} resize-none`}
+            placeholder="Bijv. ‘Mijn laptop start niet op’ of ‘Wifi werkt niet meer’"
+            disabled={isSubmitting} {...aria('probleem')}
+          />
+          {fout('probleem')}
+        </div>
 
-          {/* Lokveld voor bots: mensen zien het niet en komen er met Tab niet
-              in. Naam en label zeggen met opzet niets dat autofill herkent.
-              Is het toch gevuld, dan gooit de server de aanvraag niet weg
-              maar zet hij er "[mogelijk spam]" voor. */}
-          <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
-            <label htmlFor="chzh-controle">Laat dit veld leeg</label>
-            <input type="text" id="chzh-controle" name="controle" value={formData.controle} onChange={handleChange} tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          </div>
+        {/* Lokveld voor bots: mensen zien het niet en komen er met Tab niet
+            in. Naam en label zeggen met opzet niets dat autofill herkent.
+            Is het toch gevuld, dan gooit de server de aanvraag niet weg
+            maar zet hij er "[mogelijk spam]" voor. */}
+        <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
+          <label htmlFor="chzh-controle">Laat dit veld leeg</label>
+          <input type="text" id="chzh-controle" name="controle" value={formData.controle} onChange={handleChange} tabIndex={-1} autoComplete="off" aria-hidden="true" />
+        </div>
 
-          <button type="submit" disabled={isSubmitting} className="btn-submit">
-            {isSubmitting ? (
-              <span className="flex items-center justify-center gap-3">
-                <svg className="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                Volgende
-              </span>
-            ) : 'Volgende'}
-          </button>
-          <p className="text-center text-sm text-gray-600">
-            Nog één stap: uw adres. U betaalt pas na het bezoek.
-          </p>
-        </form>
-      ) : (
-        <form onSubmit={handleSubmit} noValidate aria-busy={isSubmitting} className="space-y-5">
-          <p id="adres-hulp" className="text-base text-gray-700">Uw adres gebruiken we alleen om het bezoek in te plannen.</p>
-          <div>
-            <label htmlFor="adres" className={labelClass}>Straat en huisnummer</label>
-            <input
-              type="text" id="adres" name="adres" value={formData.adres}
-              onChange={handleChange} onBlur={handleBlur}
-              required aria-required="true" autoComplete="street-address"
-              className={inputClass('adres')} placeholder="Bijv. Stationsweg 12"
-              disabled={isSubmitting} {...aria('adres', 'adres-hulp')}
-            />
-            {fout('adres')}
-          </div>
+        <button type="submit" disabled={isSubmitting} className="btn-submit">
+          {isSubmitting ? (
+            <span className="flex items-center justify-center gap-3">
+              <svg className="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              Verstuur mijn aanvraag
+            </span>
+          ) : 'Verstuur mijn aanvraag'}
+        </button>
 
-          <div className="grid grid-cols-[8.5rem_1fr] gap-3">
-            <div>
-              <label htmlFor="postcode" className={labelClass}>Postcode</label>
-              <input
-                type="text" id="postcode" name="postcode" value={formData.postcode}
-                onChange={handleChange} onBlur={handleBlur}
-                required aria-required="true" autoComplete="postal-code" spellCheck={false} autoCapitalize="characters"
-                className={inputClass('postcode')} placeholder="2511 CV"
-                disabled={isSubmitting} {...aria('postcode')}
-              />
-            </div>
-            <div>
-              <label htmlFor="plaats" className={labelClass}>Woonplaats</label>
-              <input
-                type="text" id="plaats" name="plaats" value={formData.plaats}
-                onChange={handleChange} onBlur={handleBlur}
-                required aria-required="true" autoComplete="address-level2"
-                className={inputClass('plaats')} placeholder="Bijv. Den Haag"
-                disabled={isSubmitting} {...aria('plaats')}
-              />
-            </div>
-          </div>
-          {/* Fouten van het postcode/plaats-paar onder de rij, zodat de kolommen niet verspringen */}
-          {((touched.postcode && errors.postcode) || (touched.plaats && errors.plaats)) && (
-            <div className="-mt-3">
-              {fout('postcode')}
-              {fout('plaats')}
-            </div>
-          )}
-
-          <button type="submit" disabled={isSubmitting} className="btn-submit">
-            {isSubmitting ? (
-              <span className="flex items-center justify-center gap-3">
-                <svg className="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                Verstuur mijn aanvraag
-              </span>
-            ) : 'Verstuur mijn aanvraag'}
-          </button>
-
-          <button
-            type="button"
-            onClick={terugNaarStap1}
-            disabled={isSubmitting}
-            className="w-full py-3 text-base font-semibold text-gray-600 underline underline-offset-4 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 rounded-lg"
-          >
-            Terug naar mijn gegevens
-          </button>
-
-          <p className="text-center text-sm text-gray-600">
-            We bellen u meestal binnen een uur terug, alle dagen tussen {HOURS.OPEN} en {HOURS.CLOSE} uur.
-          </p>
-        </form>
-      )}
+        <p className="text-center text-sm text-gray-600">
+          We bellen u meestal binnen een uur terug, alle dagen tussen {HOURS.OPEN} en {HOURS.CLOSE} uur.
+        </p>
+      </form>
     </>
   )
 }

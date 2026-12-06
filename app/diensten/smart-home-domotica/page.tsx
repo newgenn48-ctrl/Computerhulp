@@ -12,7 +12,7 @@ import TestimonialsSection from '@/components/sections/TestimonialsSection'
 
 export const metadata: Metadata = {
   title: 'Smart home en domotica hulp aan huis | Rustig ingesteld',
-  description: `Slimme apparaten installeren? Hulp nodig met slimme verlichting, thermostaten of speakers? Wij komen bij u thuis in ${BUSINESS.REGION}. ${PRICING.TRAVEL} voorrijkosten. Bel nu.`,
+  description: `Slimme apparaten installeren? Hulp nodig met slimme verlichting of speakers? Wij komen bij u thuis in ${BUSINESS.REGION}. ${PRICING.TRAVEL} voorrijkosten. Bel nu.`,
 
   openGraph: {
     images: OG_IMAGE,
@@ -57,16 +57,12 @@ const faqData = {
   mainEntity: [
     { '@type': 'Question', name: 'Kunnen jullie slimme verlichting installeren?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, we installeren alle slimme verlichtingssystemen. We koppelen alles aan uw app en spraakassistent.' } },
     { '@type': 'Question', name: 'Helpen jullie ook met slimme speakers?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, we installeren en configureren alle slimme speakers en spraakassistenten. We koppelen al uw slimme apparaten.' } },
-    { '@type': 'Question', name: 'Kunnen jullie automatiseringen instellen?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, we maken slimme schema\'s en routines. Bijvoorbeeld: lichten aan bij zonsondergang, of verwarming omlaag als u weggaat.' } },
-    { '@type': 'Question', name: 'Welke slimme thermostaten installeren jullie?', acceptedAnswer: { '@type': 'Answer', text: 'We installeren alle slimme thermostaten. We zorgen dat alles perfect werkt met uw verwarmingssysteem.' } },
-    { '@type': 'Question', name: 'Kunnen jullie een slimme deurbel installeren?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, we installeren alle slimme deurbellen. We zorgen dat u via uw telefoon kunt zien en spreken met bezoekers.' } }
+    { '@type': 'Question', name: 'Kunnen jullie automatiseringen instellen?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, we maken slimme schema\'s en routines. Bijvoorbeeld: lichten aan bij zonsondergang, of verwarming omlaag als u weggaat.' } }
   ]
 }
 
 const services = [
   'Slimme verlichting installeren (Philips Hue, Ikea)',
-  'Slimme thermostaat aansluiten (Toon, Nest)',
-  'Videodeurbel installeren (Ring, Nest, Eufy)',
   'Slim deurslot koppelen',
   'Slimme speakers (Alexa, Google Home)',
   'Smart-tv installeren en koppelen',
@@ -76,9 +72,7 @@ const services = [
 const faqs = [
   { question: 'Kunnen jullie slimme verlichting installeren?', answer: 'Ja, we installeren alle slimme verlichtingssystemen. We koppelen alles aan uw app, maken groepen per kamer en stellen lichtscenes in.' },
   { question: 'Helpen jullie ook met slimme speakers?', answer: 'Ja, we installeren en configureren alle slimme speakers en spraakassistenten. We koppelen al uw slimme apparaten zodat u ze met uw stem kunt bedienen.' },
-  { question: 'Kunnen jullie automatiseringen instellen?', answer: 'Absoluut! We maken slimme schema\'s en routines. Bijvoorbeeld: lichten automatisch aan bij zonsondergang, of verwarming omlaag als u weggaat.' },
-  { question: 'Welke slimme thermostaten installeren jullie?', answer: 'We installeren alle slimme thermostaten. We zorgen dat alles perfect werkt met uw verwarmingssysteem.' },
-  { question: 'Kunnen jullie een slimme deurbel installeren?', answer: 'Ja, we installeren alle slimme deurbellen. We zorgen dat u via uw telefoon kunt zien en spreken met bezoekers.' }
+  { question: 'Kunnen jullie automatiseringen instellen?', answer: 'Absoluut! We maken slimme schema\'s en routines. Bijvoorbeeld: lichten automatisch aan bij zonsondergang, of verwarming omlaag als u weggaat.' }
 ]
 
 export default function SmartHomeDomoticaPage() {
@@ -97,7 +91,7 @@ export default function SmartHomeDomoticaPage() {
         eyebrow={<>Smart home · {BUSINESS.REGION}</>}
         title={<><span className="hero-highlight">Smart home</span> en domotica laten installeren</>}
         descriptions={[
-          <>Heeft u hulp nodig bij uw slimme apparaten? Verlichting, thermostaat, speaker of deurbel, we koppelen en configureren al uw slimme apparaten bij u thuis, <strong>alles in één app</strong>.</>,
+          <>Heeft u hulp nodig bij uw slimme apparaten? Verlichting of speaker, we koppelen en configureren al uw slimme apparaten bij u thuis, <strong>alles in één app</strong>.</>,
         ]}
         trustLine=""
         pills={[
@@ -170,7 +164,7 @@ export default function SmartHomeDomoticaPage() {
               geïnstalleerd: die klassen deden niets. De leesmaat komt nu van
               .body-copy, en twee alinea's onder elkaar krijgen weer lucht. */}
           <div className="body-copy text-gray-600 [&>p+p]:mt-4">
-            <p>Een slim huis begint met de juiste installatie. Of u nu slimme verlichting, een slimme thermostaat, beveiligingscamera&apos;s of een complete domotica-oplossing wilt, het kan overweldigend zijn om alles zelf te configureren en te koppelen.</p>
+            <p>Een slim huis begint met de juiste installatie. Of u nu slimme verlichting, beveiligingscamera&apos;s of een complete domotica-oplossing wilt, het kan overweldigend zijn om alles zelf te configureren en te koppelen.</p>
             <p>Onze HBO-studenten komen bij u thuis en zorgen dat al uw slimme apparaten perfect samenwerken. We koppelen alles aan uw smartphone, stellen spraakbesturing in via Google Home of Alexa, en maken handige automatiseringen. Zodat uw huis niet alleen slim is, maar ook makkelijk te bedienen.</p>
           </div>
         </div>

@@ -80,7 +80,7 @@ export default function TarievenPage() {
 
             <div className="px-6 sm:px-8 py-8 sm:py-10">
               <div className="text-center mb-8">
-                <div className="text-lg text-gray-700 font-medium">Minimaal 3 kwartier + voorrijkosten, alles bij elkaar vanaf {PRICING.MINIMUM_ALL_IN} {PRICING.VAT_NOTE}</div>
+                <div className="text-lg text-gray-700 font-medium">Minimaal 3 kwartier + voorrijkosten</div>
               </div>
 
               <div className="space-y-4 mb-8">
@@ -127,9 +127,7 @@ export default function TarievenPage() {
               <p className="body-copy text-gray-700 mb-6">
                 Wij rekenen {PRICING.PER_QUARTER} per kwartier, {PRICING.VAT_NOTE}, met een
                 minimum van {PRICING.MINIMUM_QUARTERS} kwartier. Daar komt {PRICING.TRAVEL} aan
-                voorrijkosten bij, één keer per bezoek en voor heel {BUSINESS.REGION}. Een bezoek
-                begint dus bij {PRICING.MINIMUM_ALL_IN} alles bij elkaar: {PRICING.MINIMUM_TOTAL} voor het
-                werk en {PRICING.TRAVEL} om bij u te komen. Duurt het langer, dan rekenen we per
+                voorrijkosten bij, één keer per bezoek en voor heel {BUSINESS.REGION}. Duurt het langer, dan rekenen we per
                 kwartier verder, zodat u nooit voor een heel uur betaalt als er een kwartier
                 overblijft.
               </p>

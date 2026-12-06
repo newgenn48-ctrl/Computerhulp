@@ -12,11 +12,11 @@ import TestimonialsSection from '@/components/sections/TestimonialsSection'
 
 export const metadata: Metadata = {
   title: 'Dataherstel en back-up aan huis | Foto’s en bestanden terug',
-  description: `Bestanden kwijt of harde schijf kapot? Wij redden uw data en maken backups aan huis in ${BUSINESS.REGION}. ${PRICING.TRAVEL} voorrijkosten. Bel ${BUSINESS.PHONE}.`,
+  description: `Bestanden kwijt? Wij redden uw data en maken backups aan huis in ${BUSINESS.REGION}. ${PRICING.TRAVEL} voorrijkosten. Bel ${BUSINESS.PHONE}.`,
   openGraph: {
     images: OG_IMAGE,
     title: 'Dataherstel en back-up aan huis',
-    description: `Bestanden kwijt of harde schijf kapot? Wij redden uw data en maken backups aan huis in ${BUSINESS.REGION}.`,
+    description: `Bestanden kwijt? Wij redden uw data en maken backups aan huis in ${BUSINESS.REGION}.`,
     type: 'website',
     url: 'https://computerhulpzh.nl/diensten/dataherstel-backup'},
   robots: { index: true, follow: true },
@@ -56,7 +56,6 @@ const faqData = {
   mainEntity: [
     { '@type': 'Question', name: 'Kunnen jullie mijn verwijderde bestanden terughalen?', acceptedAnswer: { '@type': 'Answer', text: 'In veel gevallen wel. Als bestanden recent zijn verwijderd en de schijf nog werkt, is de kans groot dat we ze kunnen herstellen.' } },
     { '@type': 'Question', name: 'Wat voor backupoplossingen bieden jullie?', acceptedAnswer: { '@type': 'Answer', text: 'We installeren automatische backups naar de cloud of naar een externe schijf. Zo bent u altijd beschermd.' } },
-    { '@type': 'Question', name: 'Kunnen jullie data van een kapotte harde schijf redden?', acceptedAnswer: { '@type': 'Answer', text: 'Vaak wel. We maken een diagnose en geven u een eerlijk advies over de mogelijkheden voordat we beginnen.' } },
     { '@type': 'Question', name: 'Hoe lang duurt dataherstel?', acceptedAnswer: { '@type': 'Answer', text: 'Dit hangt af van de situatie. Simpele recovery kan binnen een uur, complexere gevallen kunnen langer duren. We geven vooraf een inschatting.' } },
     { '@type': 'Question', name: 'Kunnen jullie mijn data overzetten naar een nieuwe computer?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, we zetten al uw bestanden, foto\'s, documenten en zelfs e-mail en programma-instellingen veilig over naar uw nieuwe computer.' } }
   ]
@@ -64,7 +63,6 @@ const faqData = {
 
 const services = [
   'Verwijderde bestanden terughalen',
-  'Data redden van kapotte harde schijf',
   'Verloren foto\'s en video\'s herstellen',
   'Automatische cloud-backup instellen (OneDrive, iCloud, Google Drive)',
   'Externe harde schijf als backup configureren',
@@ -76,7 +74,6 @@ const services = [
 const faqs = [
   { question: 'Kunnen jullie mijn verwijderde bestanden terughalen?', answer: 'In veel gevallen wel. Als bestanden recent zijn verwijderd en de schijf nog werkt, is de kans groot dat we ze kunnen herstellen. We maken eerst een diagnose voordat we beginnen.' },
   { question: 'Wat voor backupoplossingen bieden jullie?', answer: 'We installeren automatische backups naar de cloud of naar een externe schijf. We zorgen dat alles automatisch werkt zonder dat u er omkijken naar heeft.' },
-  { question: 'Kunnen jullie data van een kapotte harde schijf redden?', answer: 'Vaak wel. We maken een diagnose en geven u een eerlijk advies over de mogelijkheden. Bij ernstige fysieke schade verwijzen we door naar een gespecialiseerd data recovery lab.' },
   { question: 'Hoe lang duurt dataherstel?', answer: 'Dit hangt af van de situatie. Simpele recovery kan binnen een uur, complexere gevallen kunnen langer duren. We geven vooraf een inschatting.' },
   { question: 'Kunnen jullie mijn data overzetten naar een nieuwe computer?', answer: 'Ja, we zetten al uw bestanden, foto\'s, documenten en zelfs e-mail en programma-instellingen veilig over naar uw nieuwe computer.' }
 ]
@@ -97,7 +94,7 @@ export default function DataherstelBackupPage() {
         eyebrow={<>Dataherstel · {BUSINESS.REGION}</>}
         title={<><span className="hero-highlight">Dataherstel</span> en back-up aan huis</>}
         descriptions={[
-          <>Heeft u hulp nodig bij het terughalen van uw bestanden of foto's? Een defecte harde schijf, of een pc die niet meer opstart? We maken eerst een <strong>eerlijke diagnose</strong>: pas als herstel realistisch is, gaan we aan de slag.</>,
+          <>Heeft u hulp nodig bij het terughalen van uw bestanden of foto's? Of een pc die niet meer opstart? We maken eerst een <strong>eerlijke diagnose</strong>: pas als herstel realistisch is, gaan we aan de slag.</>,
         ]}
         trustLine=""
         pills={[
@@ -170,7 +167,7 @@ export default function DataherstelBackupPage() {
               geïnstalleerd: die klassen deden niets. De leesmaat komt nu van
               .body-copy, en twee alinea's onder elkaar krijgen weer lucht. */}
           <div className="body-copy text-gray-600 [&>p+p]:mt-4">
-            <p>Niets is zo vervelend als het verliezen van belangrijke bestanden, dierbare foto&apos;s of zakelijke documenten. Of uw harde schijf nu defect is geraakt, u per ongeluk bestanden heeft verwijderd, of uw computer niet meer opstart, er is vaak meer te redden dan u denkt.</p>
+            <p>Niets is zo vervelend als het verliezen van belangrijke bestanden, dierbare foto&apos;s of zakelijke documenten. Of u nu per ongeluk bestanden heeft verwijderd of uw computer niet meer opstart, er is vaak meer te redden dan u denkt.</p>
             <p>Onze HBO-studenten komen bij u thuis en maken een grondige diagnose. We zijn altijd eerlijk over de mogelijkheden voordat we beginnen. Daarnaast helpen we u met het opzetten van een betrouwbaar backupsysteem, zodat u in de toekomst nooit meer data kwijtraakt. We werken met zowel lokale backups als cloud-oplossingen.</p>
           </div>
         </div>

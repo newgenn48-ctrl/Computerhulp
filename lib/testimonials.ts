@@ -12,7 +12,8 @@ export interface Testimonial {
 
 /* ECHTE REVIEWS — overgenomen van het Trustpilot-profiel van dit bedrijf.
  * Bron: https://nl.trustpilot.com/review/computerhulpzh.nl
- * Eerst opgehaald op 2026-11-16 (4,8 over 41), bijgewerkt op 2026-12-03 (4,8 over 52).
+ * Eerst opgehaald op 2026-11-16 (4,8 over 41), bijgewerkt op 2026-12-03 (4,8 over 52)
+ * en op 2026-12-06 (4,8 over 53).
  *
  * Hiervoor stonden hier twaalf verzonnen testimonials met verzonnen namen,
  * plaatsen en datums. Die zijn vervangen omdat de echte reviews er zijn,
@@ -33,10 +34,29 @@ export interface Testimonial {
  * actueel en haalt deze onderhoudsklus weg. Zie de notitie onderaan.
  */
 export const TESTIMONIALS: Testimonial[] = [
-  /* Bijgewerkt op 2026-12-03: TrustScore 4,8 over 52 reviews. De negen
-   * hieronder zijn van 18 t/m 30 november. Eén review uit die periode staat er
-   * bewust niet bij: die gaat over tv-ondertiteling, en tv-werk biedt de
-   * eigenaar niet meer aan. */
+  /* Bijgewerkt op 2026-12-06: TrustScore 4,8 over 53 reviews. De drie
+   * bovenste zijn nieuw (30 nov t/m 6 dec). De review over tv-ondertiteling
+   * staat er nu wél bij: tv-werk hoort weer bij het aanbod (eigenaar, 6 dec:
+   * "tv werk doe ik maar geen reparaties"). De vijfsterrenreviews zonder
+   * tekst (mirelle, Wim Kamp, M.A. van Leeuwen) staan er niet bij. */
+  {
+    quote: 'Wat heeft Adam mij weer ontzettend goed geholpen met mijn PC problemen. Hij is een gentelman in in en voor z,n werk. Zeer klantvriendelijk, en zeer DESKUNDIG. Kortom Adam chapeau, en nogmaals dank voor jou deskundige hulp.',
+    name: 'Kees Kuipers',
+    initials: 'K',
+    date: '6 december 2026',
+  },
+  {
+    quote: 'Adam heeft rustig en snel geholpen met overzetten bestanden naar nieuwe laptop, licentie voor office verkocht en een advertentievrije browser geïnstalleerd. Hij kan mijn oude (lege) laptop gebruiken om iemand blij mee te maken. Veel dank!',
+    name: 'Sandra de Vries',
+    initials: 'S',
+    date: '3 december 2026',
+  },
+  {
+    quote: 'Ik ben heel blij met Adam, weer TV kunnen kijken met ondertiteling. Echt aanrader',
+    name: 'martha den otter',
+    initials: 'M',
+    date: '30 november 2026',
+  },
   {
     quote: 'Adam heeft ons geweldig goed geholpen. Bovendien een hele aardige man. Werkt heel snel en accuraat. Wij zijn heel tevreden.',
     name: 'J.m Huisman',

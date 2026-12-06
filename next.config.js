@@ -43,6 +43,8 @@ const nextConfig = {
       { source: '/diensten/tablet-smartphone-hulp', destination: '/diensten/smartphone-hulp-aan-huis', permanent: true },
       { source: '/diensten/televisie-radio', destination: '/diensten/tv-installatie', permanent: true },
       { source: '/diensten/persoonlijke-training', destination: '/diensten/computercursus-ouderen', permanent: true },
+      // Websites maken hoort niet meer bij het aanbod (besluit eigenaar 6 dec 2026, V-7)
+      { source: '/website-laten-maken', destination: '/diensten', permanent: true },
       ...villageRedirects,
     ]
   },

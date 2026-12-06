@@ -125,7 +125,7 @@ export const services = [
   {
     title: 'Smart Home',
     shortTitle: 'Smart home',
-    description: 'Slimme lampen, deurbel of speakers, wij koppelen alles en lossen storingen op.',
+    description: 'Slimme lampen of speakers, wij koppelen alles en lossen storingen op.',
     icon: 'lightbulb',
     image: '/dienst-smart-home.webp',
     imageWide: '/dienst-smart-home-16x9.webp',
@@ -134,8 +134,7 @@ export const services = [
     features: [
       'Smart-tv installeren en koppelen',
       'Slimme verlichting instellen',
-      'Slimme speakers instellen',
-      'Videodeurbel installeren'
+      'Slimme speakers instellen'
     ]
   },
   {
@@ -149,7 +148,6 @@ export const services = [
     slug: '/diensten/dataherstel-backup',
     features: [
       'Verwijderde bestanden terughalen',
-      'Bestanden redden van kapotte schijven',
       'Automatische back-up instellen',
       'Uw foto\'s en documenten veiligstellen'
     ]
