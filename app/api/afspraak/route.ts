@@ -355,7 +355,7 @@ Neem zo snel mogelijk contact op!
                   <ul>
                     <li>We bellen u om uw probleem te bespreken</li>
                     <li>Samen plannen we een afspraak in</li>
-                    <li>Onze HBO-student komt bij u thuis</li>
+                    <li>Uw computerhulp komt bij u thuis</li>
                   </ul>
                 </div>
 
@@ -386,7 +386,7 @@ Bedankt voor uw hulpvraag. We bellen u meestal binnen een uur (tussen ${HOURS.OP
 Wat gebeurt er nu?
 - We bellen u om uw probleem te bespreken
 - Samen plannen we een afspraak in
-- Onze HBO-student komt bij u thuis
+- Uw computerhulp komt bij u thuis
 
 Spoed? Bel ons direct op ${BUSINESS.PHONE}
 We zijn bereikbaar van ${HOURS.LABEL}.
