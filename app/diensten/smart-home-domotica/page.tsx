@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: OG_IMAGE,
     title: 'Smart home en domotica hulp aan huis',
-    description: `Slimme apparaten installeren? Hulp nodig met slimme verlichting of speakers? We komen bij u thuis in ${BUSINESS.REGION}. Meestal binnen 24 uur geholpen.`,
+    description: `Slimme apparaten installeren? Hulp nodig met slimme verlichting of speakers? We komen bij u thuis in ${BUSINESS.REGION}. Vaak op dezelfde dag of de volgende dag, met flexibele afspraken.`,
     type: 'website',
     url: 'https://computerhulpzh.nl/diensten/smart-home-domotica'},
   alternates: {
@@ -88,7 +88,7 @@ export default function SmartHomeDomoticaPage() {
         imageLooseMobile="/dienst-smart-home-los.webp"
         imageAlt="Student stelt de slimme thermostaat in terwijl de bewoner meekijkt"
         ariaLabel="Smart home aan huis hero"
-        eyebrow={<>Smart home · {BUSINESS.REGION}</>}
+        eyebrow={<>Smart home · <span className="whitespace-nowrap">{BUSINESS.REGION}</span></>}
         title={<><span className="hero-highlight">Smart home</span> en domotica laten installeren</>}
         descriptions={[
           <>Heeft u hulp nodig bij uw slimme apparaten? Verlichting of speaker, we koppelen en configureren al uw slimme apparaten bij u thuis, <strong>alles in één app</strong>.</>,
@@ -98,6 +98,7 @@ export default function SmartHomeDomoticaPage() {
           { icon: 'money', label: 'Betaalbare tarieven' },
           { icon: 'book', label: 'IT-studenten uit de regio' },
           { icon: 'check', label: '7 dagen per week' },
+          { icon: 'clock', label: 'Vaak vandaag of morgen geholpen' },
         ]}
       />
 
@@ -159,13 +160,13 @@ export default function SmartHomeDomoticaPage() {
       {/* SEO Content */}
       <section className="py-12 lg:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="content-title mb-4">Smart home installatie door een HBO-student</h2>
+          <h2 className="content-title mb-4">Smart home installatie door een HBO ICT-student</h2>
           {/* Hier stond `prose prose-lg`, maar de typography-plugin is niet
               geïnstalleerd: die klassen deden niets. De leesmaat komt nu van
               .body-copy, en twee alinea's onder elkaar krijgen weer lucht. */}
           <div className="body-copy text-gray-600 [&>p+p]:mt-4">
             <p>Een slim huis begint met de juiste installatie. Of u nu slimme verlichting, beveiligingscamera&apos;s of een complete domotica-oplossing wilt, het kan overweldigend zijn om alles zelf te configureren en te koppelen.</p>
-            <p>Onze HBO-studenten komen bij u thuis en zorgen dat al uw slimme apparaten perfect samenwerken. We koppelen alles aan uw smartphone, stellen spraakbesturing in via Google Home of Alexa, en maken handige automatiseringen. Zodat uw huis niet alleen slim is, maar ook makkelijk te bedienen.</p>
+            <p>Onze HBO ICT-studenten komen bij u thuis en zorgen dat al uw slimme apparaten perfect samenwerken. We koppelen alles aan uw smartphone, stellen spraakbesturing in via Google Home of Alexa, en maken handige automatiseringen. Zodat uw huis niet alleen slim is, maar ook makkelijk te bedienen.</p>
           </div>
         </div>
       </section>

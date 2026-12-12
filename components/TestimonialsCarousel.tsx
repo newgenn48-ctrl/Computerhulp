@@ -201,10 +201,6 @@ function TestimonialsCarouselInner({ testimonials }: TestimonialsCarouselProps) 
           <Icon name="chevron-left" className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
         </button>
 
-        <span className="sm:hidden text-center font-semibold tabular-nums whitespace-nowrap">
-          {Math.min(activeIdx + 1, testimonials.length)} van {testimonials.length}
-        </span>
-
         <div className="hidden sm:flex gap-1">
           {testimonials.map((_, idx) => (
             <button

@@ -24,12 +24,12 @@ const ALL_TOPICS = [
 
 export const metadata: Metadata = {
   title: 'Alle computerhulpdiensten aan huis | Overzicht',
-  description: `Alle computerhulpdiensten aan huis: laptop, wifi, printer, e-mail, smartphone, tv en smart home. Meestal binnen 24 uur, ${PRICING.TRAVEL} voorrijkosten. Bel ${BUSINESS.PHONE}.`,
+  description: `Alle computerhulpdiensten aan huis: laptop, wifi, printer, e-mail, smartphone, tv en smart home. Vaak op dezelfde dag of de volgende dag, ${PRICING.TRAVEL} voorrijkosten. Bel ${BUSINESS.PHONE}.`,
 
   openGraph: {
     images: OG_IMAGE,
     title: 'Alle computerhulpdiensten aan huis',
-    description: `Computerhulp aan huis in ${BUSINESS.REGION}. Van laptophulp tot smarthome-installatie. Meestal binnen 24 uur.`,
+    description: `Computerhulp aan huis in ${BUSINESS.REGION}. Van laptophulp tot smarthome-installatie. Hulp komt vaak op dezelfde dag of de volgende dag, met flexibele afspraken.`,
     type: 'website',
     url: 'https://computerhulpzh.nl/diensten'},
   robots: {
@@ -93,7 +93,7 @@ export default function DienstenPage() {
           <HeroPhoto
             src="/hero-tafel.webp"
             desktopOnly
-            alt="HBO-student legt aan de keukentafel iets uit op de laptop aan een oudere klant"
+            alt="HBO ICT-student legt aan de keukentafel iets uit op de laptop aan een oudere klant"
           />
           {/* Geen waas meer op de telefoon: daar is geen achtergrondfoto om
               te dempen, de sectie is er zelf al wit. */}
@@ -103,7 +103,7 @@ export default function DienstenPage() {
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-32 pb-16 lg:pb-20">
           <div className="max-w-2xl">
-            <p className="section-eyebrow">Alle diensten · Zuid-Holland</p>
+            <p className="section-eyebrow">Alle diensten · <span className="whitespace-nowrap">Zuid-Holland</span></p>
             <h1 className="section-title-lg">
               Waar wij u thuis mee helpen
             </h1>
@@ -129,7 +129,7 @@ export default function DienstenPage() {
                 dezelfde foto de achtergrond hierboven. */}
             <Image
               src="/hero-tafel-los.webp"
-              alt="HBO-student legt aan de keukentafel iets uit op de laptop aan een oudere klant"
+              alt="HBO ICT-student legt aan de keukentafel iets uit op de laptop aan een oudere klant"
               width={1000}
               height={750}
               sizes="100vw"
@@ -237,10 +237,10 @@ export default function DienstenPage() {
               Zoekt u betrouwbare <strong>computerhulp aan huis</strong>? We helpen particulieren en kleine ondernemers in heel {BUSINESS.REGION} met alles rondom hun apparaten. Van computer- en laptophulp tot wifi-installatie, van printerproblemen tot smart-home-oplossingen.
             </p>
             <p className="body-copy text-gray-700 mb-4">
-              Onze HBO-studenten komen bij u thuis en lossen uw technische probleem ter plekke op. Trage computer, internetproblemen, e-mailinstellingen of smartphone-hulp, we helpen vakkundig en persoonlijk, in gewone taal.
+              Onze HBO ICT-studenten komen bij u thuis en helpen u ter plekke met uw technische probleem. Trage computer, internetproblemen, e-mailinstellingen of smartphone-hulp, we helpen vakkundig en persoonlijk, in gewone taal.
             </p>
             <p className="body-copy text-gray-700">
-              Elke dienst voor hetzelfde transparante tarief van {PRICING.PER_QUARTER} per kwartier, met slechts {PRICING.TRAVEL} voorrijkosten. Bel <a href={BUSINESS.PHONE_HREF} translate="no" className="text-link whitespace-nowrap">{BUSINESS.PHONE}</a> en we komen meestal binnen 24 uur bij u langs.
+              Elke dienst voor hetzelfde transparante tarief van {PRICING.PER_QUARTER} per kwartier, met slechts {PRICING.TRAVEL} voorrijkosten. Bel <a href={BUSINESS.PHONE_HREF} translate="no" className="text-link whitespace-nowrap">{BUSINESS.PHONE}</a> en we komen bij u langs.
             </p>
           </div>
         </div>

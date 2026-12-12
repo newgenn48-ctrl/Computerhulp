@@ -15,10 +15,10 @@ import TestimonialsSection from '@/components/sections/TestimonialsSection'
 
 export const metadata: Metadata = {
   title: 'Smartphone- en tablethulp aan huis | Rustig uitgelegd',
-  description: `Smartphone- en tablethulp aan huis in ${BUSINESS.REGION}: toestel instellen, foto’s en contacten overzetten, apps en videobellen. Meestal binnen 24 uur bij u thuis.`,
+  description: `Smartphone- en tablethulp aan huis in ${BUSINESS.REGION}: toestel instellen, foto’s en contacten overzetten, apps en videobellen. Vaak op dezelfde dag of de volgende dag bij u thuis.`,
   openGraph: {
-    title: 'Smartphone- en tablethulp aan huis | HBO-student aan huis',
-    description: `Smartphone hulp aan huis in ${BUSINESS.REGION}: uw HBO-student aan huis. Meestal binnen 24 uur bij u thuis. ${PRICING.TRAVEL} voorrijkosten. ${PRICING.PER_QUARTER} per kwartier.`,
+    title: 'Smartphone- en tablethulp aan huis | HBO ICT-student aan huis',
+    description: `Smartphone hulp aan huis in ${BUSINESS.REGION}: uw HBO ICT-student aan huis. Vaak op dezelfde dag of de volgende dag bij u thuis. ${PRICING.TRAVEL} voorrijkosten. ${PRICING.PER_QUARTER} per kwartier.`,
     type: 'website',
     url: 'https://computerhulpzh.nl/diensten/smartphone-hulp-aan-huis',
     siteName: 'Computerhulp Zuid-Holland',
@@ -71,7 +71,7 @@ const faqData = {
     { '@type': 'Question', name: `Helpen jullie met Android én met iPhone?`, acceptedAnswer: { '@type': 'Answer', text: `Allebei. Android, iPhone of een ander merk, telefoon of tablet: we kennen alle systemen en leggen de verschillen rustig uit.` } },
     { '@type': 'Question', name: `Kunnen jullie videobellen instellen?`, acceptedAnswer: { '@type': 'Answer', text: `Ja. We installeren WhatsApp of een ander programma om te beeldbellen, koppelen de contacten en oefenen het samen, zodat u het daarna zelf kunt.` } },
     { '@type': 'Question', name: `Kunnen jullie apps installeren en uitleggen?`, acceptedAnswer: { '@type': 'Answer', text: `Ja, en alleen de apps die ú nodig heeft. We laten zien hoe ze werken, en herhalen het gerust nog een keer.` } },
-    { '@type': 'Question', name: `Wat kost smartphone- of tablethulp aan huis?`, acceptedAnswer: { '@type': 'Answer', text: `We rekenen ${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier (${PRICING.MINIMUM_TOTAL}). Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. U betaalt achteraf, via pin, contant of Tikkie.` } },
+    { '@type': 'Question', name: `Wat kost smartphone- of tablethulp aan huis?`, acceptedAnswer: { '@type': 'Answer', text: `We rekenen ${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier. Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. U betaalt achteraf, via pin, contant of Tikkie.` } },
   ]
 }
 
@@ -119,7 +119,7 @@ export default function SmartphoneHulpAanHuisPage() {
         imageLooseMobile="/dienst-tablet-smartphone-los.webp"
         imageAlt="Student wijst iets aan op de tablet van een oudere vrouw"
         ariaLabel="Smartphone- en tablethulp aan huis hero"
-        eyebrow={<>Telefoon en tablet · {BUSINESS.REGION}</>}
+        eyebrow={<>Telefoon en tablet · <span className="whitespace-nowrap">{BUSINESS.REGION}</span></>}
         title={<><span className="hero-highlight">Smartphonehulp</span> en tablethulp aan huis</>}
         descriptions={[
           <>Heeft u hulp nodig bij uw telefoon of tablet? Een nieuw toestel instellen, contacten en foto’s overzetten, videobellen met de kleinkinderen of een app die niet werkt? We regelen het bij u thuis, <strong>voor elk merk telefoon of tablet</strong>.</>,
@@ -129,6 +129,7 @@ export default function SmartphoneHulpAanHuisPage() {
           { icon: 'money', label: 'Betaalbare tarieven' },
           { icon: 'book', label: 'IT-studenten uit de regio' },
           { icon: 'check', label: '7 dagen per week' },
+          { icon: 'clock', label: 'Vaak vandaag of morgen geholpen' },
         ]}
       />
 
@@ -139,7 +140,7 @@ export default function SmartphoneHulpAanHuisPage() {
           <div className="text-center mb-10">
             <p className="section-eyebrow">Onze hulp</p>
             <h2 className="section-title">Wat wij voor u doen</h2>
-            <p className="section-subtitle">Telefoon- en tabletklussen die we dagelijks doen, bij u thuis.</p>
+            <p className="section-subtitle">Telefoon- en tabletklussen die we doen, bij u thuis.</p>
           </div>
           <div className="card-bezel max-w-3xl mx-auto">
             <div className="card-bezel-inner p-6 sm:p-8">
@@ -224,7 +225,7 @@ export default function SmartphoneHulpAanHuisPage() {
                 <div className="relative h-80 lg:h-96 rounded-2xl overflow-hidden shadow-xl mb-8">
                   <Image
                     src="/comfort-tafel.webp"
-                    alt="HBO-student legt aan de keukentafel iets uit op de laptop aan een oudere vrouw"
+                    alt="HBO ICT-student legt aan de keukentafel iets uit op de laptop aan een oudere vrouw"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -265,7 +266,7 @@ export default function SmartphoneHulpAanHuisPage() {
               { q: `Helpen jullie met Android én met iPhone?`, a: `Allebei. Android, iPhone of een ander merk, telefoon of tablet: we kennen alle systemen en leggen de verschillen rustig uit.` },
               { q: `Kunnen jullie videobellen instellen?`, a: `Ja. We installeren WhatsApp of een ander programma om te beeldbellen, koppelen de contacten en oefenen het samen, zodat u het daarna zelf kunt.` },
               { q: `Kunnen jullie apps installeren en uitleggen?`, a: `Ja, en alleen de apps die ú nodig heeft. We laten zien hoe ze werken, en herhalen het gerust nog een keer.` },
-              { q: `Wat kost smartphone- of tablethulp aan huis?`, a: `We rekenen ${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier (${PRICING.MINIMUM_TOTAL}). Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. U betaalt achteraf, via pin, contant of Tikkie.` },
+              { q: `Wat kost smartphone- of tablethulp aan huis?`, a: `We rekenen ${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier. Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. U betaalt achteraf, via pin, contant of Tikkie.` },
             ].map((faq, idx) => (
               <details key={idx} className="group faq-item">
                 <summary className="faq-summary">

@@ -23,11 +23,11 @@ import { hubRegions, regionWithArticle } from '@/lib/regions'
 import TestimonialsSection from '@/components/sections/TestimonialsSection'
 
 export const metadata: Metadata = {
-  title: 'Computerhulp aan huis | Meestal binnen 24 uur bij u thuis',
-  description: `Computerhulp aan huis in heel ${BUSINESS.REGION}: computer, laptop, printer, wifi, tablet en telefoon. Meestal binnen 24 uur, geen abonnement. Bel ${BUSINESS.PHONE}.`,
+  title: 'Computerhulp aan huis | Vaak op dezelfde dag of de volgende dag bij u thuis',
+  description: `Computerhulp aan huis in heel ${BUSINESS.REGION}: computer, laptop, printer, wifi, tablet en telefoon. Vaak op dezelfde dag of de volgende dag, geen abonnement. Bel ${BUSINESS.PHONE}.`,
   openGraph: {
     images: OG_IMAGE,
-    title: 'Computerhulp aan huis | Meestal binnen 24 uur bij u thuis',
+    title: 'Computerhulp aan huis | Vaak op dezelfde dag of de volgende dag bij u thuis',
     description: `Computer, laptop, printer, wifi, tablet of tv: opgelost bij u thuis in ${BUSINESS.REGION}. Bel ${BUSINESS.PHONE}.`,
     type: 'website',
     url: `${BUSINESS.URL}/computerhulp-aan-huis`,
@@ -79,7 +79,7 @@ const structuredData = {
       '@id': `${BUSINESS.URL}/computerhulp-aan-huis#service`,
       serviceType: 'Computerhulp aan huis',
       name: 'Computerhulp aan huis',
-      description: `Computerhulp aan huis in heel ${BUSINESS.REGION}. Een HBO-student komt meestal binnen 24 uur bij u thuis voor computer, laptop, printer, wifi, smartphone, tablet, tv, e-mail en smart home.`,
+      description: `Computerhulp aan huis in heel ${BUSINESS.REGION}. Een HBO ICT-student komt vaak op dezelfde dag of de volgende dag bij u thuis voor computer, laptop, printer, wifi, smartphone, tablet, tv, e-mail en smart home.`,
       url: `${BUSINESS.URL}/computerhulp-aan-huis`,
       provider: { '@id': BUSINESS_ENTITY_ID },
       offers: {
@@ -97,8 +97,7 @@ const structuredData = {
             unitCode: 'MIN',
             unitText: 'minuten',
           },
-          minPrice: String(PRICING.MINIMUM_TOTAL_NUM),
-          description: `Minimaal 3 kwartier (${PRICING.MINIMUM_TOTAL} totaal)`,
+          description: 'Minimaal 3 kwartier',
         },
         seller: { '@id': BUSINESS_ENTITY_ID },
       },
@@ -116,15 +115,11 @@ const structuredData = {
 const faqItems = [
   {
     q: 'Wat is computerhulp aan huis precies?',
-    a: 'Een HBO-student komt bij u thuis om uw computer, laptop, printer, wifi, smartphone, tablet, tv of smart home in orde te maken of in te stellen. U hoeft nergens naartoe en niets te sjouwen; wij nemen kabels en gereedschap mee.',
+    a: 'Een HBO ICT-student komt bij u thuis om uw computer, laptop, printer, wifi, smartphone, tablet, tv of smart home in orde te maken of in te stellen. U hoeft nergens naartoe en niets te sjouwen; wij nemen kabels en gereedschap mee.',
   },
   {
     q: 'Moet ik iets voorbereiden?',
     a: 'Nee. Heeft u wachtwoorden nodig, leg die dan alvast klaar: u typt ze zelf in, wij schrijven niets op en nemen niets mee. Zet het apparaat waar het om gaat op de plek waar u het normaal gebruikt. Verder regelen wij het.',
-  },
-  {
-    q: 'Nemen jullie mijn computer mee?',
-    a: 'Bijna nooit. We werken bij u thuis en lossen het daar op. Alleen bij een enkele hardwarefout overleggen we of een werkplaats zinvol is; dat gebeurt nooit zonder uw akkoord.',
   },
   {
     q: 'Wat als het probleem niet ter plekke opgelost kan worden?',
@@ -185,7 +180,7 @@ const REGIONS_WITHOUT_PAGE = REGIONS.filter((r) => !r.slug).map((r) => regionWit
 export default function ComputerhulpAanHuisPage() {
   const voordelen = [
     { title: 'Gewoon thuis blijven', desc: `U hoeft nergens naartoe, wij komen bij u thuis in heel ${BUSINESS.REGION}.` },
-    { title: 'Snel geregeld', desc: 'Meestal is het probleem in één bezoek opgelost, vaak binnen 24 uur na uw telefoontje.' },
+    { title: 'Snel geregeld', desc: 'De meeste problemen worden binnen de minimale afname opgelost.' },
     { title: 'Rustige uitleg', desc: 'We nemen de tijd om alles duidelijk uit te leggen, in gewone taal.' },
     { title: `${PRICING.TRAVEL} voorrijkosten`, desc: `In ${cityCount} plaatsen in ${BUSINESS.REGION}, zonder toeslag voor avond of weekend.` },
   ]
@@ -197,17 +192,17 @@ export default function ComputerhulpAanHuisPage() {
 
       <Hero
         pills={[
-          { icon: 'academic-cap', label: 'Betrouwbare HBO-studenten' },
           { icon: 'check', label: 'Betalen pas achteraf' },
           { icon: 'calendar', label: '7 dagen per week' },
+          { icon: 'clock', label: 'Vaak vandaag of morgen geholpen' },
         ]}
         imageSrc="/hero-tafel.webp"
         imageLooseMobile="/hero-tafel-los.webp"
-        imageAlt={`HBO-student legt aan de keukentafel iets uit op de laptop aan een oudere klant in ${BUSINESS.REGION}`}
+        imageAlt={`HBO ICT-student legt aan de keukentafel iets uit op de laptop aan een oudere klant in ${BUSINESS.REGION}`}
         eyebrow={`In heel ${BUSINESS.REGION}`}
         title={<>Computerhulp <span className="hero-highlight">aan huis</span></>}
         descriptions={[
-          <>Heeft u hulp nodig bij uw computer, printer, internet, e-mail, tablet of telefoon? Een geduldige HBO IT-student komt bij u thuis in heel {BUSINESS.REGION}, lost het op en legt het rustig uit. <strong>Meestal binnen 24 uur.</strong></>,
+          <>Heeft u hulp nodig bij uw computer, printer, internet, e-mail, tablet of telefoon? Een geduldige HBO ICT-student komt bij u thuis in heel {BUSINESS.REGION} en legt het rustig uit.</>,
         ]}
         trustLine=""
       />
@@ -220,14 +215,11 @@ export default function ComputerhulpAanHuisPage() {
         limitServices={6}
         showAllButton={true}
       />
-      <ComfortSection variant="computerhulp" />
-
-      {/* Prijs direct na de diensten: dat is de volgorde waarin
-          mensen het vragen, en zonder dit blok stond er nergens
-          boven de FAQ een bedrag. */}
+      <PricingSection />
 
       <TestimonialsSection testimonials={HUB_TESTIMONIALS} />
-      <PricingSection />
+      <ComfortSection variant="computerhulp" />
+
 
       <HowItWorksSection />
 
@@ -244,10 +236,10 @@ export default function ComputerhulpAanHuisPage() {
               </h2>
               <div className="space-y-6 text-lg text-gray-600 leading-relaxed">
                 <p>
-                  <strong className="text-gray-900">Computerhulp aan huis</strong> betekent dat u niets hoeft te sjouwen en niets hoeft uit te leggen aan een helpdesk. U belt of vult het formulier in, vertelt in uw eigen woorden wat er niet werkt, en wij geven meteen een inschatting van de tijd en de kosten. Soms lossen we een kleine vraag al aan de telefoon op.
+                  <strong className="text-gray-900">Computerhulp aan huis</strong> betekent dat u niets hoeft te sjouwen en niets hoeft uit te leggen aan een helpdesk. U belt of vult het formulier in, vertelt in uw eigen woorden wat er niet werkt, en wij geven meteen een inschatting van de tijd en de kosten. Soms helpen we een kleine vraag al aan de telefoon.
                 </p>
                 <p>
-                  Daarna komt een HBO-student bij u langs, met kabels, adapters en gereedschap in de tas. We werken op uw eigen apparaat, op de plek waar het normaal staat, en vertellen ondertussen wat we doen. Een gemiddeld bezoek duurt meestal drie kwartier, soms vier. Aan het eind probeert u het zelf terwijl wij meekijken, en schrijven we de belangrijkste stappen desgewenst voor u op.
+                  Daarna komt een HBO ICT-student bij u langs, met kabels, adapters en gereedschap in de tas. We werken op uw eigen apparaat, op de plek waar het normaal staat, en vertellen ondertussen wat we doen. Een gemiddeld bezoek duurt meestal drie kwartier, soms vier. Aan het eind probeert u het zelf terwijl wij meekijken, en schrijven we de belangrijkste stappen desgewenst voor u op.
                 </p>
                 <p>
                   De vragen die we in {BUSINESS.REGION} het vaakst krijgen: een computer die traag is geworden, een printer die na een update niet meer wil, wifi die in de slaapkamer of de tuin wegvalt, e-mail waar u niet meer in komt, rare meldingen op het scherm, een nieuwe laptop, tablet of telefoon die ingericht moet worden, Netflix dat het niet doet op de televisie, en videobellen met de kleinkinderen. Zie ook <Link href="/diensten/computer-laptop-hulp" className="text-blue-700 font-semibold hover:underline">computer- en laptophulp</Link>, <Link href="/diensten/wifi-internet-hulp" className="text-blue-700 font-semibold hover:underline">wifi en internet</Link> en <Link href="/diensten/tv-installatie" className="text-blue-700 font-semibold hover:underline">tv-installatie</Link>.
@@ -283,7 +275,7 @@ export default function ComputerhulpAanHuisPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 panel panel-pad">
           <h2 id="regio-heading" className="section-title">Computerhulp in heel {BUSINESS.REGION}</h2>
           <p className="section-subtitle mb-8">
-            Wij komen in {cityCount} plaatsen in {BUSINESS.REGION}, van de kust tot het Groene Hart. Waar u ook woont, voorrijden kost {PRICING.TRAVEL} en we zijn er meestal binnen 24 uur.
+            Wij komen in {cityCount} plaatsen in {BUSINESS.REGION}, van de kust tot het Groene Hart. Waar u ook woont, voorrijden kost {PRICING.TRAVEL}.
           </p>
           <ul className="flex flex-wrap gap-3">
             {REGIONS_WITH_PAGE.map((r) => (
@@ -348,9 +340,6 @@ export default function ComputerhulpAanHuisPage() {
             </span>
             <span className="flex items-center gap-2">
               <Icon name="check-circle" className="w-4 h-4 text-blue-200" aria-hidden="true" />Ook avonden tot {HOURS.CLOSE}
-            </span>
-            <span className="flex items-center gap-2">
-              <Icon name="check-circle" className="w-4 h-4 text-blue-200" aria-hidden="true" />Meestal binnen 24 uur geholpen
             </span>
           </div>
         </div>

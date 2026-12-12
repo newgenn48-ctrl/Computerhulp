@@ -25,12 +25,12 @@ import TestimonialsSection from '@/components/sections/TestimonialsSection'
 export const metadata: Metadata = {
   // Homepage richt zich op merk + regio; de hub /computerhulp-aan-huis is de enige doelpagina
   // voor 'computerhulp aan huis' (beide stonden op hetzelfde zoekwoord en hielden elkaar laag).
-  title: `Computerhulp ${BUSINESS.REGION} | Aan huis, meestal binnen 24 uur`,
-  description: `Computerproblemen? Computerhulp aan huis in ${BUSINESS.REGION}. Laptop, wifi, printer en meer. Meestal binnen 24 uur, ${PRICING.TRAVEL} voorrijkosten. Bel ${BUSINESS.PHONE}.`,
+  title: `Computerhulp ${BUSINESS.REGION} | Aan huis, vaak op dezelfde dag of de volgende dag, met flexibele afspraken`,
+  description: `Computerproblemen? Computerhulp aan huis in ${BUSINESS.REGION}. Laptop, wifi, printer en meer. Vaak op dezelfde dag of de volgende dag, ${PRICING.TRAVEL} voorrijkosten. Bel ${BUSINESS.PHONE}.`,
   openGraph: {
     images: OG_IMAGE,
-    title: `Computerhulp aan huis ${BUSINESS.REGION} | Meestal binnen 24 uur`,
-    description: `Computerproblemen? Computerhulp aan huis in ${BUSINESS.REGION}. Laptop, wifi, printer en meer. Meestal binnen 24 uur, ${PRICING.TRAVEL} voorrijkosten. Bel ${BUSINESS.PHONE}.`,
+    title: `Computerhulp aan huis ${BUSINESS.REGION} | Vaak op dezelfde dag of de volgende dag`,
+    description: `Computerproblemen? Computerhulp aan huis in ${BUSINESS.REGION}. Laptop, wifi, printer en meer. Vaak op dezelfde dag of de volgende dag, ${PRICING.TRAVEL} voorrijkosten. Bel ${BUSINESS.PHONE}.`,
     type: 'website',
     url: BUSINESS.URL,
     siteName: BUSINESS.NAME,
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
 const faqItems = [
   {
     q: 'Hoe snel kunnen jullie langskomen?',
-    a: 'Meestal staan we binnen een dag bij u aan de deur. Heeft u haast? Dan proberen we vaak nog dezelfde dag langs te komen. We zijn elke dag bereikbaar, ook in de avond.',
+    a: 'Hulp komt vaak op dezelfde dag of de volgende dag, met flexibele afspraken. Heeft u haast? Dan proberen we vaak nog dezelfde dag langs te komen. We zijn elke dag bereikbaar, ook in de avond.',
   },
   {
     q: 'Wat kost het?',
@@ -72,7 +72,7 @@ const faqItems = [
   },
   {
     q: 'Moet ik iets voorbereiden?',
-    a: 'Nee hoor, daar hoeft u zich geen zorgen over te maken. Heeft u wachtwoorden nodig, leg die dan alvast klaar: u typt ze zelf in, wij schrijven niets op en nemen niets mee. Verder brengen wij alles mee wat nodig is.',
+    a: 'Nee hoor. Heeft u wachtwoorden nodig, leg die dan alvast klaar: u typt ze zelf in, wij schrijven niets op en nemen niets mee. Verder brengen wij alles mee wat nodig is.',
   },
 ]
 
@@ -141,7 +141,7 @@ const serviceData = {
   serviceType: 'Computerhulp aan huis',
   provider: { '@id': BUSINESS_ENTITY_ID },
   areaServed: { '@type': 'State', name: BUSINESS.REGION },
-  description: `Professionele computerhulp aan huis voor particulieren en kleine ondernemers in ${BUSINESS.REGION}. Wij lossen computer, laptop, printer, wifi en andere IT-problemen snel en vakkundig op.`,
+  description: `Professionele computerhulp aan huis voor particulieren en kleine ondernemers in ${BUSINESS.REGION}. Wij helpen bij computer, laptop, printer, wifi en andere IT-problemen, vakkundig en rustig.`,
   offers: {
     '@type': 'Offer',
     price: String(PRICING.PER_QUARTER_NUM),
@@ -196,20 +196,20 @@ export default function HomePage() {
 
       <Hero
         pills={[
-          { icon: 'academic-cap', label: 'Betrouwbare HBO-studenten' },
           { icon: 'check', label: 'Betalen pas achteraf' },
           { icon: 'calendar', label: '7 dagen per week' },
+          { icon: 'clock', label: 'Vaak vandaag of morgen geholpen' },
         ]}
         imageSrc="/hero-tafel.webp"
         imageLooseMobile="/hero-tafel-los.webp"
-        imageAlt={`HBO-student legt aan de keukentafel iets uit op de laptop aan een oudere klant in ${BUSINESS.REGION}`}
+        imageAlt={`HBO ICT-student legt aan de keukentafel iets uit op de laptop aan een oudere klant in ${BUSINESS.REGION}`}
         ariaLabel={`${BUSINESS.NAME} hero`}
         eyebrow={`In heel ${BUSINESS.REGION}`}
         title={<>Computerhulp <span className="hero-highlight">aan huis</span> in Zuid-Holland</>}
         descriptions={[
           // Korter gemaakt (4 dec 2026): 31 woorden werden 20, en "HBO" staat
           // al in het eerste voordeel onder de knoppen.
-          <>Computer, printer, wifi of telefoon? Een geduldige IT-student komt bij u thuis, lost het op en legt het rustig uit. <strong>Meestal binnen 24 uur.</strong></>,
+          <>Computer, printer, wifi of telefoon? Een geduldige IT-student komt bij u thuis en legt het rustig uit.</>,
         ]}
         trustLine=""
       />
@@ -258,7 +258,7 @@ export default function HomePage() {
               </h2>
               <div className="space-y-5 text-lg">
                 <p className="body-copy text-gray-700">
-                  {BUSINESS.NAME} is een kleine, lokale dienst: één telefoonnummer voor computer, telefoon, tablet, printer en wifi. Een HBO-student komt bij u thuis, of u nu in <Link href="/computerhulp-aan-huis-den-haag" className="text-link">Den Haag</Link>, <Link href="/computerhulp-aan-huis-rotterdam" className="text-link">Rotterdam</Link>, <Link href="/computerhulp-aan-huis-leiden" className="text-link">Leiden</Link>, <Link href="/computerhulp-aan-huis-delft" className="text-link">Delft</Link>, <Link href="/computerhulp-aan-huis-zoetermeer" className="text-link">Zoetermeer</Link> of <Link href="/computerhulp-aan-huis-dordrecht" className="text-link">Dordrecht</Link> woont, of in een van de dorpen daartussen.
+                  {BUSINESS.NAME} is een kleine, lokale dienst: één telefoonnummer voor computer, telefoon, tablet, printer en wifi. Een HBO ICT-student komt bij u thuis, of u nu in <Link href="/computerhulp-aan-huis-den-haag" className="text-link">Den Haag</Link>, <Link href="/computerhulp-aan-huis-rotterdam" className="text-link">Rotterdam</Link>, <Link href="/computerhulp-aan-huis-leiden" className="text-link">Leiden</Link>, <Link href="/computerhulp-aan-huis-delft" className="text-link">Delft</Link>, <Link href="/computerhulp-aan-huis-zoetermeer" className="text-link">Zoetermeer</Link> of <Link href="/computerhulp-aan-huis-dordrecht" className="text-link">Dordrecht</Link> woont, of in een van de dorpen daartussen.
                 </p>
                 <p className="body-copy text-gray-700">
                   Kies wat bij u past. Werkt er iets niet, dan is <Link href="/computerhulp-aan-huis" className="text-link">computerhulp aan huis</Link> de snelste weg: van een trage laptop tot een printer die zwijgt. Zoekt u vooral iemand die rustig uitlegt, kijk dan bij <Link href="/student-aan-huis" className="text-link">student aan huis</Link>. En wilt u het zelf leren, dan is er de <Link href="/diensten/computercursus-ouderen" className="text-link">computercursus aan uw eigen keukentafel</Link>. Alle onderwerpen staan op een rij bij <Link href="/diensten" className="text-link">onze diensten</Link>.
@@ -308,7 +308,7 @@ export default function HomePage() {
                 <div className="relative h-44">
                   <Image
                     src="/aan-de-deur.webp"
-                    alt="HBO-student belt aan bij een oudere vrouw, die hem in de deuropening begroet"
+                    alt="HBO ICT-student belt aan bij een oudere vrouw, die hem in de deuropening begroet"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 352px"

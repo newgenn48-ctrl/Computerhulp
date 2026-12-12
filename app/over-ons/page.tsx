@@ -6,12 +6,12 @@ import Hero from '@/components/sections/Hero'
 import { BUSINESS, BUSINESS_ENTITY_ID, PRICING, HOURS, OG_IMAGE, NO_FIX_PROMISE } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'Over ons | Uw HBO-student aan huis',
-  description: `Maak kennis met ${BUSINESS.NAME}. HBO-studenten die bij u thuis komen voor computerhulp. Persoonlijk, eerlijk en in gewone taal. Bel ${BUSINESS.PHONE}.`,
+  title: 'Over ons | Uw HBO ICT-student aan huis',
+  description: `Maak kennis met ${BUSINESS.NAME}. HBO ICT-studenten die bij u thuis komen voor computerhulp. Persoonlijk, eerlijk en in gewone taal. Bel ${BUSINESS.PHONE}.`,
   openGraph: {
     images: OG_IMAGE,
     title: `Over ons | ${BUSINESS.NAME}`,
-    description: `Computerhulp aan huis door HBO-studenten uit ${BUSINESS.REGION}.`,
+    description: `Computerhulp aan huis door HBO ICT-studenten uit ${BUSINESS.REGION}.`,
     type: 'website',
     url: `${BUSINESS.URL}/over-ons`,
   },
@@ -50,12 +50,12 @@ export default function OverOnsPage() {
       <Hero
         imageSrc="/hero-tafel.webp"
         imageLooseMobile="/hero-tafel-los.webp"
-        imageAlt={`HBO-student legt aan de keukentafel iets uit op de laptop aan een oudere klant in ${BUSINESS.REGION}`}
+        imageAlt={`HBO ICT-student legt aan de keukentafel iets uit op de laptop aan een oudere klant in ${BUSINESS.REGION}`}
         ariaLabel="Over ons hero"
         eyebrow="Over ons"
-        title={<>Uw <span className="hero-highlight">HBO-student</span> aan huis</>}
+        title={<>Uw <span className="hero-highlight">HBO ICT-student</span> aan huis</>}
         descriptions={[
-          <>Wij zijn de mensen achter <strong>computerhulp aan huis</strong> in <strong>{BUSINESS.REGION}</strong>. HBO IT-studenten die bij u thuis komen en rustig uitleggen wat er gebeurt.</>,
+          <>Wij zijn de mensen achter <strong>computerhulp aan huis</strong> in <strong>{BUSINESS.REGION}</strong>. HBO ICT-studenten die bij u thuis komen en rustig uitleggen wat er gebeurt.</>,
         ]}
       />
 
@@ -88,7 +88,7 @@ export default function OverOnsPage() {
             <div className="relative h-80 lg:h-[450px] rounded-2xl overflow-hidden shadow-xl">
               <Image
                 src="/aan-de-deur.webp"
-                alt="HBO-student belt aan bij een oudere vrouw, die hem in de deuropening begroet"
+                alt="HBO ICT-student belt aan bij een oudere vrouw, die hem in de deuropening begroet"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -114,7 +114,7 @@ export default function OverOnsPage() {
             {[
               { icon: 'users', title: 'Persoonlijk & geduldig', desc: 'We nemen de tijd om alles rustig uit te leggen. Geen haast, geen irritatie als iets niet direct lukt.' },
               { icon: 'check-circle', title: 'Eerlijk & transparant', desc: `Vaste prijs van ${PRICING.PER_QUARTER} per kwartier. Geen verrassingen achteraf. We verkopen niets onnodigs.` },
-              { icon: 'clock', title: 'Snel & vakkundig', desc: `Onze studenten kennen de computers, printers en wifi die u thuis ook heeft. Meestal binnen 24 uur bij u thuis.` },
+              { icon: 'clock', title: 'Snel & vakkundig', desc: `Vaak op dezelfde dag of de volgende dag bij u thuis.` },
               { icon: 'heart', title: 'Voor alle leeftijden', desc: 'We passen ons tempo en onze uitleg aan u aan. Geen haast, geen vaktermen.' },
               { icon: 'home', title: 'Bij u thuis', desc: `Geen gedoe met uw computer ergens naartoe brengen. We komen bij u thuis, ${PRICING.TRAVEL} voorrijkosten.` },
               { icon: 'shield', title: 'Gewoon te controleren', desc: `Ingeschreven bij de KvK onder ${BUSINESS.KVK}. U betaalt pas achteraf, dus u zit nergens aan vast.` },
@@ -131,7 +131,7 @@ export default function OverOnsPage() {
         </div>
       </section>
 
-      {/* "Ons team" (HBO-studenten, "u hoort vooraf wie er komt") is op
+      {/* "Ons team" (HBO ICT-studenten, "u hoort vooraf wie er komt") is op
           6 dec 2026 geschrapt: de eigenaar doet alle klussen zelf. */}
 
       {/* Wat u kunt verwachten */}
@@ -145,7 +145,7 @@ export default function OverOnsPage() {
 
           <div className="space-y-4">
             {[
-              { title: `Reactie ${BUSINESS.RESPONSE_TIME}`, desc: `We bellen u meestal binnen een uur terug (tussen ${HOURS.OPEN} en ${HOURS.CLOSE} uur). In spoedsituaties vaak nog dezelfde dag bij u thuis.` },
+              { title: `Reactie binnen enkele uren`, desc: `We bellen u terug (tussen ${HOURS.OPEN} en ${HOURS.CLOSE} uur). Hulp komt vaak op dezelfde dag of de volgende dag, met flexibele afspraken. In spoedsituaties vaak nog dezelfde dag bij u thuis.` },
               { title: `${PRICING.TRAVEL} voorrijkosten`, desc: `In heel ${BUSINESS.REGION} komen we bij u langs. ${HOURS.DAYS}, ook in de avond.` },
               { title: 'Eerlijke prijzen', desc: `Vaste prijs van ${PRICING.PER_QUARTER} per kwartier. We geven altijd een eerlijke inschatting vooraf.` },
               { title: 'Privacy & veiligheid', desc: 'Uw gegevens zijn veilig bij ons. We behandelen uw informatie met de grootst mogelijke zorgvuldigheid.' },
@@ -168,7 +168,7 @@ export default function OverOnsPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="cta-title mb-6">Hulp nodig?</h2>
           <p className="text-xl text-blue-50 mb-10 max-w-2xl mx-auto">
-            Neem contact op voor persoonlijke computerhulp aan huis. Meestal binnen 24 uur bij u in {BUSINESS.REGION}.
+            Neem contact op voor persoonlijke computerhulp aan huis.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={BUSINESS.PHONE_HREF} className="btn-cta-white" aria-label={`Bel ${BUSINESS.PHONE}`}>

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   { q: 'Wat kost computerhulp aan huis?', a: `Wij rekenen ${PRICING.PER_QUARTER} per kwartier met een minimum van 3 kwartier. Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. Alle bedragen zijn inclusief btw; u krijgt geen naheffing.` },
-  { q: 'Wat kost een student aan huis?', a: `Hetzelfde tarief: ${PRICING.PER_QUARTER} per kwartier, met een minimum van 3 kwartier (${PRICING.MINIMUM_TOTAL}) en ${PRICING.TRAVEL} voorrijkosten. Er komt niets bovenop omdat er een student langskomt; het is gewoon ons normale tarief.` },
+  { q: 'Wat kost een student aan huis?', a: `Hetzelfde tarief: ${PRICING.PER_QUARTER} per kwartier, met een minimum van 3 kwartier en ${PRICING.TRAVEL} voorrijkosten. Er komt niets bovenop omdat er een student langskomt; het is gewoon ons normale tarief.` },
   { q: 'Heb ik een abonnement nodig?', a: 'Nee. Bij ons betaalt u per bezoek. Geen maandelijkse kosten, geen jaarlijks lidmaatschap.' },
   { q: 'Zit ik bij jullie vast aan een abonnement dat ik moet opzeggen?', a: 'Nee. Er is bij ons niets om op te zeggen, omdat er niets doorloopt. U belt wanneer u ons nodig heeft en betaalt alleen dat bezoek. Blijft het een jaar stil, dan kost het u ook niets.' },
   { q: 'Wat kost voorrijden?', a: `Voorrijden kost ${PRICING.TRAVEL}, in heel ${BUSINESS.REGION}, hoe ver we ook moeten rijden. Dat bedrag staat vast en komt één keer per bezoek op de rekening.` },
@@ -52,12 +52,16 @@ export default function TarievenPage() {
       <section className="bg-surface pt-6 pb-8">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <p className="section-eyebrow">Tarieven</p>
-          <h1 className="section-title-lg mb-4">
-            Wat kost <span className="text-blue-600">computerhulp aan huis</span>?
+          {/* D-9: zelfde kop als de andere pagina's, met de blauwe markering. */}
+          <h1 className="hero-title text-ink-900 mb-4">
+            Wat kost <span className="hero-highlight text-ink-900">computerhulp aan huis</span>?
           </h1>
           <p className="section-subtitle max-w-2xl mx-auto">
             U betaalt per kwartier en alleen voor de tijd die we nodig hebben, achteraf, via pin, contant of Tikkie.
           </p>
+          {/* Besluit 13 dec: deze zin staat in het eerste scherm, zodat de kale
+              €14,50 in de kaart niet de eerste prijs is. Hij stond eerst in de kaart. */}
+          <p className="text-lg text-gray-700 font-medium max-w-2xl mx-auto mt-4">€56 voor het eerste bezoek van 3 kwartier, inclusief €12,50 voorrijkosten en btw. Daarna €14,50 per kwartier.</p>
           {/* Hier stonden een belknop en een afspraakknop, vóór het bedrag en
               nog een keer direct eronder in de tariefkaart. Wie op deze pagina
               komt wil eerst het bedrag zien; de knoppen staan in de kaart. */}
@@ -66,7 +70,7 @@ export default function TarievenPage() {
 
       {/* Pricing Card */}
       <section className="panel-section">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 panel panel-pad">
+        <div className="mx-4 sm:mx-auto max-w-4xl px-4 sm:px-6 panel panel-pad">
           <div className="card-bezel">
             <div className="card-bezel-inner">
             <div className="bg-gradient-to-r from-blue-600 to-indigo-700 px-8 py-8 text-white text-center">
@@ -79,10 +83,6 @@ export default function TarievenPage() {
             </div>
 
             <div className="px-6 sm:px-8 py-8 sm:py-10">
-              <div className="text-center mb-8">
-                <div className="text-lg text-gray-700 font-medium">Minimaal 3 kwartier + voorrijkosten</div>
-              </div>
-
               <div className="space-y-4 mb-8">
                 {[
                   `Slechts ${PRICING.TRAVEL} voorrijkosten in heel ${BUSINESS.REGION}`,
@@ -107,10 +107,20 @@ export default function TarievenPage() {
                   <Icon name="arrow-right-short" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
                 </Link>
               </div>
+
+              <p className="mt-6 text-sm text-gray-600 text-center">KvK: {BUSINESS.KVK}</p>
             </div>
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Belknop direct na het prijsblok (besluit 13 dec). Min. 44 px: btn-primary is ruim hoger. */}
+      <section className="px-4 pb-10 flex justify-center">
+        <a href={BUSINESS.PHONE_HREF} className="btn-primary text-base px-4 sm:px-6" aria-label={`Bel ${BUSINESS.PHONE}`}>
+          <Icon name="phone" className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+          <span className="whitespace-nowrap">Bel <span translate="no">{BUSINESS.PHONE}</span></span>
+        </a>
       </section>
 
       {/* Uitleg bij de tarieven. Search Console laat 2.441 vertoningen zien op
@@ -134,7 +144,7 @@ export default function TarievenPage() {
 
               <h3 className="text-2xl font-bold text-gray-900 mb-4 mt-8">Wat kost een student aan huis?</h3>
               <p className="body-copy text-gray-700 mb-6">
-                Precies hetzelfde. Bij ons komt altijd een HBO-student langs, dus
+                Precies hetzelfde. Bij ons komt een HBO ICT-student langs, dus
                 {' '}{PRICING.PER_QUARTER} per kwartier is gewoon ons tarief; er is geen apart
                 studententarief en er komt niets bovenop. U zit ook nergens aan vast: geen
                 abonnement, geen lidmaatschap, geen opzegtermijn. U belt wanneer u ons nodig heeft
@@ -168,7 +178,7 @@ export default function TarievenPage() {
 
       {/* FAQ */}
       <section className="panel-section">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 panel panel-pad">
+        <div className="mx-4 sm:mx-auto max-w-4xl px-4 sm:px-6 panel panel-pad">
           <div className="text-center mb-10">
             <h2 className="section-title">Veelgestelde vragen over onze tarieven</h2>
           </div>

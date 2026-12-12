@@ -61,7 +61,7 @@ const faqData = {
     { '@type': 'Question', name: `Kunnen jullie een soundbar aansluiten op mijn tv?`, acceptedAnswer: { '@type': 'Answer', text: `Ja. We sluiten uw soundbar of surroundset aan via HDMI ARC, optisch of bluetooth en zorgen dat het geluid samenwerkt met uw tv en afstandsbediening.` } },
     { '@type': 'Question', name: `Installeren jullie ook streamingdiensten zoals Netflix?`, acceptedAnswer: { '@type': 'Answer', text: `Ja. We installeren en configureren Netflix, Disney+, NPO Start, Videoland, Amazon Prime en meer. We maken accounts aan als dat nodig is en leggen uit hoe u ze gebruikt.` } },
     { '@type': 'Question', name: `Helpen jullie ook met radio en muziek?`, acceptedAnswer: { '@type': 'Answer', text: `Ja. We stellen DAB+ radio’s in, koppelen bluetooth-speakers en zorgen dat internetradio en muziekdiensten werken op uw tv of speaker.` } },
-    { '@type': 'Question', name: `Wat kost een tv-installatie?`, acceptedAnswer: { '@type': 'Answer', text: `${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier (${PRICING.MINIMUM_TOTAL}). Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. Een gemiddelde installatie duurt meestal drie kwartier, soms vier. U betaalt achteraf, via pin, contant of Tikkie.` } },
+    { '@type': 'Question', name: `Wat kost een tv-installatie?`, acceptedAnswer: { '@type': 'Answer', text: `${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier. Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. Een gemiddelde installatie duurt meestal drie kwartier, soms vier. U betaalt achteraf, via pin, contant of Tikkie.` } },
   ]
 }
 
@@ -86,7 +86,7 @@ const faqs = [
   { question: `Kunnen jullie een soundbar aansluiten op mijn tv?`, answer: `Ja. We sluiten uw soundbar of surroundset aan via HDMI ARC, optisch of bluetooth en zorgen dat het geluid samenwerkt met uw tv en afstandsbediening.` },
   { question: `Installeren jullie ook streamingdiensten zoals Netflix?`, answer: `Ja. We installeren en configureren Netflix, Disney+, NPO Start, Videoland, Amazon Prime en meer. We maken accounts aan als dat nodig is en leggen uit hoe u ze gebruikt.` },
   { question: `Helpen jullie ook met radio en muziek?`, answer: `Ja. We stellen DAB+ radio’s in, koppelen bluetooth-speakers en zorgen dat internetradio en muziekdiensten werken op uw tv of speaker.` },
-  { question: `Wat kost een tv-installatie?`, answer: `${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier (${PRICING.MINIMUM_TOTAL}). Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. Een gemiddelde installatie duurt meestal drie kwartier, soms vier. U betaalt achteraf, via pin, contant of Tikkie.` },
+  { question: `Wat kost een tv-installatie?`, answer: `${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier. Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. Een gemiddelde installatie duurt meestal drie kwartier, soms vier. U betaalt achteraf, via pin, contant of Tikkie.` },
 ]
 
 export default function TVInstallatiePage() {
@@ -102,7 +102,7 @@ export default function TVInstallatiePage() {
         imageLooseMobile="/dienst-tv-los.webp"
         imageAlt="Student legt de smart-tv uit aan een man in zijn stoel"
         ariaLabel="TV installatie aan huis hero"
-        eyebrow={<>Televisie en radio · {BUSINESS.REGION}</>}
+        eyebrow={<>Televisie en radio · <span className="whitespace-nowrap">{BUSINESS.REGION}</span></>}
         title={<>Tv-installatie <span className="hero-highlight">aan huis</span></>}
         descriptions={[
           <>Heeft u hulp nodig bij uw tv? Ophangen en aansluiten, smart-tv en zenders instellen, soundbar en Netflix werkend, of zenders die ineens weg zijn? Wij komen bij u thuis en <strong>zorgen dat alles werkt</strong>.</>,
@@ -112,6 +112,7 @@ export default function TVInstallatiePage() {
           { icon: 'money', label: 'Betaalbare tarieven' },
           { icon: 'book', label: 'IT-studenten uit de regio' },
           { icon: 'check', label: '7 dagen per week' },
+          { icon: 'clock', label: 'Vaak vandaag of morgen geholpen' },
         ]}
       />
 
@@ -122,7 +123,7 @@ export default function TVInstallatiePage() {
           <div className="text-center mb-10">
             <p className="section-eyebrow">Onze hulp</p>
             <h2 className="section-title">Wat wij voor u doen</h2>
-            <p className="section-subtitle">Tv-klussen die we dagelijks doen.</p>
+            <p className="section-subtitle">Tv-klussen die we doen.</p>
           </div>
           <div className="card-bezel max-w-3xl mx-auto">
             <div className="card-bezel-inner p-6 sm:p-8">
@@ -178,11 +179,11 @@ export default function TVInstallatiePage() {
               geïnstalleerd: die klassen deden niets. De leesmaat komt nu van
               .body-copy, en twee alinea's onder elkaar krijgen weer lucht. */}
           <div className="body-copy text-gray-700 [&>p+p]:mt-4">
-            <p>Een nieuwe tv kopen is het leuke deel. Het ophangen, aansluiten en instellen vaak minder: de juiste kabels, de smart-tv aan de wifi, zenders op volgorde, de soundbar aan de praat en Netflix of NPO Start werkend. Onze HBO-student komt bij u thuis in heel {BUSINESS.REGION} en regelt de complete installatie, zodat u direct kunt kijken.</p>
+            <p>Een nieuwe tv kopen is het leuke deel. Het ophangen, aansluiten en instellen vaak minder: de juiste kabels, de smart-tv aan de wifi, zenders op volgorde, de soundbar aan de praat en Netflix of NPO Start werkend. Onze HBO ICT-student komt bij u thuis in heel {BUSINESS.REGION} en regelt de complete installatie, zodat u direct kunt kijken.</p>
             <h3 className="content-title mt-8 mb-2">Zenders weg, decoder of afstandsbediening</h3>
             <p>Ook als er niets nieuws is gekocht helpen we graag. Zenders die ineens verdwenen zijn zoeken we opnieuw en zetten we op volgorde, bij kabel, Digitenne en satelliet. Een decoder of mediabox van uw provider koppelen we goed aan, en een afstandsbediening die niet meer luistert programmeren we opnieuw. Wilt u nog maar één afstandsbediening voor tv, decoder en soundbar, dan stellen we een universele in.</p>
             <h3 className="content-title mt-8 mb-2">Geen monteur in een busje, maar een student aan huis</h3>
-            <p>Veel mensen zoeken een tv-monteur aan huis. Bij ons werkt het iets anders: er komt een HBO-student langs die uw tv ophangt, alles aansluit en instelt, en daarna rustig uitlegt wat hij gedaan heeft. U wacht niet weken op een monteur en u zit niet vast aan de installatieafspraak van de winkel. Meestal staan we binnen 24 uur bij u, ook ’s avonds en in het weekend.</p>
+            <p>Veel mensen zoeken een tv-monteur aan huis. Bij ons werkt het iets anders: er komt een HBO ICT-student langs die uw tv ophangt, alles aansluit en instelt, en daarna rustig uitlegt wat hij gedaan heeft. U wacht niet weken op een monteur en u zit niet vast aan de installatieafspraak van de winkel. We komen ook ’s avonds en in het weekend.</p>
             <h3 className="content-title mt-8 mb-2">Geluid, radio en streamen</h3>
             <p>We sluiten soundbars en surroundsets aan en zorgen dat het geluid samenwerkt met uw tv. Ook DAB+ radio’s en bluetooth-speakers stellen we in, en we laten zien hoe u met de kleinkinderen een film kijkt via een streamingdienst. Alles werkend, rustig uitgelegd en met {PRICING.TRAVEL} voorrijkosten.</p>
           </div>
@@ -196,7 +197,7 @@ export default function TVInstallatiePage() {
       {/* CTA */}
       <section className="cta-section-blue">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="cta-title mb-6">Tv-installatie of een tv-probleem?</h2>
+          <h2 className="cta-title mb-6">Tv-installatie?</h2>
           <p className="text-xl text-blue-50 mb-10">Neem contact op en we komen vandaag of morgen al bij u langs</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={BUSINESS.PHONE_HREF} className="btn-cta-white" aria-label={`Bel ${BUSINESS.PHONE}`}>

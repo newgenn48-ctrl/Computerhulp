@@ -12,11 +12,11 @@ import TestimonialsSection from '@/components/sections/TestimonialsSection'
 
 export const metadata: Metadata = {
   title: 'Computer- en laptophulp aan huis | Ook pc-hulp',
-  description: `Computer- en laptophulp aan huis in ${BUSINESS.REGION}: traag, vastgelopen, kapot scherm of start niet op. Ook pc-hulp. Meestal binnen 24 uur. Bel ${BUSINESS.PHONE}.`,
+  description: `Computer- en laptophulp aan huis in ${BUSINESS.REGION}: traag, vastgelopen of start niet op. Ook pc-hulp. Hulp komt vaak op dezelfde dag of de volgende dag, met flexibele afspraken. Bel ${BUSINESS.PHONE}.`,
   openGraph: {
     images: OG_IMAGE,
     title: 'Computer- en laptophulp aan huis',
-    description: `Computer of laptop traag, vastgelopen of kapot? Een HBO-student komt bij u thuis in ${BUSINESS.REGION}, maakt het weer in orde en legt het rustig uit.`,
+    description: `Computer of laptop traag, vastgelopen of kapot? Een HBO ICT-student komt bij u thuis in ${BUSINESS.REGION} en legt het rustig uit.`,
     type: 'website',
     url: 'https://computerhulpzh.nl/diensten/computer-laptop-hulp'},
   alternates: {
@@ -81,15 +81,13 @@ const faqData = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: `Hoe snel kunnen jullie langskomen voor computerhulp?`, acceptedAnswer: { '@type': 'Answer', text: `Meestal binnen 24 uur. Bij spoed proberen we vaak nog dezelfde dag te komen. We zijn 7 dagen per week bereikbaar van ${HOURS.OPEN} tot ${HOURS.CLOSE} uur.` } },
-    { '@type': 'Question', name: `Mijn computer start helemaal niet meer op. Komen jullie dan ook?`, acceptedAnswer: { '@type': 'Answer', text: `Ja. Vaak krijgen we hem bij u thuis gewoon weer aan de praat. Lukt dat niet, dan stellen we eerst uw bestanden veilig en zeggen we eerlijk wat de beste vervolgstap is.` } },
-    { '@type': 'Question', name: `Vervangen jullie ook een kapot scherm of een lege accu?`, acceptedAnswer: { '@type': 'Answer', text: `Nee, onderdelen vervangen doen wij niet. We kijken wel bij u thuis wat er kapot is, stellen eerst uw bestanden veilig en vertellen u eerlijk of repareren nog de moeite waard is.` } },
-    { '@type': 'Question', name: `Moet mijn laptop of pc mee naar een werkplaats?`, acceptedAnswer: { '@type': 'Answer', text: `Nee. We werken bij u thuis, ook aan een vaste pc: u hoeft niets los te koppelen of te sjouwen. Alleen bij een enkele hardwarefout, zoals een moederbordprobleem, overleggen we of een werkplaats zinvol is.` } },
-    { '@type': 'Question', name: `Raak ik mijn bestanden kwijt als jullie het oplossen?`, acceptedAnswer: { '@type': 'Answer', text: `Daar doen we alles aan om het te voorkomen. Waar mogelijk stellen we eerst uw documenten en foto’s veilig, en pas daarna lossen we het probleem op.` } },
+    { '@type': 'Question', name: `Hoe snel kunnen jullie langskomen voor computerhulp?`, acceptedAnswer: { '@type': 'Answer', text: `Hulp komt vaak op dezelfde dag of de volgende dag, met flexibele afspraken. Bij spoed proberen we vaak nog dezelfde dag te komen. We zijn 7 dagen per week bereikbaar van ${HOURS.OPEN} tot ${HOURS.CLOSE} uur.` } },
+    { '@type': 'Question', name: `Mijn computer start helemaal niet meer op. Komen jullie dan ook?`, acceptedAnswer: { '@type': 'Answer', text: `Ja. Lukt dat niet, dan stellen we eerst uw bestanden veilig en zeggen we eerlijk wat de beste vervolgstap is.` } },
+    { '@type': 'Question', name: `Raak ik mijn bestanden kwijt als jullie eraan werken?`, acceptedAnswer: { '@type': 'Answer', text: `Daar doen we alles aan om het te voorkomen. Waar mogelijk stellen we eerst uw documenten en foto’s veilig, en pas daarna pakken we het probleem aan.` } },
     { '@type': 'Question', name: `Helpen jullie met alle merken laptops en computers?`, acceptedAnswer: { '@type': 'Answer', text: `Ja, met alle merken en alle besturingssystemen, laptop en vaste pc.` } },
     { '@type': 'Question', name: `Kan mijn oudere computer nog sneller worden?`, acceptedAnswer: { '@type': 'Answer', text: `Vaak wel. We ruimen op, halen programma’s weg die op de achtergrond meedraaien en werken alles bij. Helpt dat niet genoeg, dan kan een snellere schijf (een SSD) veel schelen; we vertellen u eerlijk of dat zin heeft. Is uw computer echt aan het einde, dan zeggen we dat eerlijk en helpen we met de overstap naar een nieuwe.` } },
     { '@type': 'Question', name: NO_FIX_QUESTION, acceptedAnswer: { '@type': 'Answer', text: NO_FIX_PROMISE } },
-    { '@type': 'Question', name: `Wat kost computerhulp aan huis?`, acceptedAnswer: { '@type': 'Answer', text: `${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier (${PRICING.MINIMUM_TOTAL}). Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. Betalen doet u achteraf, via pin, contant of Tikkie.` } },
+    { '@type': 'Question', name: `Wat kost computerhulp aan huis?`, acceptedAnswer: { '@type': 'Answer', text: `${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier. Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. Betalen doet u achteraf, via pin, contant of Tikkie.` } },
   ]
 }
 
@@ -107,15 +105,13 @@ const services = [
 ]
 
 const faqs = [
-  { question: `Hoe snel kunnen jullie langskomen voor computerhulp?`, answer: `Meestal binnen 24 uur. Bij spoed proberen we vaak nog dezelfde dag te komen. We zijn 7 dagen per week bereikbaar van ${HOURS.OPEN} tot ${HOURS.CLOSE} uur.` },
-  { question: `Mijn computer start helemaal niet meer op. Komen jullie dan ook?`, answer: `Ja. Vaak krijgen we hem bij u thuis gewoon weer aan de praat. Lukt dat niet, dan stellen we eerst uw bestanden veilig en zeggen we eerlijk wat de beste vervolgstap is.` },
-  { question: `Vervangen jullie ook een kapot scherm of een lege accu?`, answer: `Nee, onderdelen vervangen doen wij niet. We kijken wel bij u thuis wat er kapot is, stellen eerst uw bestanden veilig en vertellen u eerlijk of repareren nog de moeite waard is.` },
-  { question: `Moet mijn laptop of pc mee naar een werkplaats?`, answer: `Nee. We werken bij u thuis, ook aan een vaste pc: u hoeft niets los te koppelen of te sjouwen. Alleen bij een enkele hardwarefout, zoals een moederbordprobleem, overleggen we of een werkplaats zinvol is.` },
-  { question: `Raak ik mijn bestanden kwijt als jullie het oplossen?`, answer: `Daar doen we alles aan om het te voorkomen. Waar mogelijk stellen we eerst uw documenten en foto’s veilig, en pas daarna lossen we het probleem op.` },
+  { question: `Hoe snel kunnen jullie langskomen voor computerhulp?`, answer: `Hulp komt vaak op dezelfde dag of de volgende dag, met flexibele afspraken. Bij spoed proberen we vaak nog dezelfde dag te komen. We zijn 7 dagen per week bereikbaar van ${HOURS.OPEN} tot ${HOURS.CLOSE} uur.` },
+  { question: `Mijn computer start helemaal niet meer op. Komen jullie dan ook?`, answer: `Ja. Lukt dat niet, dan stellen we eerst uw bestanden veilig en zeggen we eerlijk wat de beste vervolgstap is.` },
+  { question: `Raak ik mijn bestanden kwijt als jullie eraan werken?`, answer: `Daar doen we alles aan om het te voorkomen. Waar mogelijk stellen we eerst uw documenten en foto’s veilig, en pas daarna pakken we het probleem aan.` },
   { question: `Helpen jullie met alle merken laptops en computers?`, answer: `Ja, met alle merken en alle besturingssystemen, laptop en vaste pc.` },
   { question: `Kan mijn oudere computer nog sneller worden?`, answer: `Vaak wel. We ruimen op, halen programma’s weg die op de achtergrond meedraaien en werken alles bij. Helpt dat niet genoeg, dan kan een snellere schijf (een SSD) veel schelen; we vertellen u eerlijk of dat zin heeft. Is uw computer echt aan het einde, dan zeggen we dat eerlijk en helpen we met de overstap naar een nieuwe.` },
   { question: NO_FIX_QUESTION, answer: NO_FIX_PROMISE },
-  { question: `Wat kost computerhulp aan huis?`, answer: `${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier (${PRICING.MINIMUM_TOTAL}). Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. Betalen doet u achteraf, via pin, contant of Tikkie.` },
+  { question: `Wat kost computerhulp aan huis?`, answer: `${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier. Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. Betalen doet u achteraf, via pin, contant of Tikkie.` },
 ]
 
 export default function ComputerLaptopHulpPage() {
@@ -140,20 +136,21 @@ export default function ComputerLaptopHulpPage() {
         imageLooseMobile="/dienst-computer-laptop-los.webp"
         imageAlt="Student wijst iets aan op de laptop van een oudere man aan de eettafel"
         ariaLabel="Computer & Laptop aan huis hero"
-        eyebrow={<>Computer, laptop en pc · {BUSINESS.REGION}</>}
+        eyebrow={<>Computer, laptop en pc · <span className="whitespace-nowrap">{BUSINESS.REGION}</span></>}
         /* H1 gelijk aan de paginatitel. Hier stond "Computerhulp en
            laptophulp aan huis": dat begint met de hoofdterm van de homepage
            en van /computerhulp-aan-huis, zodat deze dienstpagina met die
            twee om hetzelfde zoekwoord concurreerde. */
         title={<>Computer- en <span className="hero-highlight">laptophulp</span> aan huis</>}
         descriptions={[
-          <>Heeft u hulp nodig bij uw computer of laptop? Traag, vastgelopen, rare meldingen of start hij niet meer op? Een HBO-student komt bij u thuis, kijkt rustig mee en lost het op, <strong>in gewone taal uitgelegd</strong>.</>,
+          <>Heeft u hulp nodig bij uw computer of laptop? Traag, vastgelopen, rare meldingen of start hij niet meer op? Een HBO ICT-student komt bij u thuis, kijkt rustig mee en helpt u, <strong>in gewone taal uitgelegd</strong>.</>,
         ]}
         trustLine=""
         pills={[
           { icon: 'money', label: 'Betaalbare tarieven' },
           { icon: 'book', label: 'IT-studenten uit de regio' },
           { icon: 'check', label: '7 dagen per week' },
+          { icon: 'clock', label: 'Vaak vandaag of morgen geholpen' },
         ]}
       />
 
@@ -226,7 +223,7 @@ export default function ComputerLaptopHulpPage() {
               geïnstalleerd: die klassen deden niets. De leesmaat komt nu van
               .body-copy, en twee alinea's onder elkaar krijgen weer lucht. */}
           <div className="body-copy text-gray-700 [&>p+p]:mt-4">
-            <p>Een computer die traag is, vastloopt, rare meldingen geeft of helemaal niet meer opstart: we zien het dagelijks. Onze HBO-student komt bij u thuis in heel {BUSINESS.REGION}, meestal binnen 24 uur, en begint met een eerlijke diagnose. Eerst begrijpen wat er aan de hand is, dan pas oplossen. Zo betaalt u nooit voor werk dat niet nodig is.</p>
+            <p>Een computer die traag is, vastloopt, rare meldingen geeft of helemaal niet meer opstart. Onze HBO ICT-student komt bij u thuis in heel {BUSINESS.REGION}, en begint met een eerlijke diagnose. Eerst begrijpen wat er aan de hand is, dan pas oplossen. Zo betaalt u nooit voor werk dat niet nodig is.</p>
             <h3 className="content-title mt-8 mb-2">Trage computer of laptop</h3>
             <p>Een trage computer is meestal geen reden voor een nieuwe. We ruimen op, halen programma’s weg die op de achtergrond meedraaien, werken het systeem bij en zetten de instellingen goed. Helpt dat niet genoeg, dan kan een snellere schijf (een SSD) veel schelen. We adviseren eerlijk wat zin heeft.</p>
             <h3 className="content-title mt-8 mb-2">Start niet op, loopt vast of geeft foutmeldingen</h3>
@@ -234,12 +231,10 @@ export default function ComputerLaptopHulpPage() {
             {/* Hier stond "Vervangen aan huis: scherm, accu en toetsenbord".
                 Reparaties en onderdelen doet de eigenaar niet (besluit 25 nov
                 2026); niet terugzetten. */}
-            <h3 className="content-title mt-8 mb-2">Kapot scherm of accu: eerst eerlijk advies</h3>
-            <p>Onderdelen vervangen doen wij niet. We kijken wel bij u thuis wat er aan de hand is, stellen eerst uw bestanden veilig en vertellen u eerlijk of repareren nog de moeite waard is. Is een nieuwe laptop verstandiger, dan zetten we al uw bestanden en instellingen voor u over.</p>
             <h3 className="content-title mt-8 mb-2">Pc-hulp aan huis: uw vaste computer</h3>
             <p>Een desktop-pc brengt u niet zomaar even naar een winkel: kabels los, beeldscherm mee en thuis alles weer aansluiten. Daarom komen wij naar u. We werken op de plek waar uw pc staat, sluiten beeldscherm, printer en luidsprekers netjes aan en zorgen dat alles weer soepel loopt.</p>
-            <h3 className="content-title mt-8 mb-2">Een HBO-student die bij u thuiskomt</h3>
-            <p>U hoeft nergens naartoe en niets te sjouwen. Onze student neemt gereedschap en kabels mee, lost het ter plekke op en legt in gewone taal uit wat er aan de hand was. Ook ’s avonds en in het weekend, zonder toeslag. Is een nieuwe computer toch de beste keuze, dan helpen we met het <Link href="/diensten/dataherstel-backup" className="text-link">overzetten van uw bestanden</Link> en zorgen we dat <Link href="/diensten/printer-scanner-hulp" className="text-link">printer</Link> en <Link href="/diensten/wifi-internet-hulp" className="text-link">wifi</Link> meteen werken.</p>
+            <h3 className="content-title mt-8 mb-2">Een HBO ICT-student die bij u thuiskomt</h3>
+            <p>U hoeft nergens naartoe en niets te sjouwen. Onze student neemt gereedschap en kabels mee, helpt ter plekke en legt in gewone taal uit wat er aan de hand was. Ook ’s avonds en in het weekend, zonder toeslag. Is een nieuwe computer toch de beste keuze, dan helpen we met het <Link href="/diensten/dataherstel-backup" className="text-link">overzetten van uw bestanden</Link> en zorgen we dat <Link href="/diensten/printer-scanner-hulp" className="text-link">printer</Link> en <Link href="/diensten/wifi-internet-hulp" className="text-link">wifi</Link> meteen werken.</p>
           </div>
         </div>
       </section>

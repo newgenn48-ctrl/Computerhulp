@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: OG_IMAGE,
     title: 'E-mailhulp aan huis',
-    description: `E-mail problemen? Niet meer kunnen inloggen? We komen bij u thuis in ${BUSINESS.REGION}. Meestal binnen 24 uur geholpen.`,
+    description: `E-mail problemen? Niet meer kunnen inloggen? We komen bij u thuis in ${BUSINESS.REGION}. Vaak op dezelfde dag of de volgende dag, met flexibele afspraken.`,
     type: 'website',
     url: 'https://computerhulpzh.nl/diensten/email-hulp'},
   alternates: {
@@ -94,16 +94,17 @@ export default function EmailHulpPage() {
         imageLooseMobile="/dienst-email-los.webp"
         imageAlt="Student legt aan tafel de e-mail uit terwijl de oudere man zelf typt"
         ariaLabel="E-mail hulp aan huis hero"
-        eyebrow={<>E-mail hulp · {BUSINESS.REGION}</>}
+        eyebrow={<>E-mail hulp · <span className="whitespace-nowrap">{BUSINESS.REGION}</span></>}
         title={<><span className="hero-highlight">E-mailhulp</span> aan huis</>}
         descriptions={[
-          <>Heeft u hulp nodig bij uw e-mail? Niet meer kunnen inloggen, volle mailbox of spam die maar blijft komen? We stellen alles opnieuw in, <strong>meestal in één bezoek geregeld</strong>.</>,
+          <>Heeft u hulp nodig bij uw e-mail? Niet meer kunnen inloggen, volle mailbox of spam die maar blijft komen? We stellen alles opnieuw in. <strong>De meeste problemen worden binnen de minimale afname opgelost</strong>.</>,
         ]}
         trustLine=""
         pills={[
           { icon: 'money', label: 'Betaalbare tarieven' },
           { icon: 'book', label: 'IT-studenten uit de regio' },
           { icon: 'check', label: '7 dagen per week' },
+          { icon: 'clock', label: 'Vaak vandaag of morgen geholpen' },
         ]}
       />
 
@@ -170,7 +171,7 @@ export default function EmailHulpPage() {
               geïnstalleerd: die klassen deden niets. De leesmaat komt nu van
               .body-copy, en twee alinea's onder elkaar krijgen weer lucht. */}
           <div className="body-copy text-gray-600 [&>p+p]:mt-4">
-            <p>E-mail is voor veel mensen het belangrijkste communicatiemiddel. Als uw e-mail niet werkt, u niet meer kunt inloggen, of u overspoeld wordt met spam, dan kan dat enorm veel stress opleveren. Onze HBO-studenten helpen u met alle e-mailproviders: Outlook, Gmail, Yahoo, Ziggo, KPN en meer.</p>
+            <p>E-mail is voor veel mensen het belangrijkste communicatiemiddel. Als uw e-mail niet werkt, u niet meer kunt inloggen, of u overspoeld wordt met spam, dan kan dat enorm veel stress opleveren. Onze HBO ICT-studenten helpen u met alle e-mailproviders: Outlook, Gmail, Yahoo, Ziggo, KPN en meer.</p>
             <p>We stellen uw e-mail in op al uw apparaten, computer, laptop, tablet en telefoon, zodat u overal bij uw berichten kunt. Ook helpen we met het migreren van e-mails naar een nieuwe provider, het opruimen van een volle mailbox, en het instellen van goede spam-filters. Alles bij u thuis, met duidelijke uitleg.</p>
           </div>
         </div>

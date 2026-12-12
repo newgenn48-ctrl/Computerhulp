@@ -172,7 +172,7 @@ export default function OfferteAanvragenPage() {
             Vraag Uw Website Offerte Aan
           </h1>
           <p className="text-xl text-blue-50 max-w-2xl mx-auto">
-            Vul het formulier in en ontvang meestal binnen 24 uur een offerte op maat
+            Vul het formulier in en ontvang meestal binnen enkele uren een offerte op maat
           </p>
         </div>
       </section>
@@ -189,7 +189,7 @@ export default function OfferteAanvragenPage() {
                   <div>
                     <h3 className="text-green-800 font-semibold">Bedankt voor uw aanvraag!</h3>
                     <p className="text-green-700 mt-1">
-                      We hebben uw offerte aanvraag ontvangen en sturen meestal binnen 24 uur een offerte naar uw e-mailadres.
+                      We hebben uw offerte aanvraag ontvangen en sturen meestal binnen enkele uren een offerte naar uw e-mailadres.
                       U ontvangt ook een bevestigingsmail.
                     </p>
                   </div>
@@ -453,7 +453,7 @@ export default function OfferteAanvragenPage() {
               </button>
 
               <p className="text-sm text-gray-500 text-center">
-                We nemen meestal binnen 24 uur contact met u op
+                We nemen meestal binnen enkele uren contact met u op
               </p>
             </form>
           </div>
@@ -484,7 +484,7 @@ export default function OfferteAanvragenPage() {
               </div>
               <h3 className="text-lg font-bold text-gray-900 mb-2">Contact</h3>
               <p className="text-gray-600">
-                We bellen u meestal binnen 24 uur voor een persoonlijk gesprek
+                We bellen u voor een persoonlijk gesprek. Vaak vandaag of morgen geholpen.
               </p>
             </div>
 
@@ -532,7 +532,7 @@ export default function OfferteAanvragenPage() {
                 Kan ik een offerte ook telefonisch aanvragen?
               </h3>
               <p className="text-gray-700">
-                Ja, bel ons gerust op {BUSINESS.PHONE}. We bespreken uw wensen en sturen daarna een uitgewerkte offerte per e-mail. Telefonisch advies is altijd gratis.
+                Ja, bel ons gerust op {BUSINESS.PHONE}. We bespreken uw wensen en sturen daarna een uitgewerkte offerte per e-mail. Telefonisch advies is gratis.
               </p>
             </div>
 

@@ -12,12 +12,12 @@ import TestimonialsSection from '@/components/sections/TestimonialsSection'
 
 export const metadata: Metadata = {
   title: 'Wifi- en internethulp aan huis | Bereik in het hele huis',
-  description: `Wifi-problemen? Slecht bereik, traag of geen verbinding? Wij komen bij u thuis in ${BUSINESS.REGION} en lossen het op. ${PRICING.TRAVEL} voorrijkosten. Bel ${BUSINESS.PHONE}.`,
+  description: `Wifi-problemen? Slecht bereik, traag of geen verbinding? Wij komen bij u thuis in ${BUSINESS.REGION} en helpen u verder. ${PRICING.TRAVEL} voorrijkosten. Bel ${BUSINESS.PHONE}.`,
 
   openGraph: {
     images: OG_IMAGE,
     title: 'Wifi- en internethulp aan huis',
-    description: `Wifi problemen? Slecht bereik, traag internet of geen verbinding? We komen bij u thuis in ${BUSINESS.REGION}. Meestal binnen 24 uur geholpen.`,
+    description: `Wifi problemen? Slecht bereik, traag internet of geen verbinding? We komen bij u thuis in ${BUSINESS.REGION}. Vaak op dezelfde dag of de volgende dag, met flexibele afspraken.`,
     type: 'website',
     url: 'https://computerhulpzh.nl/diensten/wifi-internet-hulp'},
   alternates: {
@@ -57,7 +57,7 @@ const faqData = {
   mainEntity: [
     { '@type': 'Question', name: 'Hoe verbeter ik mijn wifi-bereik?', acceptedAnswer: { '@type': 'Answer', text: 'We analyseren uw situatie en adviseren de beste oplossing: router verplaatsen, wifi-versterker, meshsysteem of powerline-adapters.' } },
     { '@type': 'Question', name: 'Kunnen jullie mijn nieuwe router installeren?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, we installeren alle merken routers en zorgen dat al uw apparaten weer verbonden zijn.' } },
-    { '@type': 'Question', name: 'Waarom is mijn internet zo traag?', acceptedAnswer: { '@type': 'Answer', text: 'Dit kan vele oorzaken hebben: slechte routerpositie, te veel apparaten, oude router, storing van buren, of een providerprobleem. We onderzoeken dit en lossen het op.' } },
+    { '@type': 'Question', name: 'Waarom is mijn internet zo traag?', acceptedAnswer: { '@type': 'Answer', text: 'Dit kan vele oorzaken hebben: slechte routerpositie, te veel apparaten, oude router, storing van buren, of een providerprobleem. We onderzoeken dit en helpen u verder.' } },
     { '@type': 'Question', name: 'Kunnen jullie mijn wifi-netwerk opnieuw beveiligen?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, we beveiligen uw wifi-netwerk opnieuw en zorgen dat al uw apparaten weer verbinding maken.' } }
   ]
 }
@@ -75,7 +75,7 @@ const services = [
 const faqs = [
   { question: 'Hoe verbeter ik mijn wifi-bereik in huis?', answer: 'We analyseren uw situatie en adviseren de beste oplossing: router verplaatsen, wifi-versterker, meshsysteem of powerline-adapters. Vaak is een combinatie het meest effectief.' },
   { question: 'Kunnen jullie mijn nieuwe router installeren?', answer: 'Ja, we installeren alle merken routers en zorgen dat al uw apparaten weer verbonden zijn. We stellen ook de beveiliging en optimale instellingen in.' },
-  { question: 'Waarom is mijn internet zo traag?', answer: 'Dit kan vele oorzaken hebben: slechte routerpositie, te veel apparaten, oude router, storing van buren, of een providerprobleem. We onderzoeken dit en lossen het op.' },
+  { question: 'Waarom is mijn internet zo traag?', answer: 'Dit kan vele oorzaken hebben: slechte routerpositie, te veel apparaten, oude router, storing van buren, of een providerprobleem. We onderzoeken dit en helpen u verder.' },
   { question: 'Kunnen jullie mijn wifi-netwerk opnieuw beveiligen?', answer: 'Ja, we beveiligen uw wifi-netwerk opnieuw en zorgen dat al uw apparaten weer verbinding maken.' }
 ]
 
@@ -92,7 +92,7 @@ export default function WifiInternetHulpPage() {
         imageLooseMobile="/dienst-wifi-los.webp"
         imageAlt="Student sluit de wifi-router aan terwijl de bewoonster meekijkt"
         ariaLabel="Wifi & Internet aan huis hero"
-        eyebrow={<>Wifi & Internet · {BUSINESS.REGION}</>}
+        eyebrow={<>Wifi & Internet · <span className="whitespace-nowrap">{BUSINESS.REGION}</span></>}
         title={<><span className="hero-highlight">Wifi</span>- en internethulp aan huis</>}
         descriptions={[
           <>Heeft u hulp nodig bij uw wifi of internet? Slecht bereik of traag internet? Vaak ligt het aan de router of aan de plek waar die staat, en dat is meestal snel op te lossen.</>,
@@ -102,6 +102,7 @@ export default function WifiInternetHulpPage() {
           { icon: 'money', label: 'Betaalbare tarieven' },
           { icon: 'book', label: 'IT-studenten uit de regio' },
           { icon: 'check', label: '7 dagen per week' },
+          { icon: 'clock', label: 'Vaak vandaag of morgen geholpen' },
         ]}
       />
 
@@ -112,7 +113,7 @@ export default function WifiInternetHulpPage() {
           <div className="text-center mb-10">
             <p className="section-eyebrow">Onze hulp</p>
             <h2 className="section-title">Wat wij voor u doen</h2>
-            <p className="section-subtitle">De wifi-klussen die we dagelijks oplossen, bij u thuis.</p>
+            <p className="section-subtitle">De wifi-klussen die we oplossen, bij u thuis.</p>
           </div>
           <div className="card-bezel max-w-3xl mx-auto">
             <div className="card-bezel-inner p-6 sm:p-8">
@@ -169,7 +170,7 @@ export default function WifiInternetHulpPage() {
               .body-copy, en twee alinea's onder elkaar krijgen weer lucht. */}
           <div className="body-copy text-gray-600 [&>p+p]:mt-4">
             <p>Slecht wifi-bereik, traag internet of apparaten die steeds de verbinding verliezen, het zijn problemen die in bijna elk huishouden voorkomen. De oorzaak kan vari&euml;ren van een verkeerd geplaatste router tot een verouderd netwerk of storing van buitenaf.</p>
-            <p>Onze HBO-studenten analyseren uw situatie ter plekke en bieden een passende oplossing: router herplaatsen, een wifi-versterker of meshsysteem installeren, of uw netwerk helemaal opnieuw configureren. We zorgen dat al uw apparaten, van laptop en telefoon tot smart-tv en printer, stabiel verbonden zijn.</p>
+            <p>Onze HBO ICT-studenten analyseren uw situatie ter plekke en bieden een passende oplossing: router herplaatsen, een wifi-versterker of meshsysteem installeren, of uw netwerk helemaal opnieuw configureren. We zorgen dat al uw apparaten, van laptop en telefoon tot smart-tv en printer, stabiel verbonden zijn.</p>
             <p>Wilt u wifi laten installeren of een heel thuisnetwerk laten aanleggen, dan doen we dat ook: we kiezen de plek van de router, leggen zo nodig een kabel weg en stellen het netwerk in met een naam en wachtwoord die u kunt onthouden. U krijgt ze op papier mee, zodat u later niet hoeft te zoeken.</p>
           </div>
         </div>

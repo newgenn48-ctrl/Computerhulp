@@ -553,7 +553,7 @@ export default function AfspraakForm() {
             in. Naam en label zeggen met opzet niets dat autofill herkent.
             Is het toch gevuld, dan gooit de server de aanvraag niet weg
             maar zet hij er "[mogelijk spam]" voor. */}
-        <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
+        <div hidden aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
           <label htmlFor="chzh-controle">Laat dit veld leeg</label>
           <input type="text" id="chzh-controle" name="controle" value={formData.controle} onChange={handleChange} tabIndex={-1} autoComplete="off" aria-hidden="true" />
         </div>
@@ -571,7 +571,7 @@ export default function AfspraakForm() {
         </button>
 
         <p className="text-center text-sm text-gray-600">
-          We bellen u meestal binnen een uur terug, alle dagen tussen {HOURS.OPEN} en {HOURS.CLOSE} uur.
+          We bellen u terug, alle dagen tussen {HOURS.OPEN} en {HOURS.CLOSE} uur.
         </p>
       </form>
     </>

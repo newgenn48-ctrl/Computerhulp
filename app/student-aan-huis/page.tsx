@@ -22,12 +22,12 @@ import { HUB_TESTIMONIALS } from '@/lib/testimonials'
 import TestimonialsSection from '@/components/sections/TestimonialsSection'
 
 export const metadata: Metadata = {
-  title: 'Student aan huis | HBO-student, geen abonnement',
-  description: `Student aan huis in ${BUSINESS.REGION}: een geduldige HBO-student helpt u thuis met computer, laptop, wifi en tablet. ${PRICING.PER_QUARTER} per kwartier, geen abonnement.`,
+  title: 'Student aan huis | HBO ICT-student, geen abonnement',
+  description: `Student aan huis in ${BUSINESS.REGION}: een geduldige HBO ICT-student helpt u thuis met computer, laptop, wifi en tablet. ${PRICING.PER_QUARTER} per kwartier, geen abonnement.`,
   openGraph: {
     images: OG_IMAGE,
-    title: 'Student aan huis | Meestal binnen 24 uur bij u thuis',
-    description: `Een HBO-student komt bij u thuis in ${BUSINESS.REGION} voor computer, laptop, wifi en tablet. Rustig uitgelegd, geen abonnement. Bel ${BUSINESS.PHONE}.`,
+    title: 'Student aan huis | Vaak op dezelfde dag of de volgende dag bij u thuis',
+    description: `Een HBO ICT-student komt bij u thuis in ${BUSINESS.REGION} voor computer, laptop, wifi en tablet. Rustig uitgelegd, geen abonnement. Bel ${BUSINESS.PHONE}.`,
     type: 'website',
     url: `${BUSINESS.URL}/student-aan-huis`,
   },
@@ -73,8 +73,8 @@ const structuredData = {
       '@type': 'Service',
       '@id': `${BUSINESS.URL}/student-aan-huis#service`,
       serviceType: 'Student aan huis',
-      name: 'Student aan huis: computerhulp door HBO-studenten',
-      description: `Computerhulp aan huis door HBO-studenten in ${BUSINESS.REGION}. Geduldig, betaalbaar en zonder abonnement.`,
+      name: 'Student aan huis: computerhulp door HBO ICT-studenten',
+      description: `Computerhulp aan huis door HBO ICT-studenten in ${BUSINESS.REGION}. Geduldig, betaalbaar en zonder abonnement.`,
       url: `${BUSINESS.URL}/student-aan-huis`,
       provider: { '@id': BUSINESS_ENTITY_ID },
       // De hero van deze pagina. Hoort bij de dienst, want die is per pagina
@@ -95,8 +95,7 @@ const structuredData = {
             unitCode: 'MIN',
             unitText: 'minuten',
           },
-          minPrice: String(PRICING.MINIMUM_TOTAL_NUM),
-          description: `Minimaal 3 kwartier (${PRICING.MINIMUM_TOTAL} totaal)`,
+          description: 'Minimaal 3 kwartier',
         },
         seller: { '@id': BUSINESS_ENTITY_ID },
       },
@@ -115,11 +114,11 @@ const structuredData = {
 const faqItems = [
   {
     q: 'Wat is student aan huis?',
-    a: 'Een HBO-student komt bij u thuis voor computerhulp. Jong, geduldig en vertrouwd met de nieuwste apparaten. De student neemt de tijd en legt alles rustig uit, in gewone taal.',
+    a: 'Een HBO ICT-student komt bij u thuis voor computerhulp. Jong, geduldig en vertrouwd met de nieuwste apparaten. De student neemt de tijd en legt alles rustig uit, in gewone taal.',
   },
   {
     q: 'Weten de studenten wel genoeg?',
-    a: 'Ja. Onze studenten volgen een technische HBO-opleiding, zoals ICT of Informatica, en lossen dagelijks dezelfde soort problemen op. Elke student is door ons persoonlijk gesproken en ingewerkt voordat hij of zij bij klanten komt.',
+    a: 'Ja. Onze studenten volgen een technische HBO-opleiding, zoals ICT of Informatica, en helpen bij dezelfde soort problemen.',
   },
   {
     q: 'Wat is het verschil met gewone computerhulp?',
@@ -162,17 +161,17 @@ export default function StudentAanHuisPage() {
 
       <Hero
         pills={[
-          { icon: 'academic-cap', label: 'Betrouwbare HBO-studenten' },
           { icon: 'check', label: 'Betalen pas achteraf' },
           { icon: 'calendar', label: '7 dagen per week' },
+          { icon: 'clock', label: 'Vaak vandaag of morgen geholpen' },
         ]}
         imageSrc="/hero-deur.webp"
         imageLooseMobile="/hero-deur-los.webp"
-        imageAlt={`HBO-student belt aan bij een oudere vrouw in ${BUSINESS.REGION}, die hem in de deuropening begroet`}
+        imageAlt={`HBO ICT-student belt aan bij een oudere vrouw in ${BUSINESS.REGION}, die hem in de deuropening begroet`}
         eyebrow={`In heel ${BUSINESS.REGION}`}
         title={<>Student <span className="hero-highlight">aan huis</span></>}
         descriptions={[
-          <>Heeft u hulp nodig bij uw computer, printer, internet, e-mail, tablet of telefoon? Dan komt er een geduldige computerstudent aan huis: een HBO IT-student die het oplost en rustig uitlegt.</>,
+          <>Heeft u hulp nodig bij uw computer, printer, internet, e-mail, tablet of telefoon? Dan komt er een geduldige computerstudent aan huis: een HBO ICT-student die het oplost en rustig uitlegt.</>,
         ]}
         trustLine=""
       />
@@ -185,20 +184,17 @@ export default function StudentAanHuisPage() {
         limitServices={6}
         showAllButton={true}
       />
+      {/* Prijs direct na de diensten, reviews direct na de prijs (besluit 13 dec) */}
+      <PricingSection />
+
+      <TestimonialsSection testimonials={HUB_TESTIMONIALS} />
       <ComfortSection
         variant="student"
         imageSrc="/comfort-tafel.webp"
         imagePosition="90% center"
-        imageAlt="HBO-student legt aan de keukentafel iets uit op de laptop aan een oudere vrouw"
+        imageAlt="HBO ICT-student legt aan de keukentafel iets uit op de laptop aan een oudere vrouw"
       />
 
-      {/* Prijs direct na de diensten: dat is de volgorde waarin
-          mensen het vragen, en zonder dit blok stond er nergens
-          boven de FAQ een bedrag. */}
-
-      {/* 4. Reviews */}
-      <TestimonialsSection testimonials={HUB_TESTIMONIALS} />
-      <PricingSection />
 
       <HowItWorksSection />
 
@@ -210,7 +206,7 @@ export default function StudentAanHuisPage() {
               <div className="relative min-h-[280px] sm:min-h-[360px] lg:min-h-full">
                 <Image
                   src="/aan-de-deur.webp"
-                  alt="HBO-student belt aan bij een oudere vrouw, die hem in de deuropening begroet"
+                  alt="HBO ICT-student belt aan bij een oudere vrouw, die hem in de deuropening begroet"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -222,7 +218,7 @@ export default function StudentAanHuisPage() {
                 <h2 id="wie-heading" className="section-title">Wie staat er bij u voor de deur?</h2>
                 <div className="prose prose-lg text-gray-700 max-w-none mt-4">
                   <p>
-                    Een student van een technische HBO-opleiding in {BUSINESS.REGION}, zoals ICT of Informatica. Iemand die is opgegroeid met computers, tablets en telefoons en de nieuwste apparaten uit eigen ervaring kent. Elke student is door ons persoonlijk gesproken en ingewerkt voordat hij of zij bij klanten komt.
+                    Een student van een technische HBO-opleiding in {BUSINESS.REGION}, zoals ICT of Informatica. Iemand die is opgegroeid met computers, tablets en telefoons en de nieuwste apparaten uit eigen ervaring kent.
                   </p>
                   <p>
                     De student komt op tijd, stelt zich voor, luistert eerst naar wat u dwarszit en gaat dan pas aan de slag. Ondertussen vertelt hij of zij wat er gebeurt, in gewone woorden, zodat u het de volgende keer zelf kunt.
@@ -292,9 +288,6 @@ export default function StudentAanHuisPage() {
             </span>
             <span className="flex items-center gap-2">
               <Icon name="check-circle" className="w-4 h-4 text-blue-200" aria-hidden="true" />Ook avonden tot {HOURS.CLOSE}
-            </span>
-            <span className="flex items-center gap-2">
-              <Icon name="check-circle" className="w-4 h-4 text-blue-200" aria-hidden="true" />Meestal binnen 24 uur geholpen
             </span>
           </div>
         </div>

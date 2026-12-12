@@ -209,7 +209,7 @@
      ============================================ */
   .eyebrow {
     @apply inline-block uppercase text-blue-700 mb-3;
-    font-size: 0.9rem;
+    font-size: 1rem;
     font-weight: 800;
     letter-spacing: 0.08em;
   }
@@ -225,7 +225,7 @@
      Lopende tekst: het omgekeerde — ruim, want die moet gelezen worden. */
   .section-eyebrow {
     @apply inline-block uppercase text-blue-700 mb-3;
-    font-size: 0.9rem;
+    font-size: 1rem;
     font-weight: 800;
     letter-spacing: 0.08em;
   }
@@ -321,6 +321,11 @@
      De streep is licht en wordt bij aanwijzen even donker als de tekst. */
   .text-link {
     @apply text-blue-700 font-semibold underline decoration-blue-300 decoration-2 underline-offset-4 hover:decoration-blue-700;
+    /* D-11: aanraakvlak van ca. 44px hoog. Het padding wordt met een even
+       grote negatieve marge opgeheven, dus de tekst en de regelafstand
+       verschuiven niet. */
+    padding-block: 13px;
+    margin-block: -13px;
   }
 
   /* Zachte sectie-achtergrond. Vlak, zonder patroon: de site kent nu nog
@@ -632,7 +637,7 @@
 
   .hero-eyebrow {
     @apply inline-block uppercase text-primary-300 mb-4;
-    font-size: 0.9rem;
+    font-size: 1rem;
     font-weight: 800;
     letter-spacing: 0.08em;
   }
@@ -680,13 +685,17 @@
      hoeken als de knoppen, zodat de belknop de enige klikbare vorm blijft. */
   .hero-pills {
     @apply grid max-w-2xl gap-x-5 gap-y-2.5;
-    /* Zelfde gedrag als .grid-schaal: twee kolommen bij normale tekst, één
-       bij tekst op 200%, in plaats van woorden die letter voor letter breken. */
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(6.5rem, calc(50% - 1rem))), 1fr));
+    /* D-2: op de telefoon één kolom, en alle regels even hoog (1fr). */
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
   }
   @media (min-width: 768px) {
     .hero-pills {
-      @apply inline-grid grid-cols-2 gap-x-8 gap-y-3 rounded-2xl border border-white/20 bg-white/10 py-4 px-[20px] backdrop-blur-md;
+      @apply inline-grid grid-cols-2 items-start gap-x-8 gap-y-3 rounded-2xl border border-white/20 bg-white/10 py-4 px-[20px] backdrop-blur-md;
+      /* D-2: vaste twee kolommen op de computer, zonder gelijke rijhoogte,
+         zodat een kaart niet leeg wordt getrokken als het aantal oneven is. */
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: auto;
       box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 18px 40px -16px rgb(0 0 0 / 0.55);
     }
   }
@@ -971,7 +980,7 @@
   /* 51 plaatslinks op 44px zou de footer verdubbelen; deze zijn breed, dus
      40px hoogte is hier de afweging tussen raakbaarheid en lengte. */
   .footer-city-tag {
-    @apply inline-flex items-center min-h-[40px] bg-ink-800 text-gray-300 hover:bg-blue-600 hover:text-white px-3.5 py-2 rounded-full text-sm transition-colors border border-ink-700/50;
+    @apply inline-flex items-center min-h-[44px] bg-ink-800 text-gray-300 hover:bg-blue-600 hover:text-white px-3.5 py-2 rounded-full text-sm transition-colors border border-ink-700/50;
   }
 
   /* ============================================

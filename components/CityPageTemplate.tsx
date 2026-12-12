@@ -66,13 +66,13 @@ const computerhulpConfig: VariantConfig = {
   // als bij de student-variant.
   heroImage: '/hero-tafel.webp',
   heroImageLoose: '/hero-tafel-los.webp',
-  heroAlt: (cityName) => `HBO-student legt aan de keukentafel iets uit op de laptop aan een oudere klant in ${cityName}`,
+  heroAlt: (cityName) => `HBO ICT-student legt aan de keukentafel iets uit op de laptop aan een oudere klant in ${cityName}`,
   heroTitle: (cityName) => (
     <>Computerhulp aan huis <span className="hero-highlight">{cityName}</span></>
   ),
   heroDescription: (cityName) => (
     <>
-      Heeft u hulp nodig bij uw computer, printer, internet, e-mail, tablet of telefoon? Een geduldige HBO IT-student komt bij u thuis in {cityName}, lost het op en legt het rustig uit. <strong>Meestal binnen 24 uur.</strong>
+      Heeft u hulp nodig bij uw computer, printer, internet, e-mail, tablet of telefoon? Een geduldige HBO ICT-student komt bij u thuis in {cityName} en legt het rustig uit.
     </>
   ),
   servicesTitle: (cityName) => `Computerhulp aan huis ${cityName}`,
@@ -91,23 +91,23 @@ const studentConfig: VariantConfig = {
   // ligt 70% ink over de hero, en zo is de foto echt te zien.
   heroImage: '/hero-deur.webp',
   heroImageLoose: '/hero-deur-los.webp',
-  heroAlt: (cityName) => `HBO-student belt aan bij een oudere vrouw in ${cityName}, die hem in de deuropening begroet`,
+  heroAlt: (cityName) => `HBO ICT-student belt aan bij een oudere vrouw in ${cityName}, die hem in de deuropening begroet`,
   heroTitle: (cityName) => (
     <>Student aan huis <span className="hero-highlight">{cityName}</span></>
   ),
   heroDescription: (cityName) => (
     <>
-      Heeft u hulp nodig bij uw computer, printer, internet, e-mail, tablet of telefoon? Dan komt er een geduldige HBO IT-student aan huis in {cityName}, die het oplost en rustig uitlegt.
+      Heeft u hulp nodig bij uw computer, printer, internet, e-mail, tablet of telefoon? Dan komt er een geduldige HBO ICT-student aan huis in {cityName}, die het oplost en rustig uitlegt.
     </>
   ),
   servicesTitle: (cityName) => `Waar we u mee helpen in ${cityName}`,
-  servicesDescription: 'Van een laptopprobleem tot smart home, onze HBO-studenten helpen u graag',
+  servicesDescription: 'Van een laptopprobleem tot smart home, onze HBO ICT-studenten helpen u graag',
   whyTitle: 'Waarom een student aan huis?',
   benefits: [
-    { icon: 'users', title: 'Geduldige HBO-studenten', desc: 'Jonge specialisten die uitleggen stap voor stap. Geen vaktermen, wel helder.' },
-    { icon: 'clock', title: 'Meestal binnen 24 uur bij u thuis', desc: 'Geen wachtlijst. Meestal de volgende dag al bij u aan de keukentafel.' },
-    { icon: 'home', title: 'Gewoon thuis blijven', desc: 'U hoeft nergens naartoe. Wij komen bij u en lossen het ter plekke op.' },
-    { icon: 'money', title: 'Betalen pas na afloop', desc: 'Eerst u tevreden, dan betalen, via Tikkie. Geen abonnement, geen verborgen kosten.' },
+    { icon: 'users', title: 'Geduldige HBO ICT-studenten', desc: 'Jonge specialisten die uitleggen stap voor stap. Geen vaktermen, wel helder.' },
+    { icon: 'clock', title: 'Vaak op dezelfde dag of de volgende dag bij u thuis', desc: 'Geen wachtlijst. Vaak op dezelfde dag of de volgende dag bij u aan de keukentafel.' },
+    { icon: 'home', title: 'Gewoon thuis blijven', desc: 'U hoeft nergens naartoe. Wij komen bij u en helpen u ter plekke.' },
+    { icon: 'money', title: 'Betalen pas na afloop', desc: 'Geen abonnement, geen verborgen kosten.' },
   ],
   neighborhoodsSectionTitle: (city) => `Student aan huis in alle wijken van ${city.name}`,
   neighborhoodsSectionDescription: (cityName) =>
@@ -138,17 +138,17 @@ export function generateComputerhulpPageMetadata(city: City): Metadata {
      kortere variant zodat de naam nooit wordt afgekapt. */
   const title =
     [
-      `Computerhulp aan huis ${city.name} | Meestal binnen 24 uur`,
+      `Computerhulp aan huis ${city.name} | Vaak op dezelfde dag of de volgende dag`,
       `Computerhulp aan huis ${city.name} | Snel bij u thuis`,
-    ].find((t) => t.length <= 60) ?? `Computerhulp ${city.name} | Meestal binnen 24 uur`
+    ].find((t) => t.length <= 60) ?? `Computerhulp ${city.name} | Vaak op dezelfde dag of de volgende dag`
   return {
     title,
-    description: fit160(`Computerhulp aan huis in ${city.name}${villageSuffix(city)}: computer, laptop, printer en wifi. Meestal binnen 24 uur bij u thuis. Bel ${BUSINESS.PHONE}.`,
-      `Computerhulp aan huis in ${city.name}: computer, laptop, printer en wifi. Meestal binnen 24 uur bij u thuis. Bel ${BUSINESS.PHONE}.`),
+    description: fit160(`Computerhulp aan huis in ${city.name}${villageSuffix(city)}: computer, laptop, printer en wifi. Vaak op dezelfde dag of de volgende dag bij u thuis. Bel ${BUSINESS.PHONE}.`,
+      `Computerhulp aan huis in ${city.name}: computer, laptop, printer en wifi. Vaak op dezelfde dag of de volgende dag bij u thuis. Bel ${BUSINESS.PHONE}.`),
     openGraph: {
       images: OG_IMAGE,
-      title: `Computerhulp aan huis ${city.name} | Meestal binnen 24 uur`,
-      description: `Computerhulp aan huis in ${city.name}. Computer, laptop, printer, wifi, smartphone, tablet en camera. Meestal binnen 24 uur bij u thuis.`,
+      title: `Computerhulp aan huis ${city.name} | Vaak op dezelfde dag of de volgende dag`,
+      description: `Computerhulp aan huis in ${city.name}. Computer, laptop, printer, wifi, smartphone, tablet en camera. Vaak op dezelfde dag of de volgende dag bij u thuis.`,
       type: 'website',
       url: `https://computerhulpzh.nl/computerhulp-aan-huis-${city.slug}`,
     },
@@ -160,21 +160,21 @@ export function generateComputerhulpPageMetadata(city: City): Metadata {
 
 export function generateStudentPageMetadata(city: City): Metadata {
   /* Zoekers op 'student aan huis [plaats]' vergelijken met abonnementsdiensten: de titel en
-     omschrijving noemen daarom wat ons onderscheidt (HBO-student, geen abonnement, prijs). */
+     omschrijving noemen daarom wat ons onderscheidt (HBO ICT-student, geen abonnement, prijs). */
   const title =
     [
-      `Student aan huis ${city.name} | HBO-student, geen abonnement`,
+      `Student aan huis ${city.name} | HBO ICT-student, geen abonnement`,
       `Student aan huis ${city.name} | Geen abonnement`,
-      `Student aan huis ${city.name} | Meestal binnen 24 uur`,
+      `Student aan huis ${city.name} | Vaak op dezelfde dag of de volgende dag`,
     ].find((t) => t.length <= 60) ?? `Student aan huis ${city.name}`
   return {
     title,
-    description: fit160(`Student aan huis in ${city.name}${villageSuffix(city)}: een geduldige HBO-student voor computer, laptop en wifi. ${PRICING.PER_QUARTER} per kwartier, geen abonnement.`,
-      `Student aan huis in ${city.name}: een geduldige HBO-student voor computer, laptop en wifi. ${PRICING.PER_QUARTER} per kwartier, geen abonnement.`),
+    description: fit160(`Student aan huis in ${city.name}${villageSuffix(city)}: een geduldige HBO ICT-student voor computer, laptop en wifi. ${PRICING.PER_QUARTER} per kwartier, geen abonnement.`,
+      `Student aan huis in ${city.name}: een geduldige HBO ICT-student voor computer, laptop en wifi. ${PRICING.PER_QUARTER} per kwartier, geen abonnement.`),
     openGraph: {
       images: OG_IMAGE,
       title: `Student aan huis ${city.name} | Geen abonnement`,
-      description: `Student aan huis in ${city.name}. Computerhulp door HBO-studenten. Meestal binnen 24 uur, ${PRICING.TRAVEL} voorrijkosten. Bel ${BUSINESS.PHONE}.`,
+      description: `Student aan huis in ${city.name}. Computerhulp door HBO ICT-studenten. Vaak op dezelfde dag of de volgende dag, ${PRICING.TRAVEL} voorrijkosten. Bel ${BUSINESS.PHONE}.`,
       type: 'website',
       url: `https://computerhulpzh.nl/student-aan-huis-${city.slug}`,
     },
@@ -196,10 +196,10 @@ function generateStructuredData(city: City, variant: CityPageVariant) {
   const cityDescription = variant === 'computerhulp'
     ? (content
         ? `Professionele computerhulp aan huis in ${city.name} (${content.region}). ${content.description.split('.')[0]}. Hulp bij computer, laptop, printer, wifi, smartphone, tablet, camera en smart home, opgelost bij u thuis.`
-        : `Professionele computerhulp aan huis in ${city.name}. Hulp bij computer, laptop, printer, wifi, smartphone, tablet, camera en smart home. Meestal binnen 24 uur, ${PRICING.TRAVEL} voorrijkosten.`)
+        : `Professionele computerhulp aan huis in ${city.name}. Hulp bij computer, laptop, printer, wifi, smartphone, tablet, camera en smart home. Vaak op dezelfde dag of de volgende dag, ${PRICING.TRAVEL} voorrijkosten.`)
     : (content
-        ? `HBO-studenten aan huis in ${city.name} (${content.region}). ${content.description.split('.')[0]}. Computerhulp door geduldige HBO-studenten bij u thuis.`
-        : `Computerhulp aan huis door HBO-studenten in ${city.name} en omgeving. Hulp bij computer, laptop, tablet, smartphone en internet.`)
+        ? `HBO ICT-studenten aan huis in ${city.name} (${content.region}). ${content.description.split('.')[0]}. Computerhulp door geduldige HBO ICT-studenten bij u thuis.`
+        : `Computerhulp aan huis door HBO ICT-studenten in ${city.name} en omgeving. Hulp bij computer, laptop, tablet, smartphone en internet.`)
 
   // De dienst is wél per stad anders, dus hier mag en moet de stad in staan.
   // cityDescription is de rijkere van de twee (hij haalt een zin uit de echte
@@ -278,8 +278,7 @@ function generateStructuredData(city: City, variant: CityPageVariant) {
           unitCode: 'MIN',
           unitText: 'minuten'
         },
-        ...(variant === 'computerhulp' ? { minPrice: String(PRICING.MINIMUM_TOTAL_NUM) } : {}),
-        description: `Minimaal 3 kwartier (${PRICING.MINIMUM_TOTAL} totaal)`
+        description: 'Minimaal 3 kwartier'
       }
     }
   }
@@ -364,7 +363,7 @@ function getComputerhulpFaqDisplayData(city: City) {
     },
     {
       question: `Hoe snel kunnen jullie in ${city.name} komen?`,
-      answer: `Meestal zijn we binnen 24 uur bij u. Is het dringend? Dan proberen we het vaak nog dezelfde dag te regelen. We zijn 7 dagen per week bereikbaar.`
+      answer: `Hulp komt vaak op dezelfde dag of de volgende dag, met flexibele afspraken. Is het dringend? Dan proberen we het vaak nog dezelfde dag te regelen. We zijn 7 dagen per week bereikbaar.`
     },
     {
       question: `Waar kunnen jullie mee helpen?`,
@@ -393,7 +392,7 @@ function getStudentFaqDisplayData(city: City) {
     },
     {
       question: `Hoe snel kunnen jullie in ${city.name} langskomen?`,
-      answer: `Meestal zijn we binnen 24 uur bij u. Is het dringend? Dan proberen we het vaak nog dezelfde dag te regelen. We zijn 7 dagen per week bereikbaar, ook 's avonds.`
+      answer: `Hulp komt vaak op dezelfde dag of de volgende dag, met flexibele afspraken. Is het dringend? Dan proberen we het vaak nog dezelfde dag te regelen. We zijn 7 dagen per week bereikbaar, ook 's avonds.`
     },
     {
       question: 'Waar kunnen jullie mee helpen?',
@@ -452,14 +451,14 @@ function ComputerhulpContentSection({ city }: { city: City }) {
                     <strong className="text-gray-900">Computerhulp aan huis in {city.name}</strong>: {descLead} Wij komen bij u thuis voor uw computer, laptop, printer, wifi, tablet of telefoon. Gewoon bij u aan de keukentafel.
                   </p>
                   <p>
-                    {neighborhoodText}, onze HBO-student komt gewoon bij u langs. U hoeft nergens naartoe, wij komen naar u toe.
+                    {neighborhoodText}, onze HBO ICT-student komt gewoon bij u langs. U hoeft nergens naartoe, wij komen naar u toe.
                   </p>
                   {descParas.map((para, idx) => (
                     <p key={idx}>{para}</p>
                   ))}
                   {/* Hier stonden twee alinea's die op alle 51 stadspagina's
                       woordelijk gelijk waren ("Wij kennen ... goed", "lossen
-                      onze HBO-studenten dagelijks op"). Wat wél per stad
+                      onze HBO ICT-studenten dagelijks op"). Wat wél per stad
                       verschilt zijn de highlights uit cityContent; die werden
                       alleen getest en nergens getoond. */}
                   {content.highlights.length > 0 && (
@@ -479,13 +478,13 @@ function ComputerhulpContentSection({ city }: { city: City }) {
                     <strong className="text-gray-900">Computerhulp aan huis in {city.name}</strong>: handig als uw computer, laptop, printer, wifi, smartphone, tablet of camera niet meer doet wat u wilt. U hoeft nergens naartoe, wij komen gewoon bij u thuis.
                   </p>
                   <p>
-                    Of u nu in het centrum van {city.name} woont of wat verder weg, meestal zijn we binnen 24 uur bij u. Ook in de avonduren en in het weekend.
+                    Of u nu in het centrum van {city.name} woont of wat verder weg. Ook in de avonduren en in het weekend.
                   </p>
                   <p>
                     Of het nu gaat om een trage computer, een printer die niet wil, wifi die wegvalt of een nieuwe smartphone of camera die ingesteld moet worden, wij zoeken het rustig uit en zorgen dat alles weer werkt.
                   </p>
                   <p>
-                    Veelvoorkomende problemen die wij tegenkomen zijn trage computers door verouderde software, printers die na een update niet meer verbinden, wifi die op bepaalde plekken wegvalt, smartphones en tablets die ingesteld moeten worden, smart-tv&apos;s die niet met streamingdiensten verbinden, en e-mail die opnieuw ingesteld moet worden. Dit soort problemen lossen onze HBO-studenten dagelijks op.
+                    Veelvoorkomende problemen die wij tegenkomen zijn trage computers door verouderde software, printers die na een update niet meer verbinden, wifi die op bepaalde plekken wegvalt, smartphones en tablets die ingesteld moeten worden, smart-tv&apos;s die niet met streamingdiensten verbinden, en e-mail die opnieuw ingesteld moet worden. Bij dit soort problemen helpen onze HBO ICT-studenten.
                   </p>
                 </>
               )}
@@ -513,7 +512,7 @@ function ComputerhulpContentSection({ city }: { city: City }) {
                 </div>
                 <div>
                   <div className="font-semibold text-gray-900 mb-1">Snel geregeld</div>
-                  <div className="text-gray-600">Meestal is het probleem in één bezoek opgelost.</div>
+                  <div className="text-gray-600">De meeste problemen worden binnen de minimale afname opgelost.</div>
                 </div>
               </li>
               <li className="icoon-rij flex items-start gap-4">
@@ -567,7 +566,7 @@ function StudentContentSection({ city }: { city: City }) {
 
         <div className="prose prose-lg max-w-none">
           <p className="body-copy text-gray-700 mb-6">
-            <strong>Een HBO-student uit de buurt.</strong> {city.name} ligt voor ons dichtbij. Meestal staat er binnen 24 uur iemand bij u aan de deur, ook ’s avonds en in het weekend.
+            <strong>Een HBO ICT-student uit de buurt.</strong> {city.name} ligt voor ons dichtbij. We komen ook ’s avonds en in het weekend.
           </p>
           <p className="body-copy text-gray-700 mb-6">
             De student komt naar {kernen}, luistert eerst naar wat u dwarszit en gaat dan pas aan de slag, op uw eigen{' '}
@@ -706,9 +705,9 @@ export default function CityPageTemplate({ city, variant }: CityPageTemplateProp
 
       <Hero
         pills={[
-          { icon: 'academic-cap', label: 'Betrouwbare HBO-studenten' },
           { icon: 'check', label: 'Betalen pas achteraf' },
           { icon: 'calendar', label: '7 dagen per week' },
+          { icon: 'clock', label: 'Vaak vandaag of morgen geholpen' },
         ]}
         imageSrc={config.heroImage}
         imageLooseMobile={config.heroImageLoose}
@@ -719,9 +718,9 @@ export default function CityPageTemplate({ city, variant }: CityPageTemplateProp
         trustLine=""
       />
 
-      {/* Vaste volgorde voor beide varianten: feiten → diensten → reviews
-          → hoe → waarom → stadstekst → FAQ → CTA. Wat per variant verschilt
-          zit in config. */}
+      {/* Vaste volgorde voor beide varianten: diensten → prijs → reviews
+          → waarom → hoe → stadstekst → FAQ → CTA (besluit 13 dec). Wat per
+          variant verschilt zit in config. */}
       <ServicesSection
         eyebrow={variant === 'computerhulp' ? 'Onze hulp' : 'Waar de student mee helpt'}
         title={variant === 'computerhulp' ? `Waar wij u mee helpen in ${city.name}` : `Waar de student u in ${city.name} mee helpt`}
@@ -735,20 +734,17 @@ export default function CityPageTemplate({ city, variant }: CityPageTemplateProp
       {/* De computerhulp-variant heeft hero-tafel als hero; comfort-tafel
           toont dezelfde twee mensen, dus die krijgt de standaardfoto. De
           studentvariant heeft hero-deur en houdt de keukentafel. */}
+      <PricingSection cityName={city.name} />
+
+      <TestimonialsSection
+        testimonials={HUB_TESTIMONIALS}
+      />
       <ComfortSection
         cityName={city.name}
         variant={variant}
         {...(variant === 'student' ? { imageSrc: '/comfort-tafel.webp', imagePosition: '90% center' } : {})}
       />
 
-      {/* Prijs direct na de diensten: dat is de volgorde waarin
-          mensen het vragen, en zonder dit blok stond er nergens
-          boven de FAQ een bedrag. */}
-
-      <TestimonialsSection
-        testimonials={HUB_TESTIMONIALS}
-      />
-      <PricingSection cityName={city.name} />
 
       <HowItWorksSection />
 
@@ -805,7 +801,7 @@ export default function CityPageTemplate({ city, variant }: CityPageTemplateProp
               </h2>
               <p className="section-subtitle mb-8">
                 Rond {city.name} liggen meer dorpen en kernen. Wij komen in alle dorpen en wijken
-                van {city.name}, voor dezelfde prijs en meestal binnen 24 uur. Voorrijden kost {PRICING.TRAVEL},
+                van {city.name}, voor dezelfde prijs. Voorrijden kost {PRICING.TRAVEL},
                 waar u in {city.name} ook woont.
               </p>
               <div className="flex flex-wrap gap-3">
@@ -873,10 +869,6 @@ export default function CityPageTemplate({ city, variant }: CityPageTemplateProp
             <span className="flex items-center gap-2">
               <Icon name="check-circle" className="w-4 h-4 text-blue-200" aria-hidden="true" />
               Ook avonden tot {HOURS.CLOSE}
-            </span>
-            <span className="flex items-center gap-2">
-              <Icon name="check-circle" className="w-4 h-4 text-blue-200" aria-hidden="true" />
-              Meestal binnen 24 uur geholpen
             </span>
           </div>
         </div>

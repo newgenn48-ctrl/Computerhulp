@@ -15,10 +15,10 @@ import TestimonialsSection from '@/components/sections/TestimonialsSection'
 
 export const metadata: Metadata = {
   title: 'Computerhulp voor senioren aan huis | Geduldig uitgelegd',
-  description: `Computerhulp voor senioren aan huis in ${BUSINESS.REGION}. Geduldig en in uw tempo: laptop, wifi, printer en tablet. Meestal binnen 24 uur. Bel ${BUSINESS.PHONE}.`,
+  description: `Computerhulp voor senioren aan huis in ${BUSINESS.REGION}. Geduldig en in uw tempo: laptop, wifi, printer en tablet. Hulp komt vaak op dezelfde dag of de volgende dag, met flexibele afspraken. Bel ${BUSINESS.PHONE}.`,
   openGraph: {
-    title: 'Computerhulp voor senioren | HBO-student aan huis',
-    description: `Computerhulp voor senioren in ${BUSINESS.REGION}: uw HBO-student aan huis. Meestal binnen 24 uur bij u thuis. ${PRICING.TRAVEL} voorrijkosten. ${PRICING.PER_QUARTER} per kwartier.`,
+    title: 'Computerhulp voor senioren | HBO ICT-student aan huis',
+    description: `Computerhulp voor senioren in ${BUSINESS.REGION}: uw HBO ICT-student aan huis. Vaak op dezelfde dag of de volgende dag bij u thuis. ${PRICING.TRAVEL} voorrijkosten. ${PRICING.PER_QUARTER} per kwartier.`,
     type: 'website',
     url: 'https://computerhulpzh.nl/diensten/computerhulp-senioren',
     siteName: 'Computerhulp Zuid-Holland',
@@ -45,7 +45,7 @@ const serviceData = {
   serviceType: 'Computerhulp aan huis',
   provider: { '@id': 'https://computerhulpzh.nl/#localbusiness' },
   areaServed: { '@type': 'State', name: 'Zuid-Holland' },
-  description: `Professionele computerhulp voor senioren aan huis voor particulieren in ${BUSINESS.REGION}. Wij lossen computer, laptop, printer, wifi en andere IT-problemen snel en vakkundig op.`,
+  description: `Professionele computerhulp voor senioren aan huis voor particulieren in ${BUSINESS.REGION}. Wij helpen bij computer, laptop, printer, wifi en andere IT-problemen, vakkundig en rustig.`,
   offers: {
     '@type': 'Offer',
     price: PRICING.PER_QUARTER_NUM.toString(),
@@ -102,7 +102,7 @@ const faqData = {
       name: `Wat kost computerhulp voor senioren?`,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `We rekenen ${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier (${PRICING.MINIMUM_TOTAL}). Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. U betaalt achteraf, via pin, contant of Tikkie.`
+        text: `We rekenen ${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier. Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. U betaalt achteraf, via pin, contant of Tikkie.`
       }
     }
   ]
@@ -152,16 +152,17 @@ export default function ComputerhulpSeniorenPage() {
         imageLooseMobile="/dienst-senioren-los.webp"
         imageAlt="Oudere vrouw werkt zelf op de laptop, de student kijkt naast haar mee"
         ariaLabel="Computerhulp voor Senioren hero"
-        eyebrow={<>Voor senioren · {BUSINESS.REGION}</>}
+        eyebrow={<>Voor senioren · <span className="whitespace-nowrap">{BUSINESS.REGION}</span></>}
         title={<><span className="hero-highlight">Computerhulp</span> voor senioren aan huis</>}
         descriptions={[
-          <>Heeft u hulp nodig bij uw computer, tablet of telefoon? Een trage computer, vreemde meldingen of iets dat niet werkt? Een HBO-student komt bij u thuis en legt alles <strong>rustig uit, op uw tempo</strong>.</>,
+          <>Heeft u hulp nodig bij uw computer, tablet of telefoon? Een trage computer, vreemde meldingen of iets dat niet werkt? Een HBO ICT-student komt bij u thuis en legt alles <strong>rustig uit, op uw tempo</strong>.</>,
         ]}
         trustLine=""
         pills={[
           { icon: 'money', label: 'Betaalbare tarieven' },
           { icon: 'book', label: 'IT-studenten uit de regio' },
           { icon: 'check', label: '7 dagen per week' },
+          { icon: 'clock', label: 'Vaak vandaag of morgen geholpen' },
         ]}
       />
 
@@ -189,16 +190,16 @@ export default function ComputerhulpSeniorenPage() {
         </div>
       </section>
 
-      <HowItWorksSection />
-
-      {/* Pricing Section */}
+      {/* Prijs direct na de diensten, reviews direct na de prijs (besluit 13 dec) */}
+      <PricingSection />
 
       {/* Testimonials - Swipeable Carousel */}
       <TestimonialsSection
         testimonials={SHORT_TESTIMONIALS}
         subtitle="Ervaringen van klanten uit heel Zuid-Holland"
       />
-      <PricingSection />
+
+      <HowItWorksSection />
 
       {/* SEO Content Section */}
       <section className="py-12 lg:py-16 bg-surface" aria-labelledby="seo-content-heading">
@@ -249,7 +250,7 @@ export default function ComputerhulpSeniorenPage() {
                 <div className="relative h-80 lg:h-96 rounded-2xl overflow-hidden shadow-xl mb-8">
                   <Image
                     src="/comfort-tafel.webp"
-                    alt="HBO-student legt aan de keukentafel iets uit op de laptop aan een oudere vrouw"
+                    alt="HBO ICT-student legt aan de keukentafel iets uit op de laptop aan een oudere vrouw"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -288,7 +289,7 @@ export default function ComputerhulpSeniorenPage() {
               { q: `Kunnen jullie het opschrijven, zodat ik het kan nalezen?`, a: `Ja. De belangrijkste stappen zetten we voor u op papier, in duidelijke taal, zodat u ze later rustig zelf kunt herhalen.` },
               { q: `Mag mijn zoon of dochter erbij zijn?`, a: `Natuurlijk, dat is zelfs handig. Vier oren onthouden meer dan twee, en uw familie weet daarna precies hoe alles is ingesteld.` },
               { q: `Helpen jullie ook met de tablet en de telefoon?`, a: `Zeker. Van tablet tot telefoon: instellen, apps, foto's en videobellen met de kleinkinderen, u zegt maar waar u mee zit.` },
-              { q: `Wat kost computerhulp voor senioren?`, a: `We rekenen ${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier (${PRICING.MINIMUM_TOTAL}). Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. U betaalt achteraf, via pin, contant of Tikkie.` },
+              { q: `Wat kost computerhulp voor senioren?`, a: `We rekenen ${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier. Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. U betaalt achteraf, via pin, contant of Tikkie.` },
             ].map((faq, idx) => (
               <details key={idx} className="group faq-item">
                 <summary className="faq-summary">

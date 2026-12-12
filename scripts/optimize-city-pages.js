@@ -1,3 +1,5 @@
+// VEROUDERD: dit script zet tekst terug met "Vanaf €43,50" en tijdclaims ("binnen 24u")
+// die niet meer kloppen. Niet meer draaien. Eerst de tekst controleren tegen kantoor/kennis/regels.md.
 const fs = require('fs');
 const path = require('path');
 

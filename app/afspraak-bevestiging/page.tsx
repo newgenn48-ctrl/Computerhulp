@@ -6,7 +6,7 @@ import { BUSINESS, PRICING, HOURS } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'Afspraak ontvangen | Computerhulp aan huis',
-  description: 'Bedankt voor uw afspraakaanvraag. We bellen u meestal binnen een uur terug.',
+  description: 'Bedankt voor uw afspraakaanvraag. We bellen u terug. Hulp komt vaak op dezelfde dag of de volgende dag, met flexibele afspraken.',
   robots: {
     index: false,
     follow: false,
@@ -44,15 +44,15 @@ export default function AfspraakBevestigingPage() {
                   <li className="flex items-start gap-3">
                     <span className="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-sm">1</span>
                     <div>
-                      <p className="font-semibold text-gray-900">Meestal binnen 1 uur</p>
+                      <p className="font-semibold text-gray-900">Vaak vandaag of morgen geholpen</p>
                       <p className="text-gray-700">We bellen u om een concrete afspraak in te plannen</p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-sm">2</span>
                     <div>
-                      <p className="font-semibold text-gray-900">Meestal binnen 24 uur</p>
-                      <p className="text-gray-700">Uw computerhulp komt bij u thuis en helpt u rustig verder</p>
+                      <p className="font-semibold text-gray-900">Met flexibele afspraken</p>
+                      <p className="text-gray-700">Onze HBO ICT-student komt bij u thuis en helpt u rustig verder</p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
@@ -92,7 +92,7 @@ export default function AfspraakBevestigingPage() {
               <div className="border-t pt-6">
                 <h3 className="font-bold text-gray-900 mb-4">Wat u kunt verwachten</h3>
                 <div className="grid sm:grid-cols-2 gap-4">
-                  {[`${PRICING.TRAVEL} voorrijkosten`, `Transparant tarief ${PRICING.PER_QUARTER}/kwartier`, 'HBO-student, uitleg in gewone taal', 'Meestal direct ter plekke geholpen'].map((item, idx) => (
+                  {[`${PRICING.TRAVEL} voorrijkosten`, `Transparant tarief ${PRICING.PER_QUARTER}/kwartier`, 'HBO ICT-student, uitleg in gewone taal', 'De meeste problemen worden binnen de minimale afname opgelost'].map((item, idx) => (
                     <div key={idx} className="flex items-start gap-3">
                       <Icon name="check" className="w-6 h-6 text-blue-600 flex-shrink-0" strokeWidth={2} aria-hidden="true" />
                       <p className="text-gray-700">{item}</p>

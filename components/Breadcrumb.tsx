@@ -27,6 +27,8 @@ export default function Breadcrumb() {
     return null
   }
 
+  const lichteBalk = pathname === '/tarieven' || pathname === '/contact'
+
   const pathSegments = pathname.split('/').filter(segment => segment)
 
   const breadcrumbItems: BreadcrumbItem[] = [
@@ -78,7 +80,11 @@ export default function Breadcrumb() {
           viel de hele balk achter de header en was hij op geen enkele pagina
           te zien. De pagina's die hierop volgen hebben hun eigen bovenmarge
           daarom kleiner gekregen. */}
-      <nav aria-label="Breadcrumb" className="bg-surface border-b border-gray-200 pt-[4.75rem]">
+      {/* D-5: op /tarieven en /contact geen grijze band, alleen een haarlijn. */}
+      <nav
+        aria-label="Breadcrumb"
+        className={`${lichteBalk ? '' : 'bg-surface '}border-b border-gray-200 pt-[4.75rem]`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1">
           <ol className="flex items-center gap-2 text-sm text-gray-600 flex-wrap">
             {breadcrumbItems.map((item, index) => (

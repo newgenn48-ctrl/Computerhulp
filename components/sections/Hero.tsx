@@ -63,11 +63,11 @@ interface HeroProps {
   trustLine?: ReactNode
 }
 
-/* Hier stond HeroTrustLinks: vijf sterren met "Uitstekend op Trustpilot",
-   als link naar #reviews. Op 5 dec 2026 op verzoek van de eigenaar uit alle
-   hero's gehaald, net als eerder (3 dec) de link "Bekijk wat het kost".
-   Niet terugzetten. De pagina's geven nu trustLine="" mee, omdat de
-   standaardregel "Meestal binnen 24 uur" al vet in de herotekst staat. */
+/* Sterren boven de knoppen: 4,8 uit 53 beoordelingen op Trustpilot. De eerste
+   versie (HeroTrustLinks, als link naar #reviews) is op 5 dec 2026 op verzoek
+   van de eigenaar uit alle hero's gehaald. Op 13 dec 2026 heeft de eigenaar
+   gevraagd ze terug te zetten, nu als gewone tekst zonder link (zie
+   kantoor/besluiten.md). De link "Bekijk wat het kost" blijft weg (3 dec). */
 
 /**
  * Eén shared Hero voor alle landingspagina's.
@@ -86,7 +86,7 @@ export default function Hero({
   title,
   descriptions = [],
   pills,
-  trustLine = 'Meestal binnen 24 uur bij u thuis',
+  trustLine = 'Vaak vandaag of morgen geholpen',
 }: HeroProps) {
   return (
     <section
@@ -144,6 +144,15 @@ export default function Hero({
           {descriptions.map((desc, i) => (
             <p key={i} className="hero-description">{desc}</p>
           ))}
+
+          <p className="hero-trust flex-wrap gap-x-2 gap-y-1 mb-4">
+            <span className="inline-flex" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Icon key={i} name="star" className="w-4 h-4 text-yellow-400" aria-hidden="true" />
+              ))}
+            </span>
+            <span>4,8 · Uitstekend op Trustpilot</span>
+          </p>
 
           <div className="flex flex-col sm:flex-row gap-3 mb-3">
             <a

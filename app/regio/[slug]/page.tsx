@@ -35,15 +35,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     /* Google toont ~160 tekens. Met drie plaatsnamen past het bij de meeste
        regio's; bij lange namen vallen we terug op een variant zonder opsomming. */
     description: (() => {
-      const lang = `Computerhulp aan huis in ${inRegio}: ${region.cities.slice(0, 3).map(c => c.name).join(', ')} en meer. Een HBO IT-student bij u thuis, meestal binnen 24 uur.`
+      const lang = `Computerhulp aan huis in ${inRegio}: ${region.cities.slice(0, 3).map(c => c.name).join(', ')} en meer. Een HBO ICT-student bij u thuis, vaak op dezelfde dag of de volgende dag, met flexibele afspraken.`
       return lang.length <= 160
         ? lang
-        : `Computerhulp aan huis in ${inRegio}, ${region.cities.length} plaatsen. Een HBO IT-student komt bij u thuis en legt alles rustig uit, meestal binnen 24 uur.`
+        : `Computerhulp aan huis in ${inRegio}, ${region.cities.length} plaatsen. Een HBO ICT-student komt bij u thuis en legt alles rustig uit, vaak op dezelfde dag of de volgende dag, met flexibele afspraken.`
     })(),
     openGraph: {
       images: OG_IMAGE,
       title,
-      description: `Computerhulp aan huis in ${inRegio}. Meestal binnen 24 uur bij u thuis.`,
+      description: `Computerhulp aan huis in ${inRegio}. Vaak op dezelfde dag of de volgende dag bij u thuis.`,
       type: 'website',
       url: `${BUSINESS.URL}/regio/${region.slug}`,
     },
@@ -80,15 +80,15 @@ export default async function RegioPage({ params }: PageProps) {
     },
     {
       q: `Hoe snel kunt u in ${region.name} langskomen?`,
-      a: `Meestal zijn we binnen 24 uur bij u thuis. Heeft u haast, dan lukt het vaak nog dezelfde dag. We zijn ${HOURS.DAYS} bereikbaar van ${HOURS.OPEN} tot ${HOURS.CLOSE} uur, ook 's avonds en in het weekend, zonder toeslag.`,
+      a: `Hulp komt vaak op dezelfde dag of de volgende dag, met flexibele afspraken. Heeft u haast, dan lukt het vaak nog dezelfde dag. We zijn ${HOURS.DAYS} bereikbaar van ${HOURS.OPEN} tot ${HOURS.CLOSE} uur, ook 's avonds en in het weekend, zonder toeslag.`,
     },
     {
       q: `Wat kost computerhulp in ${region.name}?`,
-      a: `${PRICING.PER_QUARTER} per kwartier, met een minimale afname van 3 kwartier. De meeste problemen zijn daarbinnen opgelost. Voorrijden kost ${PRICING.TRAVEL}. U betaalt pas achteraf, via pin, contant of Tikkie.`,
+      a: `${PRICING.PER_QUARTER} per kwartier, met een minimale afname van 3 kwartier. De meeste problemen worden binnen de minimale afname opgelost. Voorrijden kost ${PRICING.TRAVEL}. U betaalt pas achteraf, via pin, contant of Tikkie.`,
     },
     {
       q: 'Wie komt er bij mij thuis?',
-      a: `Een HBO IT-student uit de regio. Wilt u vooraf weten wie er komt, bel dan ${BUSINESS.PHONE}; dan zeggen we wie er ingepland staat.`,
+      a: `Een HBO ICT-student uit de regio. Wilt u vooraf weten wie er komt, bel dan ${BUSINESS.PHONE}; dan zeggen we wie er ingepland staat.`,
     },
     {
       q: 'Moet ik mijn computer ergens naartoe brengen?',
@@ -134,12 +134,12 @@ export default async function RegioPage({ params }: PageProps) {
       <Hero
         imageSrc="/hero-tafel.webp"
         imageLooseMobile="/hero-tafel-los.webp"
-        imageAlt={`HBO-student legt aan de keukentafel iets uit op de laptop aan een oudere klant in ${region.name}`}
+        imageAlt={`HBO ICT-student legt aan de keukentafel iets uit op de laptop aan een oudere klant in ${region.name}`}
         ariaLabel={`Computerhulp aan huis in ${region.name}`}
         eyebrow={`${region.cities.length} plaatsen in ${inRegio}`}
         title={<>Computerhulp aan huis in <span className="hero-highlight">{region.name}</span></>}
         descriptions={[
-          <>Heeft u hulp nodig bij uw computer, printer, internet, e-mail, tablet of telefoon? Een geduldige HBO IT-student komt bij u thuis in {inRegio}, lost het op en legt het rustig uit. <strong>Meestal binnen 24 uur.</strong></>,
+          <>Heeft u hulp nodig bij uw computer, printer, internet, e-mail, tablet of telefoon? Een geduldige HBO ICT-student komt bij u thuis in {inRegio} en legt het rustig uit.</>,
         ]}
       />
 
@@ -234,11 +234,11 @@ export default async function RegioPage({ params }: PageProps) {
           <p className="body-copy text-gray-700 mb-6">
             Wij komen in {region.cities.length} plaatsen in {inRegio}: {namenZin}. Of u nu in{' '}
             {grootste.join(' of ')} woont of in een kleinere kern ertussen, u betaalt hetzelfde
-            voorrijtarief en we zijn er meestal binnen 24 uur.
+            voorrijtarief.
           </p>
 
           <p className="body-copy text-gray-700 mb-6">
-            Een geduldige HBO IT-student komt bij u thuis en gaat pas aan de slag als duidelijk is
+            Een geduldige HBO ICT-student komt bij u thuis en gaat pas aan de slag als duidelijk is
             wat u dwarszit. Terwijl hij werkt legt hij in gewone woorden uit wat er gebeurt, zodat u
             het de volgende keer zelf kunt. Dat geldt voor{' '}
             <Link href="/diensten/computer-laptop-hulp" className="text-link">computer en laptop</Link>,{' '}
@@ -288,9 +288,6 @@ export default async function RegioPage({ params }: PageProps) {
             </span>
             <span className="flex items-center gap-2">
               <Icon name="check-circle" className="w-4 h-4 text-blue-200" aria-hidden="true" />Ook avonden tot {HOURS.CLOSE}
-            </span>
-            <span className="flex items-center gap-2">
-              <Icon name="check-circle" className="w-4 h-4 text-blue-200" aria-hidden="true" />Meestal binnen 24 uur geholpen
             </span>
           </div>
         </div>

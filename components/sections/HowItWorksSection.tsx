@@ -16,12 +16,12 @@ const steps = [
   {
     step: '2',
     title: 'We kiezen een rustig moment',
-    desc: 'We spreken af wanneer we langskomen en wat u kunt verwachten. Meestal binnen 24 uur.',
+    desc: 'We spreken af wanneer we langskomen en wat u kunt verwachten.',
   },
   {
     step: '3',
     title: 'We helpen aan uw eigen tafel',
-    desc: 'We kijken mee op uw eigen apparaat en lossen het probleem stap voor stap op.',
+    desc: 'We kijken mee op uw eigen apparaat en helpen stap voor stap.',
   },
   {
     step: '4',

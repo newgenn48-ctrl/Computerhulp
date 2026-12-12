@@ -171,7 +171,7 @@ export default function KennisbankPage() {
             </p>
 
             <p className="body-copy text-gray-700">
-              Een geduldige HBO IT-student komt bij u thuis, lost het op en legt in gewone woorden uit
+              Een geduldige HBO ICT-student komt bij u thuis en legt in gewone woorden uit
               wat hij doet. Bel{' '}
               <a href={BUSINESS.PHONE_HREF} translate="no" className="text-link whitespace-nowrap">{BUSINESS.PHONE}</a>{' '}
               of bekijk eerst{' '}

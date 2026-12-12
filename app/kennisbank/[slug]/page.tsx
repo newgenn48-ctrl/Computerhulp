@@ -168,9 +168,9 @@ export default async function KennisbankArtikelPage({ params }: PageProps) {
                 Laat het bij u thuis nakijken
               </h2>
               <p className="body-copy text-white mb-6">
-                Een geduldige HBO IT-student komt langs, kijkt wat er bij ú speelt en legt in gewone
+                Een geduldige HBO ICT-student komt langs, kijkt wat er bij ú speelt en legt in gewone
                 woorden uit wat hij doet. Bereikbaar van {HOURS.OPEN} tot {HOURS.CLOSE},{' '}
-                {HOURS.DAYS}, meestal binnen 24 uur bij u thuis.
+                {HOURS.DAYS}. Vaak vandaag of morgen geholpen.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a

@@ -77,7 +77,7 @@ export const articles: Article[] = [
       { type: 'h2', text: 'Waarom het vanzelf erger wordt' },
       { type: 'p', text: 'Een trage computer blijft niet gelijk. Hoe voller de schijf, hoe minder werkruimte, en hoe meer het systeem moet schuiven met gegevens. Updates die blijven liggen stapelen op tot een pakket dat uren kost. En wie de computer niet meer prettig vindt werken, gebruikt hem minder, waardoor er juist nog meer achterstand ontstaat.' },
       { type: 'h2', text: 'Wanneer u er iemand naar laat kijken' },
-      { type: 'p', text: 'Als het opstarten structureel langer dan een paar minuten duurt, als u meldingen over schijfruimte krijgt, of als u merkt dat u taken uitstelt omdat de computer zo traag is. Een HBO IT-student kijkt bij u thuis wat er bij ú meespeelt, en legt uit wat hij doet terwijl hij bezig is. Het apparaat blijft gewoon staan waar het staat.' },
+      { type: 'p', text: 'Als het opstarten structureel langer dan een paar minuten duurt, als u meldingen over schijfruimte krijgt, of als u merkt dat u taken uitstelt omdat de computer zo traag is. Een HBO ICT-student kijkt bij u thuis wat er bij ú meespeelt, en legt uit wat hij doet terwijl hij bezig is. Het apparaat blijft gewoon staan waar het staat.' },
     ],
   },
   {
@@ -137,7 +137,7 @@ export const articles: Article[] = [
       { type: 'p', text: 'Dat verklaart ook waarom printen vanaf de telefoon soms nog wel lukt: die staat op een ander netwerk of gebruikt een andere route naar de printer.' },
       { type: 'let-op', text: 'Opnieuw installeren van de printersoftware is wat de meeste mensen als eerste proberen. Als de netwerkverbinding de oorzaak is verandert dat niets, en u raakt soms wél de scaninstellingen kwijt.' },
       { type: 'h2', text: 'Wanneer u er iemand naar laat kijken' },
-      { type: 'p', text: 'Als u een nieuw modem heeft gekregen, als de printer al langer wisselend werkt, of als u er al een avond mee bezig bent geweest. De meeste printerklachten zijn bij ons in één bezoek verholpen, inclusief het scannen en printen vanaf de telefoon als u dat wilt.' },
+      { type: 'p', text: 'Als u een nieuw modem heeft gekregen, als de printer al langer wisselend werkt, of als u er al een avond mee bezig bent geweest. De meeste problemen worden binnen de minimale afname opgelost, inclusief het scannen en printen vanaf de telefoon als u dat wilt.' },
     ],
   },
   {
@@ -168,7 +168,7 @@ export const articles: Article[] = [
       { type: 'p', text: 'De derde oorzaak is de vervelende. Krijgen kennissen vreemde berichten van uw adres, of ziet u verzonden mail die u niet heeft geschreven, dan heeft iemand anders toegang. Dat is geen klusje dat kan wachten.' },
       { type: 'let-op', text: 'Blijf niet steeds hetzelfde wachtwoord opnieuw invoeren. Bij veel aanbieders wordt het account na een aantal mislukte pogingen tijdelijk geblokkeerd, en dan duurt herstel langer.' },
       { type: 'h2', text: 'Wanneer u er iemand naar laat kijken' },
-      { type: 'p', text: 'Direct, als anderen vreemde berichten van u krijgen. In de andere gevallen als het langer dan een dag duurt of als u belangrijke post verwacht. Wij zetten de e-mail bij u thuis weer werkend op al uw apparaten, en kijken meteen of er iets is gebeurd waar u van moet weten.' },
+      { type: 'p', text: 'Direct, als anderen vreemde berichten van u krijgen. In de andere gevallen als het langer dan een dag duurt of als u belangrijke post verwacht.' },
     ],
   },
   {
@@ -199,7 +199,7 @@ export const articles: Article[] = [
       { type: 'h2', text: 'Waarom zelf opruimen lastig is' },
       { type: 'p', text: 'Als er meekijksoftware is geïnstalleerd, is die vaak niet zomaar te vinden. Het verwijderen van het zichtbare programma betekent niet dat alles weg is, en er kunnen gegevens zijn meegenomen die later pas worden gebruikt. Dat vraagt om iemand die weet waar hij moet zoeken.' },
       { type: 'h2', text: 'Wanneer u er iemand naar laat kijken' },
-      { type: 'p', text: 'Altijd als u iets heeft geïnstalleerd of een code heeft doorgegeven. En ook als u twijfelt: u mag ons bellen om te vragen of een bericht klopt. Dat kost u niets en bespaart soms veel. Een HBO IT-student komt bij u langs, kijkt de computer na en legt rustig uit wat hij ziet.' },
+      { type: 'p', text: 'Altijd als u iets heeft geïnstalleerd of een code heeft doorgegeven. En ook als u twijfelt: u mag ons bellen om te vragen of een bericht klopt. Dat kost u niets en bespaart soms veel. Een HBO ICT-student komt bij u langs, kijkt de computer na en legt rustig uit wat hij ziet.' },
     ],
   },
   {

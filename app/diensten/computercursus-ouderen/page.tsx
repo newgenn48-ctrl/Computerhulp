@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   title: 'Computercursus voor ouderen aan huis | Ook computerles',
   description: `Computercursus voor ouderen aan huis in ${BUSINESS.REGION}: les op uw eigen computer of tablet. E-mail, videobellen, bankieren, Word en Excel. Op uw tempo.`,
   openGraph: {
-    title: 'Computercursus voor ouderen | HBO-student aan huis',
-    description: `Computercursus voor ouderen in ${BUSINESS.REGION}: uw HBO-student aan huis. Meestal binnen 24 uur bij u thuis. ${PRICING.TRAVEL} voorrijkosten. ${PRICING.PER_QUARTER} per kwartier.`,
+    title: 'Computercursus voor ouderen | HBO ICT-student aan huis',
+    description: `Computercursus voor ouderen in ${BUSINESS.REGION}: uw HBO ICT-student aan huis. Vaak op dezelfde dag of de volgende dag bij u thuis. ${PRICING.TRAVEL} voorrijkosten. ${PRICING.PER_QUARTER} per kwartier.`,
     type: 'website',
     url: 'https://computerhulpzh.nl/diensten/computercursus-ouderen',
     siteName: 'Computerhulp Zuid-Holland',
@@ -72,7 +72,7 @@ const faqData = {
     { '@type': 'Question', name: `Kunnen jullie mij leren veilig te internetbankieren?`, acceptedAnswer: { '@type': 'Answer', text: `Ja. Van inloggen met DigiD of uw bank-app tot een overschrijving doen. We leggen ook uit hoe u nepmails en oplichting herkent, zodat u met een gerust hart bankiert.` } },
     { '@type': 'Question', name: `Leren jullie ook videobellen?`, acceptedAnswer: { '@type': 'Answer', text: `Ja. We installeren WhatsApp of een ander programma om te beeldbellen en oefenen het samen, zodat u zelf met kinderen, kleinkinderen of vrienden kunt bellen.` } },
     { '@type': 'Question', name: `Krijg ik iets om na te lezen?`, acceptedAnswer: { '@type': 'Answer', text: `Ja. Elke les eindigt met de stappen op papier, zodat u zelfstandig verder kunt oefenen tot de volgende keer.` } },
-    { '@type': 'Question', name: `Is één les genoeg, en wat kost het?`, acceptedAnswer: { '@type': 'Answer', text: `Soms is één les genoeg; wilt u meer, dan plannen we gewoon verder, u zit nergens aan vast. We rekenen ${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier (${PRICING.MINIMUM_TOTAL}). Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. U betaalt achteraf, via pin, contant of Tikkie.` } },
+    { '@type': 'Question', name: `Is één les genoeg, en wat kost het?`, acceptedAnswer: { '@type': 'Answer', text: `Soms is één les genoeg; wilt u meer, dan plannen we gewoon verder, u zit nergens aan vast. We rekenen ${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier. Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. U betaalt achteraf, via pin, contant of Tikkie.` } },
   ]
 }
 
@@ -120,7 +120,7 @@ export default function ComputercursusOuderenPage() {
         imageLooseMobile="/dienst-training-los.webp"
         imageAlt="Oudere man schrijft een stap op terwijl de student de laptop uitlegt"
         ariaLabel="Computercursus voor Ouderen hero"
-        eyebrow={<>Computerles · {BUSINESS.REGION}</>}
+        eyebrow={<>Computerles · <span className="whitespace-nowrap">{BUSINESS.REGION}</span></>}
         title={<><span className="hero-highlight">Computercursus</span> voor ouderen aan huis</>}
         descriptions={[
           <>Heeft u hulp nodig bij het leren werken met uw computer, tablet of smartphone? We leggen alles stap voor stap uit, <strong>in gewone taal, op uw tempo</strong>.</>,
@@ -130,6 +130,7 @@ export default function ComputercursusOuderenPage() {
           { icon: 'money', label: 'Betaalbare tarieven' },
           { icon: 'book', label: 'IT-studenten uit de regio' },
           { icon: 'check', label: '7 dagen per week' },
+          { icon: 'clock', label: 'Vaak vandaag of morgen geholpen' },
         ]}
       />
 
@@ -222,7 +223,7 @@ export default function ComputercursusOuderenPage() {
                 <div className="relative h-80 lg:h-96 rounded-2xl overflow-hidden shadow-xl mb-8">
                   <Image
                     src="/comfort-tafel.webp"
-                    alt="HBO-student legt aan de keukentafel iets uit op de laptop aan een oudere vrouw"
+                    alt="HBO ICT-student legt aan de keukentafel iets uit op de laptop aan een oudere vrouw"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -264,7 +265,7 @@ export default function ComputercursusOuderenPage() {
               { q: `Kunnen jullie mij leren veilig te internetbankieren?`, a: `Ja. Van inloggen met DigiD of uw bank-app tot een overschrijving doen. We leggen ook uit hoe u nepmails en oplichting herkent, zodat u met een gerust hart bankiert.` },
               { q: `Leren jullie ook videobellen?`, a: `Ja. We installeren WhatsApp of een ander programma om te beeldbellen en oefenen het samen, zodat u zelf met kinderen, kleinkinderen of vrienden kunt bellen.` },
               { q: `Krijg ik iets om na te lezen?`, a: `Ja. Elke les eindigt met de stappen op papier, zodat u zelfstandig verder kunt oefenen tot de volgende keer.` },
-              { q: `Is één les genoeg, en wat kost het?`, a: `Soms is één les genoeg; wilt u meer, dan plannen we gewoon verder, u zit nergens aan vast. We rekenen ${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier (${PRICING.MINIMUM_TOTAL}). Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. U betaalt achteraf, via pin, contant of Tikkie.` },
+              { q: `Is één les genoeg, en wat kost het?`, a: `Soms is één les genoeg; wilt u meer, dan plannen we gewoon verder, u zit nergens aan vast. We rekenen ${PRICING.PER_QUARTER} per kwartier, met een minimum van drie kwartier. Voorrijden kost ${PRICING.TRAVEL} in heel ${BUSINESS.REGION}. U betaalt achteraf, via pin, contant of Tikkie.` },
             ].map((faq, idx) => (
               <details key={idx} className="group faq-item">
                 <summary className="faq-summary">

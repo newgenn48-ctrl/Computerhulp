@@ -7,7 +7,7 @@ import { Icon } from '@/components/icons'
 import { BUSINESS } from '@/lib/constants'
 
 /**
- * Sticky call-bar voor mobiel. Verschijnt na 30% scroll,
+ * Sticky call-bar voor mobiel. Verschijnt na 100 px scroll,
  * verdwijnt op pure conversiepagina's om ruis te voorkomen.
  */
 export default function StickyMobileBar() {

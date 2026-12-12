@@ -119,7 +119,7 @@ export default function LocatiesPage() {
           <HeroPhoto
             src="/hero-tafel.webp"
             desktopOnly
-            alt="HBO-student legt aan de keukentafel iets uit op de laptop aan een oudere klant"
+            alt="HBO ICT-student legt aan de keukentafel iets uit op de laptop aan een oudere klant"
           />
           {/* Geen waas meer op de telefoon: daar is geen achtergrondfoto om
               te dempen, de sectie is er zelf al wit. */}
@@ -134,7 +134,7 @@ export default function LocatiesPage() {
               Computerhulp aan huis in <span className="text-blue-600">uw woonplaats</span>
             </h1>
             <p className="text-xl text-gray-600 mb-8 leading-relaxed max-w-xl">
-              Wij komen in <strong className="text-gray-900">{cityCount} plaatsen</strong> in <strong className="text-gray-900">{BUSINESS.REGION}</strong>, en in de dorpen daartussen. {PRICING.TRAVEL} voorrijkosten, meestal binnen 24 uur bij u thuis.
+              Wij komen in <strong className="text-gray-900">{cityCount} plaatsen</strong> in <strong className="text-gray-900">{BUSINESS.REGION}</strong>, en in de dorpen daartussen. {PRICING.TRAVEL} voorrijkosten.
             </p>
             <LocationSearch places={searchPlaces} />
             <div className="flex flex-wrap gap-4 mt-8">
@@ -153,7 +153,7 @@ export default function LocatiesPage() {
                 dezelfde foto de achtergrond hierboven. */}
             <Image
               src="/hero-tafel-los.webp"
-              alt="HBO-student legt aan de keukentafel iets uit op de laptop aan een oudere klant"
+              alt="HBO ICT-student legt aan de keukentafel iets uit op de laptop aan een oudere klant"
               width={1000}
               height={750}
               sizes="100vw"

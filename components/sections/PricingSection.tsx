@@ -16,7 +16,7 @@ interface PricingSectionProps {
  * belt hoort het aan de telefoon.
  *
  * Het minimum staat er wel bij, maar meteen met de geruststelling erachter:
- * "Minimale afname 3 kwartier. De meeste problemen zijn daarbinnen opgelost."
+ * "Minimale afname 3 kwartier. De meeste problemen worden binnen de minimale afname opgelost."
  * Kaal gaf "minimaal 3 kwartier" het gevoel van een drempel; alleen de
  * geruststelling liet de verplichting weg. Zo staat allebei er.
  */
@@ -24,7 +24,7 @@ export default function PricingSection({ cityName }: PricingSectionProps) {
   const waar = cityName ? `in ${cityName}` : `in heel ${BUSINESS.REGION}`
 
   const regels = [
-    'Minimale afname 3 kwartier. De meeste problemen zijn daarbinnen opgelost.',
+    'Minimale afname 3 kwartier. De meeste problemen worden binnen de minimale afname opgelost.',
     `${PRICING.TRAVEL} voorrijkosten ${waar}.`,
     'U betaalt pas achteraf, via pin, contant of Tikkie.',
     NO_FIX_PROMISE,

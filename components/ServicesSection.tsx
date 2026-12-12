@@ -23,7 +23,7 @@ export const services = [
   {
     title: 'Wifi & internet',
     shortTitle: 'Wifi & internet',
-    description: 'Traag internet, wegvallende wifi of slechte dekking in huis: wij lossen het op en verbeteren het bereik.',
+    description: 'Traag internet, wegvallende wifi of slechte dekking in huis: wij helpen u en verbeteren het bereik.',
     icon: 'wifi',
     image: '/dienst-wifi.webp',
     imageWide: '/dienst-wifi-16x9.webp',
@@ -125,7 +125,7 @@ export const services = [
   {
     title: 'Smart Home',
     shortTitle: 'Smart home',
-    description: 'Slimme lampen of speakers, wij koppelen alles en lossen storingen op.',
+    description: 'Slimme lampen of speakers, wij koppelen alles en helpen bij storingen.',
     icon: 'lightbulb',
     image: '/dienst-smart-home.webp',
     imageWide: '/dienst-smart-home-16x9.webp',

@@ -12,11 +12,11 @@ import TestimonialsSection from '@/components/sections/TestimonialsSection'
 
 export const metadata: Metadata = {
   title: 'Printer en scanner installeren aan huis | Ook draadloos',
-  description: `Printer print niet of scanner werkt niet? Wij komen bij u thuis in ${BUSINESS.REGION} en lossen het op. ${PRICING.TRAVEL} voorrijkosten, meestal binnen 24 uur. Bel ${BUSINESS.PHONE}.`,
+  description: `Printer print niet of scanner werkt niet? Wij komen bij u thuis in ${BUSINESS.REGION} en helpen u verder. ${PRICING.TRAVEL} voorrijkosten, vaak op dezelfde dag of de volgende dag, met flexibele afspraken. Bel ${BUSINESS.PHONE}.`,
   openGraph: {
     images: OG_IMAGE,
     title: 'Printer- en scannerhulp aan huis',
-    description: `Printer print niet of scanner doet het niet? We komen bij u thuis in ${BUSINESS.REGION}. Meestal binnen 24 uur geholpen.`,
+    description: `Printer print niet of scanner doet het niet? We komen bij u thuis in ${BUSINESS.REGION}. Vaak op dezelfde dag of de volgende dag, met flexibele afspraken.`,
     type: 'website',
     url: 'https://computerhulpzh.nl/diensten/printer-scanner-hulp'},
   alternates: {
@@ -56,9 +56,9 @@ const faqData = {
   mainEntity: [
     { '@type': 'Question', name: 'Kunnen jullie mijn nieuwe printer installeren?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, we installeren alle merken printers en zorgen dat deze werkt vanaf al uw apparaten.' } },
     { '@type': 'Question', name: 'Helpen jullie ook met draadloos printen?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, we maken uw printer draadloos zodat u kunt printen vanaf laptop, telefoon en tablet.' } },
-    { '@type': 'Question', name: 'Waarom print mijn printer niet?', acceptedAnswer: { '@type': 'Answer', text: 'Dit kan vele oorzaken hebben: driverproblemen, verbindingsproblemen, lege inkt, papierstoring, of een offline printer. We onderzoeken dit en lossen het ter plekke op.' } },
+    { '@type': 'Question', name: 'Waarom print mijn printer niet?', acceptedAnswer: { '@type': 'Answer', text: 'Dit kan vele oorzaken hebben: driverproblemen, verbindingsproblemen, lege inkt, papierstoring, of een offline printer. We onderzoeken dit en helpen u ter plekke.' } },
     { '@type': 'Question', name: 'Kan ik ook scannen naar mijn e-mail?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, als uw printer/scanner dit ondersteunt, stellen we scan naar e-mail in zodat gescande documenten direct naar uw inbox gaan.' } },
-    { '@type': 'Question', name: 'Mijn printer is oud, moet ik een nieuwe kopen?', acceptedAnswer: { '@type': 'Answer', text: 'Niet altijd. Vaak ligt het aan een instelling, een stuurprogramma of de wifi, en dat lossen we bij u thuis op. Is de printer echt aan het einde, dan zeggen we dat eerlijk en adviseren we u over een nieuwe die past bij hoe u print.' } }
+    { '@type': 'Question', name: 'Mijn printer is oud, moet ik een nieuwe kopen?', acceptedAnswer: { '@type': 'Answer', text: 'Niet altijd. Vaak ligt het aan een instelling, een stuurprogramma of de wifi, en dat regelen we bij u thuis. Is de printer echt aan het einde, dan zeggen we dat eerlijk en adviseren we u over een nieuwe die past bij hoe u print.' } }
   ]
 }
 
@@ -75,10 +75,10 @@ const services = [
 
 const faqs = [
   { question: 'Kunnen jullie mijn nieuwe printer installeren?', answer: 'Ja, we installeren alle merken printers en zorgen dat deze werkt vanaf al uw computers, telefoons en tablets.' },
-  { question: 'Waarom print mijn printer niet?', answer: 'Dit kan vele oorzaken hebben: driverproblemen, verbindingsproblemen, lege inkt, papierstoring, of een offline printer. We onderzoeken dit en lossen het ter plekke op.' },
+  { question: 'Waarom print mijn printer niet?', answer: 'Dit kan vele oorzaken hebben: driverproblemen, verbindingsproblemen, lege inkt, papierstoring, of een offline printer. We onderzoeken dit en helpen u ter plekke.' },
   { question: 'Helpen jullie ook met draadloos printen?', answer: 'Ja, we maken uw printer draadloos zodat u kunt printen vanaf elke plek in huis, ook vanaf uw telefoon of tablet.' },
   { question: 'Kan ik ook scannen naar mijn e-mail?', answer: 'Ja, als uw printer/scanner dit ondersteunt, stellen we scan naar e-mail in zodat gescande documenten direct naar uw inbox gaan.' },
-  { question: 'Mijn printer is oud, moet ik een nieuwe kopen?', answer: 'Niet altijd. Vaak ligt het aan een instelling, een stuurprogramma of de wifi, en dat lossen we bij u thuis op. Is de printer echt aan het einde, dan zeggen we dat eerlijk en adviseren we u over een nieuwe die past bij hoe u print.' }
+  { question: 'Mijn printer is oud, moet ik een nieuwe kopen?', answer: 'Niet altijd. Vaak ligt het aan een instelling, een stuurprogramma of de wifi, en dat regelen we bij u thuis. Is de printer echt aan het einde, dan zeggen we dat eerlijk en adviseren we u over een nieuwe die past bij hoe u print.' }
 ]
 
 export default function PrinterScannerHulpPage() {
@@ -94,16 +94,17 @@ export default function PrinterScannerHulpPage() {
         imageLooseMobile="/dienst-printer-scanner-los.webp"
         imageAlt="Student laat een vers afgedrukte foto zien aan een oudere vrouw bij de printer"
         ariaLabel="Printer & Scanner aan huis hero"
-        eyebrow={<>Printer & Scanner · {BUSINESS.REGION}</>}
+        eyebrow={<>Printer & Scanner · <span className="whitespace-nowrap">{BUSINESS.REGION}</span></>}
         title={<><span className="hero-highlight">Printerhulp</span> en scannerhulp aan huis</>}
         descriptions={[
-          <>Heeft u hulp nodig bij uw printer of scanner? Draadloos printen, scannen of installatie, we regelen het bij u thuis. De meeste printerproblemen zijn <strong>in één bezoek opgelost, vaak binnen drie kwartier</strong>.</>,
+          <>Heeft u hulp nodig bij uw printer of scanner? Draadloos printen, scannen of installatie, we regelen het bij u thuis. <strong>De meeste problemen worden binnen de minimale afname opgelost</strong>.</>,
         ]}
         trustLine=""
         pills={[
           { icon: 'money', label: 'Betaalbare tarieven' },
           { icon: 'book', label: 'IT-studenten uit de regio' },
           { icon: 'check', label: '7 dagen per week' },
+          { icon: 'clock', label: 'Vaak vandaag of morgen geholpen' },
         ]}
       />
 
@@ -170,8 +171,8 @@ export default function PrinterScannerHulpPage() {
               geïnstalleerd: die klassen deden niets. De leesmaat komt nu van
               .body-copy, en twee alinea's onder elkaar krijgen weer lucht. */}
           <div className="body-copy text-gray-600 [&>p+p]:mt-4">
-            <p>Een printer die niet print, een scanner die niet scant, of een apparaat dat niet wil verbinden met uw computer, het zijn frustrerende problemen die uw dagelijkse werk verstoren. Onze HBO-studenten kennen de gangbare merken, zoals HP, Canon, Epson en Brother.</p>
-            <p>We installeren nieuwe printers, lossen papierstoringen op, configureren draadloos printen via wifi, en stellen scan-naar-e-mail in. Alles bij u thuis, met duidelijke uitleg zodat u het voortaan zelf kunt. En als uw printer echt aan vervanging toe is, adviseren we u eerlijk welk model bij u past.</p>
+            <p>Een printer die niet print, een scanner die niet scant, of een apparaat dat niet wil verbinden met uw computer, het zijn frustrerende problemen die uw dagelijkse werk verstoren. Onze HBO ICT-studenten kennen de gangbare merken, zoals HP, Canon, Epson en Brother.</p>
+            <p>We installeren nieuwe printers, helpen bij papierstoringen, configureren draadloos printen via wifi, en stellen scan-naar-e-mail in. Alles bij u thuis, met duidelijke uitleg zodat u het voortaan zelf kunt. En als uw printer echt aan vervanging toe is, adviseren we u eerlijk welk model bij u past.</p>
           </div>
         </div>
       </section>

@@ -100,7 +100,9 @@ export default function Header() {
                   alt={BUSINESS.NAME}
                   fill
                   sizes="180px"
-                  className="object-contain"
+                  /* D-1: object-left, anders staat het merk midden in het vak
+                     en begint het ca. 19px rechts van de tekstlijn. */
+                  className="object-contain object-left"
                   priority
                   onError={() => setLogoFailed(true)}
                 />
@@ -122,10 +124,11 @@ export default function Header() {
                 {item.label}
               </Link>
             ))}
+            {/* D-3: witte knop met blauwe rand, vóór "Afspraak maken". */}
             <a
               href={BUSINESS.PHONE_HREF}
               translate="no"
-              className="nav-link flex items-center gap-1.5 font-medium text-sm lg:text-base whitespace-nowrap"
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl border-2 border-blue-600 bg-white text-blue-700 hover:bg-blue-50 font-semibold text-sm lg:text-base whitespace-nowrap no-underline transition-colors"
               aria-label={`Bel ${BUSINESS.PHONE}`}
             >
               <Icon name="phone" className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
@@ -142,18 +145,20 @@ export default function Header() {
               groeiden padding en iconen mee en werd deze rij 494px breed op
               een scherm van 360 (WCAG 1.4.4/1.4.10, audit 3 dec 2026 I-01). */}
           <div className="flex items-center gap-[8px] md:hidden">
+            {/* D-4: het woord "Bel" staat zichtbaar naast het icoon. */}
             <a
               href={BUSINESS.PHONE_HREF}
-              className="inline-flex items-center justify-center w-[44px] h-[44px] text-blue-600 hover:text-blue-700"
+              className="inline-flex items-center justify-center gap-[6px] min-h-[44px] px-[6px] text-blue-600 hover:text-blue-700 font-semibold text-base no-underline"
               aria-label={`Bel ${BUSINESS.PHONE}`}
             >
-              <Icon name="phone" className="w-[24px] h-[24px]" strokeWidth={2} />
+              <Icon name="phone" className="w-[24px] h-[24px]" strokeWidth={2} aria-hidden="true" />
+              <span>Bel</span>
             </a>
             <button
               type="button"
               className="inline-flex items-center justify-center w-[44px] h-[44px] -mr-[8px] text-gray-700 hover:text-blue-600"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label={mobileMenuOpen ? "Sluit menu" : "Open menu"}
+              aria-label={mobileMenuOpen ? "Menu sluiten" : "Menu openen"}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobiel-menu"
             >

@@ -12,7 +12,7 @@ export const contentType = 'image/png'
 /* Satori (de renderer) eist expliciete display:flex op elke div met meerdere
    kinderen en kan geen emoji/dingbats renderen zonder externe font-download —
    daarom bolletjes-divs in plaats van vinkjes. */
-const usps = ['Meestal binnen 24 uur', '7 dagen per week', `${PRICING.PER_QUARTER} per kwartier`]
+const usps = ['Vaak vandaag of morgen geholpen', '7 dagen per week', `${PRICING.PER_QUARTER} per kwartier`]
 
 export default async function Image() {
   return new ImageResponse(

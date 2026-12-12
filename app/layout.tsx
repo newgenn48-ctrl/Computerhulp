@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     default: `${BUSINESS.NAME} | Computerhulp aan huis`,
     template: '%s',
   },
-  description: `Problemen met computer, laptop, printer, e-mail of wifi? Meestal binnen 24 uur geholpen in heel ${BUSINESS.REGION}. Transparant tarief: ${PRICING.PER_QUARTER} per kwartier. Bel ${BUSINESS.PHONE}.`,
+  description: `Problemen met computer, laptop, printer, e-mail of wifi? Vaak op dezelfde dag of de volgende dag, met flexibele afspraken in heel ${BUSINESS.REGION}. €56 voor het eerste bezoek van 3 kwartier, inclusief ${PRICING.TRAVEL} voorrijkosten en btw. Daarna ${PRICING.PER_QUARTER} per kwartier. Bel ${BUSINESS.PHONE}.`,
   authors: [{ name: BUSINESS.NAME }],
   creator: BUSINESS.NAME,
   publisher: BUSINESS.NAME,
@@ -28,8 +28,8 @@ export const metadata: Metadata = {
     locale: 'nl_NL',
     url: BUSINESS.URL,
     siteName: BUSINESS.NAME,
-    title: `${BUSINESS.NAME} | Computerhulp aan huis, meestal binnen 24 uur`,
-    description: `Computer, laptop, printer of wifi problemen? Meestal binnen 24 uur bij u thuis in ${BUSINESS.REGION}.`,
+    title: `${BUSINESS.NAME} | Computerhulp aan huis, vaak op dezelfde dag of de volgende dag, met flexibele afspraken`,
+    description: `Computer, laptop, printer of wifi problemen? Vaak op dezelfde dag of de volgende dag bij u thuis in ${BUSINESS.REGION}.`,
   },
   /* Alleen het kaarttype; titel en beschrijving erven per pagina uit Open Graph. */
   twitter: {

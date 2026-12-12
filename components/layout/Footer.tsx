@@ -28,7 +28,7 @@ export default function Footer() {
             </Link>
             <p className="text-gray-300 text-base mb-4 max-w-md">
               Uw partner voor computerhulp, printerhulp en IT-ondersteuning
-              aan huis in heel {BUSINESS.REGION}. Meestal binnen 24 uur bij u thuis.
+              aan huis in heel {BUSINESS.REGION}.
             </p>
             {/* Info links. Op 1rem, niet kleiner: dit is waar iemand het
                 telefoonnummer en de voorwaarden zoekt. Elke link houdt via

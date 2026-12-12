@@ -28,9 +28,11 @@ export default function ContactPage() {
     <div className="pt-2">
       {/* Paginakop */}
       <section className="panel-section">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center panel panel-pad">
+        {/* D-6: op de telefoon 16px zijmarge naast het paneel, niet 0. */}
+        <div className="mx-4 sm:mx-auto max-w-3xl px-4 sm:px-6 text-center panel panel-pad">
           <p className="section-eyebrow">Contact</p>
-          <h1 className="section-title-lg mb-4">Neem contact op</h1>
+          {/* D-9: zelfde kop als de andere pagina's, met de blauwe markering. */}
+          <h1 className="hero-title text-ink-900 mb-4">Neem <span className="hero-highlight text-ink-900">contact</span> op</h1>
           <p className="section-subtitle">
             We zijn {HOURS.DAYS} bereikbaar van {HOURS.OPEN} tot {HOURS.CLOSE} uur.
             Bellen is het snelst, maar mailen of online een afspraak aanvragen kan net zo goed.
@@ -40,7 +42,7 @@ export default function ContactPage() {
 
       {/* Contactmanieren + formulier */}
       <section className="panel-section">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 panel panel-pad">
+        <div className="mx-4 sm:mx-auto max-w-6xl px-4 sm:px-6 panel panel-pad">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
             {/* Links: bereiken */}
             <div className="space-y-4">
@@ -54,7 +56,10 @@ export default function ContactPage() {
                   {/* flex-wrap: bij tekst op 200% komt het icoon boven het
                       nummer in plaats van de kaart 26px breder te maken. */}
                   <div className="flex flex-wrap items-center gap-4 sm:gap-5 min-w-0">
-                    <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                    {/* Op de telefoon weg (besluit 13 dec): het icoon zette
+                        het nummer op een eigen regel, en de belknop viel
+                        onder de vouw. Op de computer blijft het staan. */}
+                    <div className="hidden sm:flex w-12 h-12 sm:w-14 sm:h-14 bg-white/20 rounded-xl items-center justify-center flex-shrink-0">
                       <Icon name="phone" className="w-6 h-6 sm:w-7 sm:h-7 text-white" strokeWidth={2} aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
@@ -89,7 +94,7 @@ export default function ContactPage() {
                     <div className="min-w-0">
                       <div className="font-bold text-gray-900">WhatsApp</div>
                       <div className="text-sm text-gray-600">
-                        <span translate="no" className="whitespace-nowrap">{BUSINESS.WHATSAPP}</span> · reactie meestal binnen 1 uur
+                        <span translate="no" className="whitespace-nowrap">{BUSINESS.WHATSAPP}</span> · reactie meestal binnen enkele uren
                       </div>
                     </div>
                   </div>
@@ -154,7 +159,7 @@ export default function ContactPage() {
                   <p className="text-gray-600">
                     Bellen gaat het snelst: u heeft meteen iemand aan de lijn.
                     Liever online? Vraag een afspraak aan, dan bellen we u
-                    {' '}{BUSINESS.RESPONSE_TIME} terug.
+                    {' '}binnen enkele uren.
                   </p>
                 </div>
 
@@ -192,8 +197,8 @@ export default function ContactPage() {
           </div>
           <div className="space-y-4">
             {[
-              { q: 'Hoe snel reageren jullie?', a: 'Telefonisch zijn we direct bereikbaar. WhatsApp beantwoorden we meestal binnen 1 uur. E-mails binnen 24 uur.' },
-              { q: 'Wat kost computerhulp?', a: `${PRICING.PER_QUARTER} per kwartier met een minimum van 3 kwartier (${PRICING.MINIMUM_TOTAL}). Voorrijden kost ${PRICING.TRAVEL} in heel Zuid-Holland. Betalen pas achteraf via pin, contant of Tikkie.` },
+              { q: 'Hoe snel reageren jullie?', a: 'Telefonisch zijn we direct bereikbaar. WhatsApp beantwoorden we meestal binnen enkele uren. E-mails binnen enkele uren.' },
+              { q: 'Wat kost computerhulp?', a: `${PRICING.PER_QUARTER} per kwartier met een minimum van 3 kwartier. Voorrijden kost ${PRICING.TRAVEL} in heel Zuid-Holland. Betalen pas achteraf via pin, contant of Tikkie.` },
               { q: 'Komen jullie ook in het weekend?', a: 'Ja, we zijn 7 dagen per week beschikbaar van 08:00 tot 22:00 uur. Geen extra kosten voor avond- of weekendbezoeken.' },
               { q: 'Kan ik ook even bellen voor een snelle vraag?', a: `Natuurlijk. Bel gerust naar ${BUSINESS.PHONE}. Soms kunnen we een klein probleem al telefonisch oplossen.` },
             ].map((faq, idx) => (

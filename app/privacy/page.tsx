@@ -57,6 +57,7 @@ export default function PrivacyPage() {
               <li>Het versturen van facturen en administratie</li>
               <li>Contact met u over uw aanvraag of de hulp</li>
               <li>Het nakomen van wettelijke verplichtingen</li>
+              <li>Het meten welke Google-advertentie tot uw aanvraag heeft geleid (zie punt 8)</li>
             </ul>
             <p className="mt-4">Wij gebruiken uw gegevens <strong>NIET</strong> voor:</p>
             <ul className="list-disc pl-6 space-y-2">
@@ -120,8 +121,10 @@ export default function PrivacyPage() {
           <section>
             <h2 className="content-title mt-8 mb-4">8. Cookies</h2>
             <p>
-              Wij gebruiken alleen functionele cookies die noodzakelijk zijn voor de werking van de website.
-              Voor Google Analytics vragen wij eerst uw toestemming.
+              Wij gebruiken functionele cookies die nodig zijn voor de werking van de website.
+              Voor Google Analytics en de meting van Google-advertenties vragen wij eerst uw toestemming.
+              Zonder uw toestemming meten wij anoniem, zonder cookies.
+              Als u via een Google-advertentie op onze site komt, krijgt de link een klik-nummer van Google (gclid). Als u daarna een aanvraag doet, nemen wij dat nummer mee. Zo zien we welke advertentie tot uw aanvraag leidde. Wij gebruiken het nummer alleen voor die meting, en delen het niet met anderen.
             </p>
           </section>
 

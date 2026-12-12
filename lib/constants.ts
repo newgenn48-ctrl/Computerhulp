@@ -18,7 +18,7 @@ export const BUSINESS = {
   TRUSTPILOT_URL: 'https://nl.trustpilot.com/review/computerhulpzh.nl',
   REGION: 'Zuid-Holland',
   COUNTRY: 'NL',
-  RESPONSE_TIME: 'meestal binnen 1 uur',
+  RESPONSE_TIME: 'vaak op dezelfde dag of de volgende dag, met flexibele afspraken',
 } as const
 
 export const PRICING = {
@@ -67,7 +67,7 @@ export const WEBSITE_PRICING = {
  *  onder hetzelfde #localbusiness-ID, dus hij moet overal woordelijk gelijk
  *  zijn: twee beschrijvingen onder één ID is één bedrijf dat zichzelf
  *  tegenspreekt. Daarom staat hij hier en niet per pagina. */
-export const BUSINESS_DESCRIPTION = `Professionele computerhulp aan huis in ${BUSINESS.REGION}. Wij lossen computer-, laptop-, printer- en wifi-problemen snel op. Meestal binnen 24 uur bij u thuis, ${PRICING.TRAVEL} voorrijkosten.`
+export const BUSINESS_DESCRIPTION = `Professionele computerhulp aan huis in ${BUSINESS.REGION}. Wij helpen bij computer-, laptop-, printer- en wifi-problemen. Vaak op dezelfde dag of de volgende dag bij u thuis, ${PRICING.TRAVEL} voorrijkosten.`
 
 /** Het ene ID waaronder de onderneming in de structured data staat. Wij hebben
  *  geen vestigingen maar een servicegebied en één Google Bedrijfsprofiel, dus
@@ -104,7 +104,7 @@ export const OG_IMAGE = [
     url: BUSINESS.URL + '/opengraph-image',
     width: 1200,
     height: 630,
-    alt: 'Computerhulp Zuid-Holland – computerhulp aan huis, meestal binnen 24 uur',
+    alt: 'Computerhulp Zuid-Holland – computerhulp aan huis, vaak op dezelfde dag of de volgende dag, met flexibele afspraken',
   },
 ]
 

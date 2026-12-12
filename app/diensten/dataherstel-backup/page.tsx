@@ -56,7 +56,7 @@ const faqData = {
   mainEntity: [
     { '@type': 'Question', name: 'Kunnen jullie mijn verwijderde bestanden terughalen?', acceptedAnswer: { '@type': 'Answer', text: 'In veel gevallen wel. Als bestanden recent zijn verwijderd en de schijf nog werkt, is de kans groot dat we ze kunnen herstellen.' } },
     { '@type': 'Question', name: 'Wat voor backupoplossingen bieden jullie?', acceptedAnswer: { '@type': 'Answer', text: 'We installeren automatische backups naar de cloud of naar een externe schijf. Zo bent u altijd beschermd.' } },
-    { '@type': 'Question', name: 'Hoe lang duurt dataherstel?', acceptedAnswer: { '@type': 'Answer', text: 'Dit hangt af van de situatie. Simpele recovery kan binnen een uur, complexere gevallen kunnen langer duren. We geven vooraf een inschatting.' } },
+    { '@type': 'Question', name: 'Hoe lang duurt dataherstel?', acceptedAnswer: { '@type': 'Answer', text: 'Dit hangt af van de situatie. Complexere gevallen kunnen langer duren. We geven vooraf een inschatting.' } },
     { '@type': 'Question', name: 'Kunnen jullie mijn data overzetten naar een nieuwe computer?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, we zetten al uw bestanden, foto\'s, documenten en zelfs e-mail en programma-instellingen veilig over naar uw nieuwe computer.' } }
   ]
 }
@@ -74,7 +74,7 @@ const services = [
 const faqs = [
   { question: 'Kunnen jullie mijn verwijderde bestanden terughalen?', answer: 'In veel gevallen wel. Als bestanden recent zijn verwijderd en de schijf nog werkt, is de kans groot dat we ze kunnen herstellen. We maken eerst een diagnose voordat we beginnen.' },
   { question: 'Wat voor backupoplossingen bieden jullie?', answer: 'We installeren automatische backups naar de cloud of naar een externe schijf. We zorgen dat alles automatisch werkt zonder dat u er omkijken naar heeft.' },
-  { question: 'Hoe lang duurt dataherstel?', answer: 'Dit hangt af van de situatie. Simpele recovery kan binnen een uur, complexere gevallen kunnen langer duren. We geven vooraf een inschatting.' },
+  { question: 'Hoe lang duurt dataherstel?', answer: 'Dit hangt af van de situatie. Complexere gevallen kunnen langer duren. We geven vooraf een inschatting.' },
   { question: 'Kunnen jullie mijn data overzetten naar een nieuwe computer?', answer: 'Ja, we zetten al uw bestanden, foto\'s, documenten en zelfs e-mail en programma-instellingen veilig over naar uw nieuwe computer.' }
 ]
 
@@ -91,16 +91,17 @@ export default function DataherstelBackupPage() {
         imageLooseMobile="/dienst-dataherstel-los.webp"
         imageAlt="Student sluit een harde schijf aan naast het fotoalbum van een oudere vrouw"
         ariaLabel="Dataherstel aan huis hero"
-        eyebrow={<>Dataherstel · {BUSINESS.REGION}</>}
+        eyebrow={<>Dataherstel · <span className="whitespace-nowrap">{BUSINESS.REGION}</span></>}
         title={<><span className="hero-highlight">Dataherstel</span> en back-up aan huis</>}
         descriptions={[
-          <>Heeft u hulp nodig bij het terughalen van uw bestanden of foto's? Of een pc die niet meer opstart? We maken eerst een <strong>eerlijke diagnose</strong>: pas als herstel realistisch is, gaan we aan de slag.</>,
+          <>Heeft u hulp nodig bij het terughalen van uw bestanden of foto's? Of een pc die niet meer opstart? We maken eerst een eerlijke diagnose: pas als herstel realistisch is, gaan we aan de slag.</>,
         ]}
         trustLine=""
         pills={[
           { icon: 'money', label: 'Betaalbare tarieven' },
           { icon: 'book', label: 'IT-studenten uit de regio' },
           { icon: 'check', label: '7 dagen per week' },
+          { icon: 'clock', label: 'Vaak vandaag of morgen geholpen' },
         ]}
       />
 
@@ -168,7 +169,7 @@ export default function DataherstelBackupPage() {
               .body-copy, en twee alinea's onder elkaar krijgen weer lucht. */}
           <div className="body-copy text-gray-600 [&>p+p]:mt-4">
             <p>Niets is zo vervelend als het verliezen van belangrijke bestanden, dierbare foto&apos;s of zakelijke documenten. Of u nu per ongeluk bestanden heeft verwijderd of uw computer niet meer opstart, er is vaak meer te redden dan u denkt.</p>
-            <p>Onze HBO-studenten komen bij u thuis en maken een grondige diagnose. We zijn altijd eerlijk over de mogelijkheden voordat we beginnen. Daarnaast helpen we u met het opzetten van een betrouwbaar backupsysteem, zodat u in de toekomst nooit meer data kwijtraakt. We werken met zowel lokale backups als cloud-oplossingen.</p>
+            <p>Onze HBO ICT-studenten komen bij u thuis en maken een grondige diagnose. We zijn altijd eerlijk over de mogelijkheden voordat we beginnen. Daarnaast helpen we u met het opzetten van een betrouwbaar backupsysteem, zodat u in de toekomst nooit meer data kwijtraakt. We werken met zowel lokale backups als cloud-oplossingen.</p>
           </div>
         </div>
       </section>

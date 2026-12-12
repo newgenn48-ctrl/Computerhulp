@@ -5,7 +5,7 @@ import { BUSINESS, PRICING, OG_IMAGE, NO_FIX_PROMISE, NO_FIX_QUESTION } from '@/
 
 export const metadata: Metadata = {
   title: 'Veelgestelde vragen (FAQ) | Computerhulp aan huis',
-  description: `Antwoorden op veelgestelde vragen over computerhulp aan huis: prijzen, werkgebied, diensten en meer. Meestal binnen 24 uur geholpen. Bel ons op ${BUSINESS.PHONE}.`,
+  description: `Antwoorden op veelgestelde vragen over computerhulp aan huis: prijzen, werkgebied, diensten en meer. Vaak op dezelfde dag of de volgende dag, met flexibele afspraken. Bel ons op ${BUSINESS.PHONE}.`,
   openGraph: {
     images: OG_IMAGE,
     title: 'Veelgestelde vragen (FAQ) | Computerhulp aan huis',
@@ -108,7 +108,7 @@ const faqCategories = [
     questions: [
       {
         question: 'Wat zijn de kosten voor computerhulp?',
-        answer: `We rekenen ${PRICING.PER_QUARTER} per kwartier met een minimum van 3 kwartier (${PRICING.MINIMUM_TOTAL}), plus ${PRICING.TRAVEL} voorrijkosten. Een bezoek kost dus vanaf ${PRICING.MINIMUM_ALL_IN} all-in; daar komt niets meer bij.`
+        answer: `We rekenen ${PRICING.PER_QUARTER} per kwartier met een minimum van 3 kwartier, plus ${PRICING.TRAVEL} voorrijkosten. Een bezoek kost dus vanaf ${PRICING.MINIMUM_ALL_IN} all-in; daar komt niets meer bij.`
       },
       {
         question: 'Zijn er voorrijkosten?',
@@ -133,7 +133,7 @@ const faqCategories = [
     questions: [
       {
         question: 'Hoe snel kunnen jullie langskomen?',
-        answer: 'In de meeste gevallen kunnen we binnen 24 uur bij u zijn. Bij spoedsituaties proberen we vaak nog dezelfde dag te komen. Bel ons en we kijken wat mogelijk is.'
+        answer: 'Hulp komt vaak op dezelfde dag of de volgende dag, met flexibele afspraken. Bij spoedsituaties proberen we vaak nog dezelfde dag te komen. Bel ons en we kijken wat mogelijk is.'
       },
       {
         question: 'Werken jullie ook in het weekend?',
@@ -145,7 +145,7 @@ const faqCategories = [
       },
       {
         question: 'Hoe maak ik een afspraak?',
-        answer: `Bel ons op ${BUSINESS.PHONE} of vul het contactformulier in. We bellen u meestal binnen een uur terug en plannen samen een moment dat u uitkomt.`
+        answer: `Bel ons op ${BUSINESS.PHONE} of vul het contactformulier in. We bellen u terug en plannen samen een moment dat u uitkomt. Hulp komt vaak op dezelfde dag of de volgende dag, met flexibele afspraken.`
       }
     ]
   },
@@ -192,11 +192,11 @@ const faqCategories = [
     questions: [
       {
         question: 'Zijn mijn gegevens veilig bij jullie?',
-        answer: 'Ja, we behandelen uw gegevens met de grootst mogelijke zorgvuldigheid. We kijken alleen naar wat nodig is voor de hulp en delen nooit informatie met derden.'
+        answer: 'Ja, we behandelen uw gegevens met de grootst mogelijke zorgvuldigheid. We kijken alleen naar wat nodig is voor de hulp. Zie onze privacyverklaring voor wat we delen.'
       },
       {
         question: 'Wie komt er bij mij thuis?',
-        answer: `Een HBO IT-student uit uw eigen regio. Wilt u vooraf weten wie er komt? Bel ${BUSINESS.PHONE}, dan zeggen we wie er ingepland staat. Wij zijn ingeschreven bij de KvK onder ${BUSINESS.KVK}.`
+        answer: `Een HBO ICT-student uit uw eigen regio. Wilt u vooraf weten wie er komt? Bel ${BUSINESS.PHONE}, dan zeggen we wie er ingepland staat. Wij zijn ingeschreven bij de KvK onder ${BUSINESS.KVK}.`
       },
       {
         /* Stond hier als 'Wat als ik niet tevreden ben?', maar het antwoord
